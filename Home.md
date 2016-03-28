@@ -18,16 +18,16 @@ Proof of burn is an energy-saving, long-term-investment-rewarding descentralized
 
 ## How does Proof of Burn work?
 
-In Proof of Burn, you transfer coins to a unspendable address in exchange for a probability to find Proof-of-Burn blocks and get regular block rewards.
+In Proof of Burn, you transfer coins to a unspendable address in exchange for a probability to find Proof-of-Burn blocks and get block rewards regularly.
 
 The more coins you destroy by burning, the higher the chances you find Proof-of-Burn blocks. It's not necessary to burn all the coins together: your "score" (probability to find a block) will also rise when you burn coins periodically. 
 
-This "score" is called "Effective Burnt Coins". To avoid a disproportionate benefit for early adopters, the Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins via block rewards.
+This "score" is called _Effective Burnt Coins_. To avoid a disproportionate benefit for early adopters, after a participant burns coins, its Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins via block rewards.
 
 ## Why Proof of Burn?
 
-Proof of Burn first sounds a bit crazy. But the concept has advantages over both Proof of Work and Proof of Stake. It can be a way to reach one of the most challenging goals of a usable crypto-currency: relative **value stability**.
+At a first glance, Proof of Burn can sound a bit crazy. But the concept has advantages over both Proof of Work and Proof of Stake. It can be a way to reach one of the most challenging goals of a usable crypto-currency: relative **value stability**.
 
 This is mainly because it rewards long-time investments more than any other known algorithm (at the time of writing). Short-time investors, e.g. those who want to participate in a pump-and-dump game, are largely responsible for the high volatily found in Bitcoin and other cryptocurrencies. This class of investors cannot benefit from the Proof of Burn algorithm. In contrast, with PoW cryptocurrencies short-term oriented miners often create artificial demand and - later - supply spikes, and in "high reward PoS cryptocurrencies" large stakeholders can get considerable amounts of currency units in a short time and sell it at the exchanges for fast profits. These strategies are not possible with Proof of Burn currencies. 
 
-There are possibly other effects that tend to a more stable value/price. For more information, read: **[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**
+There are possibly other effects that can stabilize value/price. For more information, read: **[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**
