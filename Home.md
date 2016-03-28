@@ -1,3 +1,5 @@
+**Welcome to the Slimcoin wiki!**
+
 **Slimcoin** is a energy-saving, fast-confirming and novel cryptocurrency. It is the first cryptocurrency using [Proof of Burn](https://en.bitcoin.it/wiki/Proof_of_burn) for block generation and currency distribution. Another highlight is the DCrypt algorithm, which is one of the most difficult algorithms to implement in an ASIC and suitable for CPU and GPU mining.
 
 ## What is Proof of Burn?
@@ -16,6 +18,6 @@ This "score" is called "Effective Burnt Coins". To avoid a disproportionate bene
 
 Proof of Burn first sounds a bit crazy. But the concept has advantages over both Proof of Work and Proof of Stake. It can be a way to reach one of the most challenging goals of a usable crypto-currency: value stability.
 
-This is mainly because it rewards long-time investments more than any other known algorithm (as of time of writing). Short-time investors, e.g. those who want to participate in a pump-and-dump game, cannot benefit of its algorithm. This is the case with PoW cryptocurrencies, where short-term oriented miners often create artificial demand and - later - supply spikes, and "high reward PoS cryptocurrencies" where large stakeholders can get considerable amounts of currency units in a short time. But it has also other implications.
+This is mainly because it rewards long-time investments more than any other known algorithm (at the time of writing). Short-time investors, e.g. those who want to participate in a pump-and-dump game, are largely responsible for the high volatily found in Bitcoin and other cryptocurrencies. They cannot benefit from the Proof of Burn algorithm. This is the case with PoW cryptocurrencies, where short-term oriented miners often create artificial demand and - later - supply spikes, and "high reward PoS cryptocurrencies" where large stakeholders can get considerable amounts of currency units in a short time. But it has also other implications.
 
-Read: [The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)
+Read: **[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**
