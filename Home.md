@@ -4,7 +4,7 @@
 
 ## What is Proof of Burn?
 
-Proof of burn is an energy-saving, long-term-investment-rewarding descentralized consensus mechanism [proposed by Iain Stewart as early as 2012](https://bitcointalk.org/index.php?topic=131139.0). Slimcoin is the first cryptocurrency to implement it as a block generation method and was created in May 2014 by an pseudonymous developer (he used the name slimcoin in this forum, John Smith on Github and P4Titan on Reddit).
+Proof of burn is an energy-saving, long-term-investment-rewarding descentralized consensus mechanism [proposed by Iain Stewart as early as 2012](https://bitcointalk.org/index.php?topic=131139.0). Slimcoin is the first cryptocurrency to implement it as a block generation method and was created in May 2014 by an pseudonymous developer (he used the name "slimcoin" on Bitcointalk, "John Smith" on Github and "P4Titan" on Reddit).
 
 ## How does Proof of Burn work?
 
