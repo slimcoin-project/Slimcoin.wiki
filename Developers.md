@@ -6,7 +6,7 @@
 ### Bugs
 See current bugs at: [Slimcoin Issues](https://github.com/slimcoin-project/Slimcoin/issues) 
 
-Although the client is usable (after some very severe bugs have fixed), there are some annoying bugs still. The most severe one is that the Linux client (all versions) and the v0.4 Windows client get stuck on some blocks. The Windows client 0.3.2 (based on Peercoin 2.5) does not have this problem, even under Wine. There are also minor issues like a freeze of the Windows 0.3.2 GUI after some time.
+Although the client is usable (after some very severe bugs have fixed), there are some annoying bugs still. The most severe one is that the Linux client (all versions) and the v0.4 Windows client get stuck on some blocks. The Windows client 0.3.2 (based on Peercoin 0.3) does not have this problem, even under Wine. There are also minor issues like a freeze of the Windows 0.3.2 GUI after some time.
 
 ### Code update
 
