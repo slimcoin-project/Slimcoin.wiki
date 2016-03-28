@@ -1,6 +1,6 @@
 **Slimcoin urgently needs developers!** The original developer, unfortunately, has abandoned the coin. There were some important improvements by other developers but there is still no stable development team.
 
-**As a Slimcoin developer, you can be part of the team behind one of the most revolutionary innovations** in decentralized payment systems and of a exciting economic experiment. Slimcoin, as the **first Proof of Burn coin**, has the potential to be, in the future, the most stable and usable cryptocurrency out there - the **cryptocoin for the masses** that Bitcoin still fails to be. **Proof of Burn is a major achievement because of its unique economic model - [here is why](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**.
+**As a Slimcoin developer, you can be part of the team behind one of the most revolutionary innovations** in decentralized payment systems and of a exciting economic experiment. Slimcoin, as the **first Proof of Burn coin**, has the potential to be, in the future, the **most stable and usable cryptocurrency** out there - the **cryptocoin for the masses** that Bitcoin still fails to be. Proof of Burn is a **major achievement** because of its unique economic model - **[here is why](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**.
 
 ## Current issues
 ### Bugs
