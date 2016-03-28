@@ -12,27 +12,10 @@ The more coins you destroy by burning, the higher the chances you find Proof-of-
 
 This "score" is called "Effective Burnt Coins". To avoid a disproportionate benefit for early adopters, the Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins.
 
-## The magic of Proof of Burn
+## Why Proof of Burn?
 
-Proof of burn has multiple advantages over both Proof of Work and Proof of Stake and some very interesting economic implications.
+Proof of Burn first sounds a bit crazy. But the concept has advantages over both Proof of Work and Proof of Stake. It can be a way to reach one of the most challenging goals of a usable crypto-currency: value stability.
 
-**Advantages over Proof of Work:**
+This is mainly because it rewards long-time investments more than any other known algorithm (as of time of writing). Short-time investors, e.g. those who want to participate in a pump-and-dump game, cannot benefit of its algorithm. This is the case with PoW cryptocurrencies, where short-term oriented miners often create artificial demand and - later - supply spikes, and "high reward PoS cryptocurrencies" where large stakeholders can get considerable amounts of currency units in a short time. But it has also other implications.
 
-*     Very low energy consumption
-*     No need to invest in powerful hardware
-*     No artificial price swings because of the "mining hardware" investment cycle or the influence of multipools
-
-
-**Advantages over Proof of Stake (including DPoS / PoS 2.0):**
-
-*     No simple "rich get richer" mechanism. Proof of burn rewards entrepreneurial risk, not wealth.
-*     While "staking" coins can be stolen hacking the private key, burnt coins cannot be "stolen". The most an attacker can get when he hacks a wallet are the PoB rewards, but incentive for this kind of attack is low as the attacker would have to wait a long time until he gets a significant amount of coins - and the legitimate owner of the key can also transfer these coins to another address.
-
-
-### The economic model
-
-Proof of Burn has at least three very interesting economic implications that can lead to a more stable price with less pump-and-dump bubbles.
-
-*     It rewards long-term investments: When you burn coins, you basically trade a short-term loss to a mid/long-term advantage. You will very probably get back your investment via the PoB reward mechanism (and probably even more), but you won't get it back immediately but after a certain amount of time. That means that the risk to make a long-term investment is rewarded directly by the PoB mechanism. Short term Pump and dump scenarios are obviously possible, but long-term involvement is explicitly made more profitable than in other cryptocurrencies. A high long term investor/short term investor rate should stabilize the price.
-*     Burnt coins are locked and can't be sold: After you burn coins, you cannot spend them anymore. So you can't sell them in a panic event and very probably there will be less sellers in a price crash. For this reason the participants in the Proof-of-burn mechanism can be seen as "backers" of the coin price, as the burnt coins are not part of the available supply.
-*     It is easier to burn coins when they are cheap. When price is low but fundamentals are sound, then the burn rate should be higher than in the times when coins are expensive, simply because it's cheaper to burn coins. Every coin burnt is rested from total supply. So supply tends to be smaller, the lower the price is - and that is a excellent condition to make the price rise again. That means that PoB probably has an inherent supply-follows-demand mechanism - something very difficult to implement as a separate "supply-regulating" algorithm.
+Read: [The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)
