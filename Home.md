@@ -12,7 +12,7 @@ In Proof of Burn, you transfer coins to a unspendable address in exchange for a 
 
 The more coins you destroy by burning, the higher the chances you find Proof-of-Burn blocks. It's not necessary to burn all the coins together: your "score" (probability to find a block) will also rise when you burn coins periodically. 
 
-This "score" is called "Effective Burnt Coins". To avoid a disproportionate benefit for early adopters, the Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins.
+This "score" is called "Effective Burnt Coins". To avoid a disproportionate benefit for early adopters, the Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins via block rewards.
 
 ## Why Proof of Burn?
 
