@@ -1,0 +1,25 @@
+**Slimcoin urgently needs developers!** The original developer, unfortunately, has abandoned the coin. There were some important improvements by other developers but there is still no stable development team.
+
+## Current issues
+### Bugs
+See current bugs at: [Slimcoin Issues](https://github.com/slimcoin-project/Slimcoin/issues) 
+
+Although the client is usable (after some very severe bugs have fixed), there are some annoying bugs still. The most severe one is that the Linux client (all versions) and the v0.4 Windows client get stuck on some blocks. The Windows client 0.3.2 (based on Peercoin 2.5) does not have this problem, even under Wine. There are also minor issues like a freeze of the Windows 0.3.2 GUI after some time.
+
+### Code update
+
+It is also worth mentioning that the codebase is still based on Bitcoin 0.6 - like Peercoin. That means that many improvements from newer Bitcoin releases did'nt "make it" still to the Slimcoin code. A code update would be very fine.
+
+To make the transition more easy, possibly Slimcoin will benefit from a newer Peercoin version (PPC 0.6) based on the Bitcoin 0.9 code which is "in the making", but development speed in Peercoin is pretty low. Another possibility is to take a peercoin-based coin that has already updated to a newer codebase, for example, Novacoin and Blackcoin. 
+
+### Long-term development decisions
+
+There has been a discussion if the PoS algorithm should be abandoned and Slimcoin being converted in a more simple, hybrid PoW/PoB coin.
+
+**Advantages**
+* No need to maintain the PoS code.
+* Possibly the PoS code is the reason for some bugs.
+
+**Disadvantages**
+* The security model of Slimcoin is based actually mainly on the PoS algorithm. So PoW would have to be re-implemented.
+* Three algorithms (PoW, PoS and PoW) make the game theory behind Slimcoin more complex. That means that there is no single group of investors that benefit disproportionately from the block rewards (like the miners in Bitcoin and the "forgers" in NXT), but there instead are three groups: miners, "holders" and "burners". This avoids centralization on a single group.
