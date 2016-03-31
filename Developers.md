@@ -18,10 +18,12 @@ To make the transition more easy, possibly Slimcoin will benefit from a newer Pe
 
 There has been a discussion if the PoS algorithm should be abandoned and Slimcoin being converted in a more simple, hybrid PoW/PoB coin.
 
-**Advantages**
+**Advantages of abandoning PoS**
 * No need to maintain the PoS code.
 * Possibly the PoS code is the reason for some bugs.
+* PoB, like PoS, is a energy-saving mechanism. Some think the two algorithms are redundant because of this fact.
 
-**Disadvantages**
+**Disadvantages of abandoning PoS**
 * The security model of Slimcoin is based actually mainly on the PoS algorithm. So PoW would have to be re-implemented.
-* Three algorithms (PoW, PoS and PoW) make the game theory behind Slimcoin more complex. That means that there is no single group of investors that benefit disproportionately from the block rewards (like the miners in Bitcoin and the "forgers" in NXT), but there instead are three groups: miners, "holders" and "burners". This avoids centralization on a single group.
+* Three algorithms (PoW, PoS and PoW) make the game theory behind Slimcoin more complex. That means that there is no single group of investors that benefit disproportionately from the block rewards (like the miners in Bitcoin and the "forgers" in NXT), but there instead are three groups: miners, "holders" (or "stakers") and "burners". This avoids centralization on a single group.
+* PoS allows non-technical users a simple "saving" strategy, with chances to get rewards without having to take the risks of Proof of Burn.
