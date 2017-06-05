@@ -4,7 +4,7 @@
 
 ## Download
 
-The actual release candidates are **v0.5**. Download them at the **[Releases]** page
+The actual release candidates are **v0.5**. Download them at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page
 
 The actual stable version is **v0.3.2**. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the **[newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112)**.
 
