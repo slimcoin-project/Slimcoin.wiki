@@ -4,6 +4,8 @@
 
 ## Download
 
+The actual release candidates are **v0.5**. Download them at the **[Releases]** page
+
 The actual stable version is **v0.3.2**. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the **[newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112)**.
 
 ## Developers
@@ -22,13 +24,15 @@ In Proof of Burn, you transfer coins to a unspendable address in exchange for a 
 
 The more coins you destroy by burning, the higher the chances you find Proof-of-Burn blocks. It's not necessary to burn all the coins together: your "score" (probability to find a block) will also rise when you burn coins periodically. 
 
+You can describe Proof of burn as *virtual mining*: For every coin you burn, you "buy" a virtual miner that has a *virtual hashrate* correlated to the cost of the burnt coins.
+
 This "score" is called _Effective Burnt Coins_. To avoid a disproportionate benefit for early adopters, after a participant burns coins, its Effective Burnt Coins value is lowered each block. It starts with 100% of the amount of coins burnt and decays until reaching zero in about a year. That means that you will have a long time to recover your destroyed coins via block rewards.
 
 ## Why Proof of Burn?
 
 At a first glance, Proof of Burn can sound a bit crazy. But the concept has advantages over both Proof of Work and Proof of Stake. It can be a way to reach one of the most challenging goals of a usable crypto-currency: relative **value stability**.
 
-This is mainly because it rewards long-time investments more than any other known algorithm (at the time of writing). 
+This is mainly because it rewards long-time investments more than any other known algorithm (at the time of writing).
 
 Short-time investors, e.g. those who want to participate in a pump-and-dump game, are largely responsible for the high volatily found in Bitcoin and other cryptocurrencies. This class of investors cannot benefit from the Proof of Burn algorithm. The PoB reward mechanism creates a steady, but comparatively slow income for investors. An investor can perfectly make profit burning Slimcoins, but he won't get his coins back immediately but after, at least, some weeks. One can say that in these weeks he is "backing" the value, because the burnt coins can't be sold (they are effectively removed from supply) and so they don't create selling pressure.
 
