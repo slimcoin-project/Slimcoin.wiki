@@ -2,11 +2,13 @@
 
 **Slimcoin** is a energy-saving, fast-confirming and novel cryptocurrency. It is the first cryptocurrency using [Proof of Burn](https://en.bitcoin.it/wiki/Proof_of_burn) for block generation and currency distribution. Another highlight is the DCrypt algorithm, which is one of the most difficult algorithms to implement in an ASIC and suitable for CPU and GPU mining.
 
+This wiki complements the [Slimcoin project web site](http://slimcoin-project.github.io) and contains user documentation and other information about the currency.
+
 ## Download
 
-The actual release candidates are **v0.5**. Download them at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page
+The actual release candidates are **v0.5**. They work pretty fine but still may contain bugs. Download them at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page.
 
-The actual stable version is **v0.3.2**. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the **[newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112)**.
+The stable version is **v0.3.2**. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the **[newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112)**.
 
 ## Developers
 
@@ -15,8 +17,6 @@ Development in Slimcoin is open to everyone. If you want to participate with dev
 ## What is Proof of Burn?
 
 Proof of burn is an energy-saving, long-term-investment-rewarding descentralized consensus mechanism [proposed by Iain Stewart as early as 2012](https://bitcointalk.org/index.php?topic=131139.0). Slimcoin is the first cryptocurrency to implement it as a block generation method and was created in May 2014 by an pseudonymous developer (he used the name "slimcoin" on Bitcointalk, "John Smith" on Github and "P4Titan" on Reddit).
-
-**[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**
 
 ## How does Proof of Burn work?
 
@@ -38,4 +38,4 @@ Short-time investors, e.g. those who want to participate in a pump-and-dump game
 
 In contrast, with PoW cryptocurrencies short-term oriented miners often create artificial demand and - later - supply spikes, and in "high reward PoS cryptocurrencies" large stakeholders can get considerable amounts of currency units in a short time and sell them at the exchanges for fast profits. These trading strategies are not possible with Proof of Burn currencies.
 
-There are possibly other effects that can stabilize value/price. For more information, read: **[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**
+There are possibly other effects that can stabilize value/price. For more information, read: **[The Magic of Proof of Burn](https://github.com/slimcoin-project/Slimcoin/wiki/The-magic-of-Proof-of-Burn)**.
