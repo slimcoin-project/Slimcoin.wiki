@@ -1,6 +1,11 @@
-In this page, you can **propose new features and improvements**.
+In this section of the wiki, you can **propose new features and improvements**.
 
-Simply add a new paragraph with title in the category where it belongs and describe it in the most detailed way possible. Add your username to the title and, if you want, a way to communicate with you.
+# How to submit a proposal
+
+First, you must register at Github, if you haven't. 
+
+Then, simply add a new paragraph with a title describing it, in the category where it belongs. Add a description, try to present it in the most detailed way possible. Add your username to the title and, if you want, add a way to communicate with you after the description.
+
 If your proposal section is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page (create a page Proposals/YourProposal) and link to it here.
 
 It is under evaluation if and how proposals could get a SIP (Slimcoin Improvement Proposal) number, like in Bitcoin's [BIP mechanism](https://github.com/bitcoin/bips).
