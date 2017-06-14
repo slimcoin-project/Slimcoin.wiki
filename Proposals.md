@@ -1,4 +1,30 @@
-In this page, you can propose new features and improvements.
+In this page, you can **propose new features and improvements**.
 
-Simply add a new paragraph with title and describe it in the most detailed way possible.
-If your proposal is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page and link it.
+Simply add a new paragraph with title in the category where it belongs and describe it in the most detailed way possible. Add your username to the title and, if you want, a way to communicate with you.
+If your proposal section is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page (create a page Proposals/YourProposal) and link to it here.
+
+It is under evaluation if and how proposals could get a SIP (Slimcoin Improvement Proposal) number, like in Bitcoin's [BIP mechanism](https://github.com/bitcoin/bips).
+
+# 1. Protocol improvements
+
+This section covers all proposals that touch the basic protocol and don't depend on the implementation (e.g. the specific client). Examples: Consensus mechanism (changes in PoW, PoS or PoB and basic rules like block size), networking, cryptographic enhancements (like Schnorr signatures), new Script opcodes.
+
+# 2. Interface & GUI improvements
+
+Here you can add proposals that add new usability features for the graphical client (slimcoin-qt) or for the headless CLI client (slimcoind), for example interface design, new graphical features etc.
+
+# 3. Other software features
+
+Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt) that do not fit in one of the two basic categories.
+
+# 4. Other software
+
+Proposals for other Slimcoin-related software than the reference implementation: Alternative & mobile clients, block explorers, e-commerce solutions, distributed publishing software, key generators, wallet tools and so on.
+
+# 5. Community, Communication & Outreach
+
+Here you can include proposals for the [project website](http://slimco.in) and for everything related to community discussion & communications (forums, chat, social media) and outreach (communication with external organizations, businesses and media, logos, communication & marketing strategies ...).
+
+# 6. Other
+
+All proposals that don't fit in one of the above categories (long term goals, use cases ...).
