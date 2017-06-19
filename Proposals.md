@@ -4,7 +4,7 @@ In this section of the wiki, you can **propose new features and improvements**.
 
 First, you must register at Github, if you haven't. 
 
-Then, simply add a new paragraph with a title describing it, in the category where it belongs. Add a description, try to present it in the most detailed way possible. Add your username to the title and, if you want, add a way to communicate with you after the description.
+Then, simply add a new paragraph with a title (create the second-range heading with *##* at the beginning) describing it, in the category where it belongs. Add a description, try to present it in the most detailed way possible. Add your username to the title and, if you want, add a way to communicate with you after the description.
 
 If your proposal section is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page (create a page Proposals/YourProposal) and link to it here.
 
@@ -18,7 +18,8 @@ This section covers all proposals that touch the basic protocol and don't depend
 
 Here you can add proposals that add new usability features for the graphical client (slimcoin-qt) or for the headless CLI client (slimcoind), for example interface design, new graphical features etc.
 
-· Add info about minted coins. (aIA78, aIA at bitcointalk.org). It could be a counter of "Mint by Burn" coins in "Overview" tab and a percent in order to verify the long term ROI of burned coins. In the same way, something similar for "Mint by Stake".
+## Add info about minted coins. (aIA78, aIA at bitcointalk.org). 
+It could be a counter of "Mint by Burn" coins in "Overview" tab and a percent in order to verify the long term ROI of burned coins. In the same way, something similar for "Mint by Stake".
 
 # 3. Other software features
 
