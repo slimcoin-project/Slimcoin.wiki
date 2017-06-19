@@ -18,6 +18,8 @@ This section covers all proposals that touch the basic protocol and don't depend
 
 Here you can add proposals that add new usability features for the graphical client (slimcoin-qt) or for the headless CLI client (slimcoind), for example interface design, new graphical features etc.
 
+· Add info about minted coins. (aIA78, aIA at bitcointalk.org). It could be a counter of "Mint by Burn" coins in "Overview" tab and a percent in order to verify the long term ROI of burned coins. In the same way, something similar for "Mint by Stake".
+
 # 3. Other software features
 
 Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt) that do not fit in one of the two basic categories.
