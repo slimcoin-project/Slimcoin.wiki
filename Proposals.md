@@ -21,6 +21,9 @@ Here you can add proposals that add new usability features for the graphical cli
 ## Add info about minted coins. (aIA78, aIA at bitcointalk.org). 
 It could be a counter of "Mint by Burn" coins in "Overview" tab and a percent in order to verify the long term ROI of burned coins. In the same way, something similar for "Mint by Stake".
 
+## Mining Info (mawaway)
+Add a verbose way (more verbose than getmininginfo) to know if you are mining with the wallet. It is currently hard to know whether you truly are mining or not.
+
 # 3. Other software features
 
 Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt) that do not fit in one of the two basic categories.
