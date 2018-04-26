@@ -13,7 +13,7 @@ Note that in all items the bytes are stored in reverse order. For example, if yo
 * **Transaction nTime** (8 bytes)
 * **Number of inputs** (1 byte)
 ### Second part - one by input
-* **Transaction output hash** (32 bytes)
+* **Output's transaction hash** (32 bytes)
 * **Number of transaction output** (4 bytes)
 * **Script length** (1 byte)
 * **Script** (variable length, defined in previous item)
