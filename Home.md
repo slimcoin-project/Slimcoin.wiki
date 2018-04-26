@@ -6,13 +6,19 @@ This wiki complements the [Slimcoin project web site](http://slimcoin-project.gi
 
 ## Download
 
-The actual release candidates are **v0.5**. They work pretty fine but still may contain bugs. Download them at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page.
+The current stable version is **v0.5**. Download the distinct versions at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page. Or checkout the **master** branch of the Slimcoin Github repo for bleeding-edge code.
 
-The stable version is **v0.3.2**. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the **[newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112)**.
+A legacy version, v0.3.2, still works but already misses some newer features. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the [newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112).
 
 ## Developers
 
 Development in Slimcoin is open to everyone. If you want to participate with development, you can read the [Developer's Page](https://github.com/slimcoin-project/Slimcoin/wiki/Developers).
+
+You can also browse the [Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/Proposals) if you want to fulfill a wish of a community member or simply need inspiration.
+
+## Documentation
+
+[Transaction format](https://github.com/slimcoin-project/Slimcoin/wiki/Transaction-Format) - The Slimcoin transaction format is similar but a little bit different from Bitcoin's.
 
 ## What is Proof of Burn?
 
