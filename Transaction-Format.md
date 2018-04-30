@@ -2,7 +2,7 @@ The **Slimcoin transaction format** is based on Peercoin's format.
 
 A transaction is normally stored in binary format and is displayed by the client in hexadecimal numbers. You can decode it into a human-readable (JSON) format with the *decoderawtransaction* command. The *createrawtransaction* command only supports a very basic transaction format. If you want to create more complex types (e.g. OP_RETURN, contracts, etc.) or want to read transactions from the raw blockchain data, you must bother with the hex format.
 
-Note that in all items the bytes are stored in reverse order. For example, if you want to encode a value of 0.01 SLM (which is equivalent to 10000 minimal Slimcoin units - the equivalent of Bitcoin's "Satoshis" -, in hex format: `00 00 00 00 00 00 27 01`), it becomes `10 27 00 00 00 00 00 00`.
+Note that in all items the bytes are stored in reverse order. For example, if you want to encode a value of 0.01 SLM (which is equivalent to 10000 minimal Slimcoin units - the equivalent of Bitcoin's "Satoshis" -, in hex format: `00 00 00 00 00 00 27 10`), it becomes `10 27 00 00 00 00 00 00`.
 
 (This is a draft, so it may contain errors or imprecisions.) 
 
