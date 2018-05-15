@@ -9,8 +9,8 @@ Note that in all items the bytes are stored in reverse order. For example, if yo
 ## A transaction - byte by byte
 
 ### First part - common to all transactions
-* **Transaction version** (8 bytes). It is currently 01000000
-* **Transaction nTime** (8 bytes)
+* **Transaction version** (4 bytes). It is currently 01000000
+* **Transaction nTime** (4 bytes)
 * **Number of inputs** (1 byte)
 ### Second part - one by input
 * **Output's transaction hash** (32 bytes)
@@ -18,14 +18,14 @@ Note that in all items the bytes are stored in reverse order. For example, if yo
 * **Script length** (1 byte)
 * **Script** (variable length, defined in previous item)
 ### Third part - common to all transactions
-* **Sequence** (8 bytes) (seems to be not used currently, will mostly be FFFFFFFF )
+* **Sequence** (4 bytes) (seems to be not used currently, will mostly be FFFFFFFF )
 * **Number of outputs** (2 bytes)
 ### Fourth part - one by output
-* **Value** (8 bytes). Take into account that Slimcoin's "granularity" is 0.000001 SLM and not 0.00000001 and that consensus enforces a minimum of 0.01 SLM (plus a 0.01 SLM/kB transaction fee) per output.
+* **Value** (8 bytes). Also called BTCnum in Bitcoin. Take into account that Slimcoin's "granularity" is 0.000001 SLM and not 0.00000001 and that consensus enforces a minimum of 0.01 SLM (plus a 0.01 SLM/kB transaction fee) per output.
 * **Scriptsig length** (1 byte)
 * **Scriptsig** (variable length, defined in the previous item)
 ### Fifth part - common to all transactions
-* **Block locktime** (8 bytes)
+* **Block locktime** (4 bytes)
 
 ## Credits
 
