@@ -23,7 +23,7 @@ Note that in all items the bytes are stored in reverse order. For example, if yo
 * **Script** (variable length, defined in previous item)
 ### Fourth part: common to all transactions
 * **Sequence** (4 bytes) (seems to be not used currently, will mostly be FFFFFFFF )
-* **Number of outputs** (2 bytes)
+* **Number of outputs** (1 byte)
 ### Fifth part - one by output
 * **Value** (8 bytes). Also called BTCnum in Bitcoin. Take into account that Slimcoin's "granularity" is 0.000001 SLM and not 0.00000001 and that consensus enforces a minimum of 0.01 SLM (plus a 0.01 SLM/kB transaction fee) per output.
 * **Scriptsig length** (1 byte)
