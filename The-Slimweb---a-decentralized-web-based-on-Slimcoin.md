@@ -47,6 +47,7 @@ However, we'll try to keep all apps **compatible** with current Slimweb pages. I
 * In the current version of Slimweb, **magnet links** are stored in the blockchain, containing a **torrent infohash** which becomes the identifier for the torrent file which points to the page contents. This is a simple and valid approach, but also rather limited. See below for future plans.
 * The current gateways only support **one-pager websites**. These can, however, integrate other Torrent files (for images, videos or even entire sub-websites).
 * New versions must all be inscribed in the Slimcoin blockchain. This has obviously scalability issues.
+* There are some caveats to access the Slimweb via HTTPS. For this reason, only HTTP is currently supported.
 
 ## Future plans
 
