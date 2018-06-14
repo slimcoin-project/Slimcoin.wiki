@@ -70,7 +70,7 @@ It should also be possible to update Slimweb websites via the Lightning network.
 
 ### Solid apps
 
-Solid is a collection of standards created by a group led by Tim Berners-Lee to create social media applications. It is planned to build social media apps for Slimweb.
+[Solid](https://solid.mit.edu/) is a collection of standards created by a MIT group led by Tim Berners-Lee to create decentralized, linked-data-based social media applications. It is planned to build social media apps for Slimweb.
 
 ### Following
 
