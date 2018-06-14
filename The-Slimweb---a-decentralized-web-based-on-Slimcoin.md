@@ -1,4 +1,4 @@
-*Note: This is a draft. The final version may differ from that document.*
+*Note: This is a draft. The final version may differ from this document.*
 
 ***
 
