@@ -5,7 +5,7 @@
 The **Slimweb** or **Slimcoin Web2Web** is an decentralized network of documents which aims to complement the **World Wide Web** (WWW).
 
 * **Publishers** can publish **websites** for an extremely low cost and (if they want) anonymously, and **update** them as they like.
-* **Internet users** can **read websites** without having to install third-party software, and be pointed automatically to the updated versions.
+* **Internet users** can **read websites** with a standard browser, without the need to install third-party software or having to use centralized servers, and are pointed automatically to the current version.
 * The identifiers of the web sites can be used for **payments** and **donations**.
 
 The Slimweb is based on previous work by elendirx ([Web2Web](https://github.com/elendirx/web2web)) and Graham Higgins ([ACME](https://github.com/gjhiggins/acme)) and the [WebTorrent](https://webtorrent.io) project. It is based on **semantic web** technologies. It adheres to the **KISS principle** (*keep it simple and stupid*) and is **open** for extensions. For example, it leaves the publisher the choice where to store the published documents - only if he wants he can pay a fee to a third party.
@@ -52,7 +52,7 @@ However, we'll try to keep all apps **compatible** with current Slimweb pages. I
 
 ### Trusty URIs
 
-Trusty URIs are a way to integrate a hash of a publication into an URI. In future Slimweb versions, they will provide an alternative way to magnet links to point to documents. They are more flexible and can be used to introduce additional layers between the blockchain and the BitTorrent network.
+[Trusty URIs](https://www.researchgate.net/publication/259845637_Trusty_URIs_Verifiable_Immutable_and_Permanent_Digital_Artifacts_for_Linked_Data) are a way to integrate a hash of a publication into an URI. In future Slimweb versions, they will provide an alternative way to magnet links to point to documents. They are more flexible and can be used to introduce additional layers between the blockchain and the BitTorrent network, with the potential to be used for a wide range of linked-data-based applications.
 
 ### Timestamped websites
 
