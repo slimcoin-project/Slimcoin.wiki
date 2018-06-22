@@ -1,0 +1,37 @@
+_This is a draft, it may contain errors. Please review!_
+
+***
+
+
+
+
+| Technology | Standard browser           | Publishing cost   | Anonymity | Censorship resistance 
+| -----------|---------------             | ------            | ---------------| ------------- |
+| Slimweb    | Yes, decentralized gateways| Free[1] / Reward for swarm | Via Tor | Basic (BitTorrent swarm) |
+| Shift      | Yes, centralized/decentralized DNS gateway[3]   | Reward for IPFS pinning  | Via Tor        | No (censorship by swarm operators)
+| Substratum | Yes, centralized DNS gateway| Reward for "node" (per access) | Yes (tor-like protocol?) | No (censorship by community governance)
+| Tron       | ?                          | Reward for IPFS pinning?  | ?  | ?
+| MaidSafe   | No                         | Reward for "vault" swarm  | Yes (own protocol)| Strong (Own protocol) |
+| Datacoin   | Potentially                | Free[1]             | Via Tor        | Strong (blockchain) 
+| Steem      | Yes, decentralized gateways  | Free[2]           | Via Tor        | Strong (blockchain) 
+| ZeroNet    | No (third-party software)    | Free             | Via Tor       | Basic (BitTorrent swarm)
+| Beaker     | No (third-party browser)     | Free             | ?             | ? 
+| Freenet    | No (third-party software)    | Free             | Yes (own protocol) | Strong (Own protocol)
+
+[1] - mandatory small transaction fee for inscription
+[2] - mandatory account creation fee, partially sponsored by project creators
+[3] - only publishers using the "official" gateway can use all features 
+
+
+| Technology | Base technology  | Blockchain usage       | Storage     |
+| -----------|---------------   | ------                 | ------------     |
+| Slimweb    | BitTorrent (WebTorrent)       | Identifier, data integrity, payment | Own device/Bittorrent swarm, server, blockchain (planned) |
+| Shift      | IPFS             | Identifier, payment    | private IPFS swarm |
+| Substratum | own protocol     | Payment                | node swarm |
+| Tron       | IPFS             | Identifier, payment, smart contracts | IPFS swarm |
+| MaidSafe   | own protocol (SAFE)    | Identifier, domain | node swarm |
+| Datacoin   | pure blockchain  | Storage                 |  Blockchain |
+| Steem      | pure blockchain  | Storage, payment/monetization | Blockchain |
+| ZeroNet    | BitTorrent       | No blockchain  | Own device/Bittorrent swarm |
+| Beaker     | Dat protocol     | No blockchain  | Own device/Dat swarm |
+| Freenet    | own protocol     | No blockchain  | Freenet anonymized swarm |
