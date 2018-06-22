@@ -9,7 +9,7 @@ _This is a draft, it may contain errors. Please review!_
 | -----------|---------------             | ------            | ---------------| ------------- |
 | _Slimweb_ (Web2Web)   | Yes, decentralized gateways| Free[1] / Reward for swarm | Via Tor | Basic (BitTorrent swarm) |
 | [Shift](https://shiftnrg.org)      | Yes, centralized/decentralized DNS gateway[3]   | Reward for IPFS pinning  | Via Tor        | No (censorship by swarm operators)
-| [Substratum](https://substratum.net) | Yes, centralized DNS gateway| Reward for "node" (per access) | Yes (tor-like protocol?) | No (censorship by community governance)
+| [Substratum](https://substratum.net) | Yes, centralized DNS gateway| Reward for "node" (per page-view) | Yes (tor-like protocol?) | No (censorship by community governance)
 | [Tron](https://tron.network)       | ?                          | Reward for IPFS pinning?  | ?  | ?
 | [MaidSafe](https://maidsafe.net)   | No                         | Reward for "vault" swarm  | Yes (own protocol)| Strong (Own protocol) |
 | [Datacoin](https://datacoin.info)   | Potentially                | Free[1]             | Via Tor        | Strong (blockchain) 
