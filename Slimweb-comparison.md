@@ -7,7 +7,7 @@ _This is a draft, it may contain errors. Please review!_
 
 | Technology | Standard browser           | Publishing cost   | Anonymity | Censorship resistance 
 | -----------|---------------             | ------            | ---------------| ------------- |
-| Slimweb    | Yes, decentralized gateways| Free[1] / Reward for swarm | Via Tor | Basic (BitTorrent swarm) |
+| Slimweb (Web2Web)   | Yes, decentralized gateways| Free[1] / Reward for swarm | Via Tor | Basic (BitTorrent swarm) |
 | Shift      | Yes, centralized/decentralized DNS gateway[3]   | Reward for IPFS pinning  | Via Tor        | No (censorship by swarm operators)
 | Substratum | Yes, centralized DNS gateway| Reward for "node" (per access) | Yes (tor-like protocol?) | No (censorship by community governance)
 | Tron       | ?                          | Reward for IPFS pinning?  | ?  | ?
@@ -25,7 +25,7 @@ _This is a draft, it may contain errors. Please review!_
 
 | Technology | Base technology  | Blockchain usage       | Storage     |
 | -----------|---------------   | ------                 | ------------     |
-| Slimweb    | BitTorrent (WebTorrent)       | Identifier, data integrity, payment | Own device/Bittorrent swarm, server, blockchain (planned) |
+| Slimweb (Web2Web) | BitTorrent (WebTorrent)   | Identifier, data integrity, payment | Own device/Bittorrent swarm, server, blockchain (planned) |
 | Shift      | IPFS             | Identifier, payment    | private IPFS swarm |
 | Substratum | own protocol     | Payment                | node swarm |
 | Tron       | IPFS             | Identifier, payment, smart contracts | IPFS swarm |
