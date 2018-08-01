@@ -17,4 +17,4 @@ addnode=145.239.189.106:41682
 
 Last updated: 2018-08-01
 
-**Note:** You can edit this page! Do you know a another node? Simply add it after the last one (above the three backticks). You can get a list of nodes with detailed information with the **getpeerinfo** command - simply copy & paste the IP address (with port) of every node.
+**Note:** You can edit this page! Do you know another node? Simply add it below the last one (above the three backticks). You can get a list of nodes with detailed information with the **getpeerinfo** command - simply copy & paste the IP address (with port) of every node.
