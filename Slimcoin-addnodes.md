@@ -12,9 +12,9 @@ addnode=5.9.44.190:37578
 addnode=185.79.5.221:58476
 addnode=145.239.189.106:41682
 ```
+Addnode list via ChainzID (https://chainz.cryptoid.info/slm/#!network)
 
 ```
-Addnode list via ChainzID (https://chainz.cryptoid.info/slm/#!network)
 addnode=107.181.164.1
 addnode=109.10.31.166
 addnode=109.173.210.42
