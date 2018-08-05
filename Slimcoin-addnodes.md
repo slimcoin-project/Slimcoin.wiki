@@ -11,7 +11,9 @@ addnode=83.63.149.22:41682
 addnode=5.9.44.190:37578
 addnode=185.79.5.221:58476
 addnode=145.239.189.106:41682
+```
 
+```
 Addnode list via ChainzID (https://chainz.cryptoid.info/slm/#!network)
 addnode=107.181.164.1
 addnode=109.10.31.166
@@ -51,10 +53,7 @@ addnode=144.76.64.49
 addnode=184.22.218.154
 addnode=165.228.111.200
 addnode=220.239.16.147
-
 ```
-
-
 
 Last updated: 2018-08-05
 
