@@ -32,7 +32,7 @@ How can readers now access the contents? They simply access a **Gateway** of the
 
 **Gateways** are HTML pages with a JavaScript app. Readers enter the identifier of the site they want to read and are served the newest version of the Slimweb page from the BitTorrent network. Gateways are very simple web apps that can be hosted on web servers, or even downloaded to the own computer or smartphone.
 
-To make things easier, the Gateways consult **SPARQL Blockchain endpoints**. These are apps that translate the contents of the Slimcoin blockchain into an established machine-readable language - [SPARQL](https://www.w3.org/TR/rdf-sparql-query/) - and store them in a database which can be accessed and queried freely by the Gateways. Most endpoints are hosted on Internet servers, but they can also be stored locally alongside with a Slimcoin client - for example if you want to be absolutely sure that the information has not been modified.
+To make things easier, the Gateways consult **SPARQL Blockchain endpoints**. These are apps that translate the contents of the Slimcoin blockchain into an established machine-readable language ([RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework)) and store them in a database which can be accessed and queried freely via [SPARQL](https://www.w3.org/TR/rdf-sparql-query/) (an standarized, open query language) by the Gateways. Most endpoints are hosted on Internet servers, but they can also be stored locally alongside with a Slimcoin client - for example if you want to be absolutely sure that the information has not been modified.
 
 Important: **Only the publisher needs a Slimcoin client**. Readers can read the pages also via gateways.
 
