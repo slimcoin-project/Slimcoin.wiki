@@ -5,6 +5,8 @@ High priority (would improve security greatly):
 
 Medium priority:
 * Transition to the new Peercoin codebase (based on Bitcoin 0.16+), including its new Proof of Stake algorithm and Segwit
+* Transition to new PPC codebase should be higher priority, but it's also a quite resource hog (muf18) 
 
 Low priority:
 * possibly: lower PoS block reward to 1% or 2% (following the "low-reward" Peercoin model)
+* Slimcoin economic model wasn't well thought, when there is period of continuous monetary inflation, and 0/no real volume on exchanges - that's what makes it currently a little too inflationary - PPC model is better in this regard, and should retain value within the network, instead of too much diluting it (muf18)
