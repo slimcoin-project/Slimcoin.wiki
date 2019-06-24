@@ -5,7 +5,8 @@ High priority (would improve security greatly):
 
 Medium priority:
 * Transition to the new Peercoin codebase (based on Bitcoin 0.16+), including its new Proof of Stake algorithm and Segwit
-* Transition to new PPC codebase should be higher priority, but it's also a quite resource hog (muf18) 
+* Transition to new PPC codebase should be higher priority, but it's also a quite resource hog (muf18)
+* Lower the mandatory transaction fee of 0.01 SLM. It's low now, but should SLM gain any value it will be soon too high. (This has afaik already happened on Peercoin, so we could simply copy their model)
 
 Low priority:
 * possibly: lower PoS block reward to 1% or 2% (following the "low-reward" Peercoin model)
