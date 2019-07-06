@@ -14,6 +14,8 @@ It is under evaluation if and how proposals could get a SIP (Slimcoin Improvemen
 
 This section covers all proposals that touch the basic protocol and don't depend on the implementation (e.g. the specific client). Examples: Consensus mechanism (changes in PoW, PoS or PoB and basic rules like block size), networking, cryptographic enhancements (like Schnorr signatures), new Script opcodes.
 
+See also: Hardfork wishlist
+
 # 2. Interface & GUI improvements
 
 Here you can add proposals that add new usability features for the graphical client (slimcoin-qt) or for the headless CLI client (slimcoind), for example interface design, new graphical features etc.
@@ -27,6 +29,12 @@ Add a verbose way (more verbose than getmininginfo) to know if you are mining wi
 # 3. Other software features
 
 Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt) that do not fit in one of the two basic categories.
+
+## Proof of Burn based tokens (d5000)
+
+Proof of Burn based tokens are a kind of tokens whose supply depends on the number of burnt coins - each PoB participant gets the same quantity of tokens than the burnt coins.
+
+Draft: [Proof of Burn based tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposal:_Proof_of_Burn_based_tokens)
 
 # 4. Other software
 
