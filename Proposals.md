@@ -6,7 +6,7 @@ First, you must register at Github, if you haven't.
 
 Then, simply add a new paragraph with a title (create the second-range heading with *##* at the beginning) describing it, in the category where it belongs. Add a description, try to present it in the most detailed way possible. Add your username to the title and, if you want, add a way to communicate with you after the description.
 
-If your proposal section is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page (create a page Proposals/YourProposal) and link to it here.
+If your proposal section is large (for example, if you already wrote code or a detailed implementation), you can create a sub-page of this page (create a page with the title *Proposal: YourProposal*) and link to it here.
 
 It is under evaluation if and how proposals could get a SIP (Slimcoin Improvement Proposal) number, like in Bitcoin's [BIP mechanism](https://github.com/bitcoin/bips).
 
@@ -34,7 +34,7 @@ Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt
 
 Proof of Burn based tokens are a kind of tokens whose supply depends on the number of burnt coins - each PoB participant gets the same quantity of tokens than the burnt coins.
 
-Draft: [Proof of Burn based tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposal:_Proof_of_Burn_based_tokens)
+Draft: [Proof of Burn based tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposal:-Proof-of-Burn-based-tokens)
 
 # 4. Other software
 
