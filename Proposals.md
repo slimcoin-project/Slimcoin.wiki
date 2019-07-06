@@ -34,7 +34,7 @@ Other features of the Slimcoin reference implementation (slimcoind & slimcoin-qt
 
 Proof of Burn based tokens are a kind of tokens whose supply depends on the number of burnt coins - each PoB participant gets the same quantity of tokens than the burnt coins.
 
-Draft: [Proof of Burn based tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposal:_Proof_of_Burn_based_tokens)
+Draft: [Proof of Burn based tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposals/Proof_of_Burn_based_tokens)
 
 # 4. Other software
 
