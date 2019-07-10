@@ -32,6 +32,8 @@ A Slimweb token could be used for payments and tips to site owners and content c
 ## Proof of Donation concept
 
 A possible hybrid Proof of Donation concept can use a token that tracks:
+
 * burnt coins
 * coins sent to a donation address
+
 This token can be used to vote for proposals for donations (See also "Shareholder Voting" at the [PeerAssets site](https://github.com/PeerAssets/WhitePaper) ).
