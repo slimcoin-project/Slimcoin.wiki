@@ -9,7 +9,7 @@ PoB-based tokens can be implemented with a modified version of [PeerAssets](http
 Proposed basic implementation concept based on PeerAssets:
 * Every distinct PoB based token is created with a deck spawning transaction.
 * Instead of giving only the deck creator the right to issue tokens ("card issuance" in PeerAssets), tokens can be created by any address that has sent coins to the Slimcoin burn address. The easiest way is probably that every burn transaction needs an own Card Issuance transaction. Maybe it is also possible to use the burn transaction itself as Card Issuance Transaction (to prevent innecessary blockchain bloat).
-* For this kind of token, the Proof-of-timeline mechanism needs to check additionally if the card issuance transaction was valid, i.e. is referencing a valid burn transaction from the same address. Otherwise, only the standard PeerAsset checks are needed.
+* For this kind of token, the Proof-of-timeline mechanism needs to check additionally if the card issuance transaction was valid, i.e. is referencing a valid burn transaction from the same address and that there is no more than one card issuance per burn transaction. Otherwise, only the standard PeerAsset checks are needed.
 
 # Economic considerations
 
