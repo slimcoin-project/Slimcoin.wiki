@@ -61,8 +61,8 @@ The software stack needs the following extensions:
 
 Clone the following repos from Github:
 
-https://github.com/d5000/pacli
-https://github.com/d5000/pypeerassets
+* https://github.com/d5000/pacli
+* https://github.com/d5000/pypeerassets
 
 Change in both to the AT branch.
 
