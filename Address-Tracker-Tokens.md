@@ -7,7 +7,7 @@
 # Concept and Use Cases
 
 * Simple Proof of Donation tokens (with centralized funds management, but trustless distribution)
-* Proof of Burn tokens: the tracked address can be unspendable, so "destroying" coins becomes rewarded by a token
+* [Proof of Burn tokens](https://github.com/slimcoin-project/Slimcoin/wiki/Proposal:-Proof-of-Burn-based-tokens): the tracked address can be unspendable, so "destroying" coins becomes rewarded by a token
 * ICOs, where the tokens are automatically assigned after buying them (without intervention of the ICO issuer)
 
 # Description and Terminology
