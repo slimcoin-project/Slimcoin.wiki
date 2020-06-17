@@ -2,7 +2,7 @@
 
 **WARNING**: Address-Tracker Tokens is still alpha-quality software. Do not use for productive purposes, as the rules of the tokens can still change. It is recommended to use it only on Testnet until beta launch (probably mid-2020).
 
-**Note** This is the original token concept, which is already under development. For the future trustless proof-of-donation concept which involves voting look at the [Donation Tracker Token](/Donation-Tracker-Tokens) (also called Proof of Donation token) draft.
+**Note** This is the original token concept, which is already under development. For the future trustless proof-of-donation concept which involves voting look at the [Donation Tracker Token](/slimcoin-project/Slimcoin/wiki/Donation-Tracker-Tokens) (also called Proof of Donation token) draft.
 
 # Concept and Use Cases
 
