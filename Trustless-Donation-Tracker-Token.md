@@ -25,12 +25,13 @@ We will use the following names for the entities in this token.
 * **Donor**: Donors are addresses/keys belonging to people who have donated to a specific Proposer via the PoD mechanism.
 * **Potential Donor**: Potential Donors are addresses/keys belonging to people who have set up a *Donation Address*.
 * **Donation Address**: An address created by Potential Donors containing the funds they want to spend to a Proposer.
-* **Token Distribution**: A regular event where a number of Token Units, defined by the Deck Issuer in the initial rules, is being distributed to Donors.
-* **Distribution Period**: A fixed interval of blocks, defined by the Deck Issuer in the initial rules, where a Token Distribution takes place.
+* **Token Distribution**: A regular event where a number of Token Units, defined by the Deck Issuer in the initial rules, is being distributed to Donors of the Proposers who were voted positively in the last Distribution Period.
+* **Distribution Period**: A fixed interval of blocks, defined by the Deck Issuer in the initial rules, where one Token Distribution takes place.
 * **Special Distribution Period**: The first Distribution Periods, where holders of another token can also vote.
-* **Slot**: The maximum proportion of the distributed tokens a Donor can get in a Distribution Period if he donates everything he has signalled. This number is a proportion of the total Token Units which will be distributed if a specific Proposer is voted positively.
-* **Donation HTLC**: A Hash Time Locked Contract between the Donor and the Proposer. The Donor locks the amount he wants to donate until the end of the distribution period via CLTV and additionally allows the Proposer to spend the funds if he knows a secret. The secret is released in the final period.
-* **Direct Donation Transaction**: Donors of the Final Slot Allocation Round instead donate directly with a standard (but *marked* transaction), as the sense of the HTLC is to ensure that for Donors there is *something at stake* if they don't donate, and in the final round this isn't necessary.
+* **Slot**: The maximum *proportion* of the distributed tokens a Donor can get in a Distribution Period. This number is a proportion of the total Token Units which will be distributed if a specific Proposer is voted positively. Slots are distributed in two phases with four rounds each.
+* **Slot Allocation Period**: A fixed interval of blocks, defined by the Proposer, which corresponds to the length of each round in the Slot allocation.
+* **Donation HTLC**: A Hash Time Locked Contract between the Potential Donor and the Proposer. The Potential Donor locks the amount he wants to donate until the end of the distribution period via [CheckLockTimeVerify](https://bitcoinmagazine.com/articles/checklocktimeverify-or-how-a-time-lock-patch-will-boost-bitcoin-s-potential-1446658530) and additionally allows the Proposer to spend the funds if he knows a secret. The secret is released in the final period. The reason for the Donation HTLC is to ensure that for Donors there is *something at stake* if they don't donate what they announced.
+* **Direct Donation Transaction**: Donors of the Final Slot Allocation Round instead donate directly with a standard (but *marked* transaction), as in the final round the Donation HTLC isn't necessary.
 
 # Basic workflow
 
@@ -38,11 +39,11 @@ We will use the following names for the entities in this token.
 
 The Deck Issuer, at any time, only for the transaction fees involved, can issue a Deck. He must specify:
 
-* The length of the Distribution Period, in blocks.
+* The length of the Distribution Period, in hundreds of blocks.
 * The number of tokens created in each Distribution Period.
 * Optional: The deck (ID) of a Token used for voting in the first Special Distribution Periods.
 * Optional: The number of Special Distribution Periods.
-* Optional: The minimal threshold for a Proposer to get voted positively. This applies to both rounds.
+* Optional: The minimal threshold for a Proposer to get voted positively. If specified, it applies to both voting rounds.
 * Optional: Swap data. This allows swaps between different versions of the token. The exact form is still to be defined (likely it will include: block hash (or number?) of the snapshot, number of "pre-mined" Token Units to be distributed.)
 
 Note: All pre-mined Token Units in a swap event have to be defined in the Deck Issuance Transaction. A *late premine* isn't possible in this kind of token, as this would imply trust in the Deck Issuer.
@@ -53,15 +54,15 @@ The Swap Transaction is a transaction where the Deck Issuer can distribute token
 
 ## Special Distribution Periods (SDP)
 
-The first distribution periods have some special characteristics. Because in the first round, there are no Token Holders still, the Deck Issuer has to specify the Deck of another token, the SDP Voting Token, whose holders can vote in the first rounds.
+The first distribution periods have some special characteristics. In the first round, there are still no holders of the Token. So the Deck Issuer has to specify the Deck ID of another existing token, called here *SDP Voting Token*, whose holders can vote in the first rounds. All kinds of PeerAssets tokens, including [AT tokens](./Address-Tracker-Tokens) (e.g. Proof of Burn tokens) can be used as SDP tokens.
 
 The number of Special Distribution Periods is specified by the Deck Issuer. In Token projects with an ambitious scope, it is advisable that this number is greater than 1, to make it more difficult for whales to control the voting process. A number between 5 and 10 may be ideal. To avoid lots of periods without any Proposer voted positively, the counter only increases if there is a valid Final Vote and there was an effective distribution of tokens.
 
-The voting weight of the SP Voting Token is decreased in a regular formula in every Distribution Period. (This can also be automatically: in this case, the other token holder could get, together, e.g. the weight of the distribution amount of half of the Special Distribution Periods.)
+The voting weight of the SP Voting Token decreases proportionally in each Distribution Period. This way, after half of the Distribution Periods the SP Voting Token retains only half of the total voting weight. 
 
 ## Donation process
 
-The distribution process is divided in *Distribution Periods*. For each round, a limited number of Token Units is released.
+The distribution process is divided into *Distribution Periods*. For each round, a limited number of Token Units is released.
 
 **Note:** All transactions that are shown as *marked* transfer the minimum amount of funds of a transaction (0.01 SLM) to the [P2TH](https://github.com/peercoin/P2TH) address of the Deck. This allows them to be consulted fastly.
 
