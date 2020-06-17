@@ -1,4 +1,4 @@
-The **Donation Tracker Token**, a **trustless Proof of Donation token**, is a token protocol which allows users to allocate funds for donations and vote to which beneficiary they will be spent. It is similar to an investment community.
+**Donation Tracker Tokens** is a token protocol for **trustless Proof of Donation tokens**. It allows users to allocate funds for donations and vote to which beneficiary they will be spent. It is similar to an investment community.
 
 # Abstract
 
