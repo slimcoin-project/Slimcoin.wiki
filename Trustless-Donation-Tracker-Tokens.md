@@ -78,13 +78,13 @@ The distribution process is divided into *Distribution Periods*. For each round,
 3. **Selection Vote:** Token holders (see "Who can vote") vote if a Proposer is selected. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
   * Optional: The Issuer can specify a threshold of minimal voting weight. If there is no threshold, any Proposer where there are more positive than negative votes is selected.
 
-4. **Initial Slot Allocation:** Slots are distributed according in four rounds. In each round, to claim the slot, the Potential Donor must create a *marked* Donation HTLC to the Proposer's address with a refund timelock which at least must be the last block of the Distribution Period the Proposer has defined for the termination of the work.
+4. **Initial Slot Allocation:** Slots are distributed in four rounds. The slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to all signalled donations. In each round, to claim the slot, the Potential Donor must create a *marked* Donation HTLC to the Proposer's address with a refund timelock which at least must be the last block of the Distribution Period the Proposer has defined for the termination of the work.
 
   * **Round 1**: A preliminary slot distribution is done according to the number of SLM that every Potential Donor who participated in 2. sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
 
   * **Round 2**: If there were distributed slots not claimed in Round 1, the Potential Donors who participated in Round 1 and have created the Donation HTLC filling 100% of their slot, can participate in this round either 1) with an output of the HTLC transaction that was not used for the donation, or 2) with additional funds sent to the address of this output with a *marked* transaction.
   
-  * **Round 3**: If there still are slots not claimed, round 2 is repeated. Only Potential Donors who participated in both round 1 and 2 and created a Donation HTLC filling 100% of their slot will participate in round 3.
+  * **Round 3**: If there are still slots not claimed, round 2 is repeated. Only Potential Donors who participated in both round 1 and 2 and created a Donation HTLC filling 100% of their slot will participate in round 3.
 
   * **Round 4**: If there still are slots not claimed, Round 4 is open to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
     * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
@@ -100,8 +100,8 @@ The distribution process is divided into *Distribution Periods*. For each round,
   * If the amount is lower, then the slot allocation is not modified. The Donors will use the Direct Donation Transaction and can chose to donate the lower amount getting fully funded.
   * In both cases, the remaining slots get distributed in the Final Slot Allocation Phase.
 
-7. **Confirmation Vote**: In the Distribution Period specified by the Proposer in his last Proposal Transacion, a second vote takes place, to determine if the project has fulfilled the expectations. In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind.
-  * If the result is Yes, the Donors can receive the reserved amount of Token Units once they can prove they sent them to the Proposer.
+7. **Confirmation Vote**: In the Distribution Period specified by the Proposer in his last Proposal Transaction, a second vote takes place, to determine if the project has fulfilled the expectations. In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind.
+  * If the result is Yes, the Donors can receive the reserved amount of Token Units once they can prove they sent the SLM to the Proposer.
   * If the result is No, the process is abandoned and the funds can be used again by the Potential Donors.
 
 8. **Token Allocation**: If there is more than one Proposer with a positive Confirmation Vote in this Distribution Period, then the Token Units corresponding to the Distribution Period are divided between the projects. The proportion of each project corresponds to the requested SLM in the last Proposal Transaction.
@@ -110,7 +110,7 @@ The distribution process is divided into *Distribution Periods*. For each round,
 
 10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the slots of their HTLCs, the remaining slots can be re-filled. It has four rounds. The main difference to the Intial Slot Allocation is that donors who want to claim a slot can opt directly for a Direct Donation Transaction.
 
-  * **Round 1**: Only Donors who completed the Donation are admitted. The priority is as follows:
+  * **Round 1**: Only Donors who completed the Donation and filled their complete slot are admitted. The priority is as follows:
      1) All additional outputs of the Donation HTLC or the Direct Donation Transaction
      2) Funds moved by the Donors to the same address where the additional output funds are located, in the case there are slots left.
      3) Only in the case there are still slots left, funds of new Potential Donors. They only compete for the slots not covered by the first-stage donors. They can signal these funds until a deadline, and after it, to claim the tokens, have to do a Direct Donation Transaction.
