@@ -25,7 +25,7 @@ We will use the following names for the entities in this token.
 * **Donor**: Donors are addresses/keys belonging to people who have donated to a specific Proposer via the PoD mechanism.
 * **Potential Donor**: Potential Donors are addresses/keys belonging to people who have set up a *Donation Address*.
 * **Donation Address**: An address created by Potential Donors containing the funds they want to spend to a Proposer.
-* **Token Distribution**: A regular event where a number of Token Units, defined by the Deck Issuer in the initial rules, is being distributed to Donors of the Proposers who were voted positively in the last Distribution Period.
+* **Token Distribution**: A regular event where a number of Token Units, defined by the Deck Issuer in the initial rules, is being distributed to the Donors of the Proposer's projects voted positively in the last Distribution Period.
 * **Distribution Period**: A fixed interval of blocks, defined by the Deck Issuer in the initial rules, where one Token Distribution takes place.
 * **Special Distribution Period**: The first Distribution Periods, where holders of another token can also vote.
 * **Slot**: The maximum *proportion* of the distributed tokens a Donor can get in a Distribution Period. This number is a proportion of the total Token Units which will be distributed if a specific Proposer is voted positively. Slots are distributed in two phases with four rounds each.
