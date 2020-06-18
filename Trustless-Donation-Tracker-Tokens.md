@@ -114,7 +114,7 @@ This has the following consequences:
 
 10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the slots of their HTLCs, the remaining slots are redistributed. It has four rounds. The main difference to the Initial Slot Allocation is that donors who want to claim a slot can opt directly for a Direct Donation Transaction.
 
-  * **Round 1**: Only Donors who completed the Donation and filled their complete slot are admitted. The priority is as follows:
+  * **Round 1**: Only the Donors who have completed the Donation and filled their slot completely are admitted. The priority is as follows:
      1) All additional outputs of the Donation HTLC or the Direct Donation Transaction
      2) Funds moved by the Donors to the same address where the additional output funds are located, in the case there are slots left.
      3) Only in the case there are still slots left, funds of new Potential Donors. They only compete for the slots not covered by the first-stage donors. They can signal these funds until a deadline, and after it, to claim the tokens, have to do a Direct Donation Transaction.
