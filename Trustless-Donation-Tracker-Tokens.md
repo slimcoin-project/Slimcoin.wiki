@@ -2,7 +2,7 @@
 
 # Abstract
 
-The Protocol describes a token based on a modification of PeerAssets, which is distributed in consecutive rounds to donors who send funds to the address of a project voted by the token holders as elegible.
+The Protocol describes a token based on a modification of PeerAssets, which is distributed in consecutive rounds to donors who send funds to the address of a project voted by the token holders as eligible.
 
 # Other characteristics
 
@@ -30,33 +30,33 @@ We will use the following names for the entities in this token.
 * **Special Distribution Period**: The first Distribution Periods, where holders of another token can also vote.
 * **Slot**: The maximum *proportion* of the distributed tokens a Donor can get in a Distribution Period. This number is a proportion of the total Token Units which will be distributed if a specific Proposer is voted positively. Slots are distributed in two phases with four rounds each.
 * **Slot Allocation Period**: A fixed interval of blocks, defined by the Proposer, which corresponds to the length of each round in the Slot allocation.
-* **Donation HTLC**: A Hash Time Locked Contract between the Potential Donor and the Proposer. The Potential Donor locks the amount he wants to donate until the end of the distribution period via [CheckLockTimeVerify](https://bitcoinmagazine.com/articles/checklocktimeverify-or-how-a-time-lock-patch-will-boost-bitcoin-s-potential-1446658530) and additionally allows the Proposer to spend the funds if he knows a secret. The secret is released in the final period. The reason for the Donation HTLC is to ensure that for Donors there is *something at stake* if they don't donate what they announced.
-* **Direct Donation Transaction**: Donors of the Final Slot Allocation Round instead donate directly with a standard (but *marked* transaction), as in the final round the Donation HTLC isn't necessary.
+* **Donation HTLC**: A Hash Time Locked Contract between the Potential Donor and the Proposer. The Potential Donor locks the amount he wants to donate until the end of the distribution period via [CheckLockTimeVerify](https://bitcoinmagazine.com/articles/checklocktimeverify-or-how-a-time-lock-patch-will-boost-bitcoin-s-potential-1446658530) and additionally allows the Proposer to spend the funds if he receives the secret from the Donor. The secret is released in the final period. The reason for the Donation HTLC is to ensure that for Donors there is *something at stake* if they don't donate what they announced.
+* **Direct Donation Transaction**: The Donors participating in the Final Slot Allocation Round will be donating directly with a standard (but *marked*) transaction, as in the final round the Donation HTLC isn't necessary.
 
 # Basic workflow
 
 ## Deck Issuance
 
-The Deck Issuer, at any time, only for the transaction fees involved, can issue a Deck. He must specify:
+The Deck Issuer can issue a Deck at any time at the cost of just the transaction fees involved. He must specify:
 
 * The length of the Distribution Period, in hundreds of blocks.
 * The number of tokens created in each Distribution Period.
 * Optional: The deck (ID) of a Token used for voting in the first Special Distribution Periods.
 * Optional: The number of Special Distribution Periods.
 * Optional: The minimal threshold for a Proposer to get voted positively. If specified, it applies to both voting rounds.
-* Optional: Swap data. This allows swaps between different versions of the token. The exact form is still to be defined (likely it will include: block hash (or number?) of the snapshot, number of "pre-mined" Token Units to be distributed.)
+* Optional: Swap data. This allows swaps between different versions of the token. The exact form is still to be defined (it will probably include: block hash (or number?) of the snapshot, number of "pre-mined" Token Units to be distributed.)
 
 Note: All pre-mined Token Units in a swap event have to be defined in the Deck Issuance Transaction. A *late premine* isn't possible in this kind of token, as this would imply trust in the Deck Issuer.
 
 ## Swap Transaction (optional)
 
-The Swap Transaction is a transaction where the Deck Issuer can distribute tokens to holders of another token. The exact format is still not defined. The Swap Transaction is preferrably being carried out only shortly after the Deck Issuance.
+The Swap Transaction is a transaction where the Deck Issuer can distribute tokens to the holders of another token. The exact format is still to be defined. The Swap Transaction is preferrably being carried out only shortly after the Deck Issuance.
 
 ## Special Distribution Periods (SDP)
 
 The first distribution periods have some special characteristics. In the first round, there are still no holders of the Token. So the Deck Issuer has to specify the Deck ID of another existing token, called here *SDP Voting Token*, whose holders can vote in the first rounds. All kinds of PeerAssets tokens, including [AT tokens](./Address-Tracker-Tokens) (e.g. Proof of Burn tokens) can be used as SDP tokens.
 
-The number of Special Distribution Periods is specified by the Deck Issuer. In Token projects with an ambitious scope, it is advisable that this number is greater than 1, to make it more difficult for whales to control the voting process. A number between 5 and 10 may be ideal. To avoid lots of periods without any Proposer voted positively, the counter only increases if there is a valid Final Vote and there was an effective distribution of tokens.
+The number of the Special Distribution Periods is specified by the Deck Issuer. In Token projects with an ambitious scope, it's advisable that this number is greater than 1, to make it more difficult for whales to control the voting process. A number between 5 and 10 may be ideal. To avoid lots of periods without any Proposer voted positively, the counter only increases if there is a valid Final Vote and there was an effective distribution of tokens.
 
 The voting weight of the SP Voting Token decreases proportionally in each Distribution Period. This way, after half of the Distribution Periods the SP Voting Token retains only half of the total voting weight. 
 
@@ -73,27 +73,26 @@ The distribution process is divided into *Distribution Periods*. For each round,
   * Length of the Slot Allocation Period, in blocks.
   * Optional: The address which should be funded. (Default: address of the first input used in this transaction.)
 
-2. **Selection Vote:** Token holders (see "Who can vote") vote if a Proposer is selected. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
-  * Optional: The Issuer can specify a threshold of minimal voting weight. If there is no threshold, any Proposer where there are more positive than negative votes is selected.
+2. **Selection Vote:** At this phase the token holders (see "Who can vote") are voting for the Proposer's projects. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
+  * Optional: The Issuer can specify a threshold of the minimal voting weight. If there is no threshold, any Proposer where there are more positive than negative votes is selected.
 
-3. **Funds Signalling:** People who want to participate in the token distribution process of a Proposer (*Potential Donors*) move the funds they wish to donate with a *marked* transaction to a *Donation Address*. (Note: Informal signalling of interest and potential donations, e.g. on forums, can and should occur before the Selection Vote, but doesn't need to involve on-chain transactions).
+3. **Funds Signalling:** People who want to participate in the token distribution process of a Proposer (*Potential Donors*) move the funds they wish to donate with a *marked* transaction to a *Donation Address*. (Note: The Donors and the Voters informal signalling of interest can and should occur before the Selection Vote (e.g. on forums), but doesn't need to involve on-chain transactions).
 
 4. **Initial Slot Allocation:** Slots are distributed in four rounds. The Slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to the Requested Amount. In each round, to claim the Slot, the Potential Donor must create a *marked* Donation HTLC to the Proposer's address with a refund timelock which at least must be the last block of the Distribution Period the Proposer has defined for the termination of the work.
 
-  * **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in 2. sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
+  * **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Funds signalling (see 3. above) has sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
 
-  * **Round 2**: If there were distributed Slots not claimed in Round 1, the Potential Donors who participated in Round 1 and have created the Donation HTLC filling 100% of their slot, can participate in this round either 1) with an output of the HTLC transaction that was not used for the donation, or 2) with additional funds sent to the address of this output with a *marked* transaction.
+  * **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created the Donation HTLC filling 100% of their slot, can participate in this round either 1) with an output of the HTLC transaction that was not used for the donation, or 2) with additional funds sent to the address of this output with a *marked* transaction.
   
-  * **Round 3**: If there are still Slots not claimed or some were not fully filled, round 2 is repeated. Only Potential Donors who participated in both round 1 and 2 and created a Donation HTLC filling 100% of their slot will participate in round 3.
+  * **Round 3**: If there are still unclaimed or not fully filled Slots left, the Round 2 is repeated. Only Potential Donors who have participated in both round 1 and 2 and have created a Donation HTLC filling 100% of their slot will participate in round 3.
 
-  * **Round 4**: If there still are slots not claimed, Round 4 is open to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
+  * **Round 4**: If there are still unclaimed slots left, Round 4 opens to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
     * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
-    * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation HTLC, until the slots are full. If one slot isn't filled, its tokens are assignated to the next donor who signalled.
+    * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation HTLC, until the slots are full. If one slot isn't filled, its tokens are assigned to the next donor who has signalled.
 
+5. Proposer decides, according to the timelocked funds, if to start working on that conditions. If not, then it is advisable that the Voters vote for No in the second round.
 
-5. Proposer decides, according to the timelocked funds, if he starts work or not. If not, then it is advisable that the Voters vote for No in the second round.
-
-6. **Proposal Modification** (Optional): If the Proposer wants to extend the Time To Completion or change the Requested Amount needed (e.g. if the price of SLM moved drastically up or downside), they can issue another Proposal Transaction before the *start* of the Distribution Period they mentioned in their last Proposal Transaction with their Time To Completion entry. This must be done from the same address than the first Proposal Transaction to not lose a positive Voting Round.
+6. **Proposal Modification** (Optional): If the Proposer wants to extend the Time To Completion or to change the Requested Amount needed (e.g. if the price of SLM moved drastically up or downside), they can issue another Proposal Transaction before the *start* of the Distribution Period they mentioned in their last Proposal Transaction with their Time To Completion entry. This must be done from the same address of the first Proposal Transaction to avoid losing the positive Selection Vote outcome.
 
 **Note**: Only the last Proposal Modification is taken into account for the remaining process.
 
@@ -105,7 +104,7 @@ This has the following consequences:
   * If the amount is lower, then the Donors will have to send less than the amount in their Donation HTLC to fill their Slot. In this case they can use a Direct Donation Transaction for the full donation amount.
   * In both cases, the remaining Slots and parts of Slots which are not completely filled, become distributed in the Final Slot Allocation Phase.
 
-7. **Confirmation Vote**: In the Distribution Period specified by the Proposer in the Time To Completion entry of his last Proposal Transaction, a second vote takes place, to determine if the project has fulfilled the expectations. In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind.
+7. **Confirmation Vote**: Within the Distribution Period specified by the Proposer in the Time To Completion entry of his last Proposal Transaction, a second vote takes place, to determine if the project has fulfilled the expectations. In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind.
   * If the result is Yes, the Donors can receive the reserved amount of Token Units once they can prove they sent the SLM to the Proposer.
   * If the result is No, the process is abandoned and the funds can be used again by the Potential Donors.
 
@@ -113,17 +112,17 @@ This has the following consequences:
 
 9. **Effective Donation**: The Donors have to release their secrets of the Donation HTLCs to be able to claim the Token Units corresponding to their slot. The Proposer must move the funds until a deadline corresponding to the end of the timelocks. If he doesn't, then the Donor has the option of a Direct Donation Transaction until a second deadline.
 
-10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the slots of their HTLCs, the remaining slots can be re-filled. It has four rounds. The main difference to the Intial Slot Allocation is that donors who want to claim a slot can opt directly for a Direct Donation Transaction.
+10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the slots of their HTLCs, the remaining slots are redistributed. It has four rounds. The main difference to the Initial Slot Allocation is that donors who want to claim a slot can opt directly for a Direct Donation Transaction.
 
   * **Round 1**: Only Donors who completed the Donation and filled their complete slot are admitted. The priority is as follows:
      1) All additional outputs of the Donation HTLC or the Direct Donation Transaction
      2) Funds moved by the Donors to the same address where the additional output funds are located, in the case there are slots left.
      3) Only in the case there are still slots left, funds of new Potential Donors. They only compete for the slots not covered by the first-stage donors. They can signal these funds until a deadline, and after it, to claim the tokens, have to do a Direct Donation Transaction.
 
-  * **Round 2**: Those first-round donors that filled their slot of Round 2 100% and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round. If slots are not filled, new donors can jump in, but as in round 1, they only compete for the remaining slots.
+  * **Round 2**: Those first-round donors that have fully filled their slot during the Round 1 and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round. If slots are not filled, new donors can jump in, but as in round 1, they only compete for the remaining slots.
 
   * **Round 3**: Equal priority for all donors, for the slots left, they're distributed among them. (Obviously first-stage donors can also participate in this round, if they still want to donate more).
 
-  * **Round 4**: First-come-first serve. Like in Round 4 of the Initial Slot Allocation, in two phases, with a signalling phase. The Donation HTLC is replaced by a Direct Donation Transaction.
+  * **Round 4**: First-come-first-serve. Like in Round 4 of the Initial Slot Allocation, in two phases, with a signalling phase. The Donation HTLC is replaced by a Direct Donation Transaction.
 
-11. If there are slots not filled, the Token Units corresponding to them can be claimed by the Proposer.
+11. If there are slots not filled, the remaining Token Units can be claimed by the Proposer.
