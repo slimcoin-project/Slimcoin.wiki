@@ -73,10 +73,10 @@ The distribution process is divided into *Distribution Periods*. For each round,
   * Length of the Slot Allocation Period, in blocks.
   * Optional: The address which should be funded. (Default: address of the first input used in this transaction.)
 
-2. **Funds Signalling:** People who want to participate in the token distribution process of a Proposer (*Potential Donors*) move the funds they wish to donate with a *marked* transaction to a *Donation Address*.
-
-3. **Selection Vote:** Token holders (see "Who can vote") vote if a Proposer is selected. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
+2. **Selection Vote:** Token holders (see "Who can vote") vote if a Proposer is selected. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
   * Optional: The Issuer can specify a threshold of minimal voting weight. If there is no threshold, any Proposer where there are more positive than negative votes is selected.
+
+3. **Funds Signalling:** People who want to participate in the token distribution process of a Proposer (*Potential Donors*) move the funds they wish to donate with a *marked* transaction to a *Donation Address*. (Note: Informal signalling of interest and potential donations, e.g. on forums, can and should occur before the Selection Vote, but doesn't need to involve on-chain transactions).
 
 4. **Initial Slot Allocation:** Slots are distributed in four rounds. The slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to all signalled donations. In each round, to claim the slot, the Potential Donor must create a *marked* Donation HTLC to the Proposer's address with a refund timelock which at least must be the last block of the Distribution Period the Proposer has defined for the termination of the work.
 
