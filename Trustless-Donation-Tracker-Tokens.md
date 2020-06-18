@@ -90,7 +90,7 @@ The distribution process is divided into *Distribution Periods*. For each round,
     * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
     * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation HTLC, until the slots are full. If one slot isn't filled, its tokens are assigned to the next donor who has signalled.
 
-5. Proposer decides, according to the timelocked funds, if to start working on that conditions. If not, then it is advisable that the Voters vote for No in the second round.
+5. Proposer decides, according to the timelocked funds, if to start working on that conditions. If not, then it's advisable that the Voters vote for No in the second round.
 
 6. **Proposal Modification** (Optional): If the Proposer wants to extend the Time To Completion or to change the Requested Amount needed (e.g. if the price of SLM moved drastically up or downside), they can issue another Proposal Transaction before the *start* of the Distribution Period they mentioned in their last Proposal Transaction with their Time To Completion entry. This must be done from the same address of the first Proposal Transaction to avoid losing the positive Selection Vote outcome.
 
