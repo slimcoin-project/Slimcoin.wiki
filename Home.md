@@ -14,7 +14,7 @@ A legacy version, v0.3.2, still works but already misses some newer features. Fo
 
 Development in Slimcoin is open to everyone. If you want to participate with development, you can read the [Developer's Page](https://github.com/slimcoin-project/Slimcoin/wiki/Developers).
 
-You can also browse the [Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/Proposals) if you want to contribute to the growth of Slimcoin's infrastructure or jus need some inspiration.
+You can also browse the [Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/Proposals) section if you want to contribute to the growth of Slimcoin's infrastructure or just need some inspiration.
 
 ## Documentation
 
