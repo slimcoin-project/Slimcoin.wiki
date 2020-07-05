@@ -33,4 +33,4 @@ Note that in all items the bytes are stored in reverse order. For example, if yo
 
 ## Credits
 
-This article is based on the [Anatomy of the Genesis Block](http://slimco.in/anatomy-genesis-block/) on the Slimcoin homepage, by Graham Higgins, and [Bitcoins the Hard Way](http://www.righto.com/2014/02/bitcoins-hard-way-using-raw-bitcoin.html), by Ken Shirriff, and own investigations.
+This article is based on the [Anatomy of the Genesis Block](http://slimcoin.info/anatomy-genesis-block/) on the Slimcoin homepage, by Graham Higgins, and [Bitcoins the Hard Way](http://www.righto.com/2014/02/bitcoins-hard-way-using-raw-bitcoin.html), by Ken Shirriff, and own investigations.
