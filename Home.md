@@ -36,7 +36,7 @@ This "score" is called _Effective Burnt Coins_. To avoid a disproportionate bene
 
 ## Why Proof of Burn?
 
-At a first glance, Proof of Burn can sound a bit unconventional. But the concept has advantages over both the Proof of Work and the Proof of Stake. It may be one of the elements useful to reach one of the most challenging goals of a usable crypto-currency: relative **value stability**.
+At a first glance, the idea of Proof of Burn can sound a bit unconventional. But the concept has advantages over both the Proof of Work and the Proof of Stake. It may be one of the elements useful to reach one of the most challenging goals of a usable crypto-currency: relative **value stability**.
 
 This is mainly because it rewards the long-time investments.
 
