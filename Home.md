@@ -22,13 +22,13 @@ You can also browse the [Proposals section](https://github.com/slimcoin-project/
 
 ## What is Proof of Burn?
 
-Proof of burn is an energy-saving, long-term-investment-rewarding decentralized consensus mechanism [proposed by Iain Stewart as early as 2012](https://bitcointalk.org/index.php?topic=131139.0). Slimcoin is the first cryptocurrency to implement it as a block generation method and was created in May 2014 by an pseudonymous developer (he used the name "slimcoin" on Bitcointalk, "John Smith" on Github and "P4Titan" on Reddit).
+Proof of Burn is an energy-saving, long-term-investment-rewarding decentralized consensus mechanism [proposed by Iain Stewart as early as 2012](https://bitcointalk.org/index.php?topic=131139.0). Slimcoin is the first cryptocurrency to implement it as a block generation method and was created in May 2014 by an pseudonymous developer (he used the name "slimcoin" on Bitcointalk, "John Smith" on Github and "P4Titan" on Reddit).
 
 ## How does Proof of Burn work?
 
 In Proof of Burn, you transfer coins to a unspendable address in exchange for a probability to find Proof-of-Burn blocks and get block rewards regularly.
 
-You can describe Proof of burn as *virtual mining*: For every coin you burn, you "buy" a virtual miner that has a *virtual hashrate* correlated to the cost of the burnt coins.
+You can describe Proof of Burn as *virtual mining*: For every coin you burn, you "buy" a virtual miner that has a *virtual hashrate* correlated to the cost of the burnt coins.
 
 Thus the more coins you burn, the higher the chances you find Proof-of-Burn blocks. It's not necessary to burn all the coins together: your "score" (probability to find a block) will also rise when you burn coins periodically. 
 
