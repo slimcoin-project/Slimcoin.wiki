@@ -1,3 +1,5 @@
+(**Note**: This is an essay and expresses the personal opinion of its author.)
+
 Proof of burn has multiple advantages over both Proof of Work and Proof of Stake and some very interesting economic implications.
 
 **Advantages over Proof of Work:**
