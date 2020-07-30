@@ -42,7 +42,7 @@ Proposals for other Slimcoin-related software than the reference implementation:
 
 # 5. Community, Communication & Outreach
 
-Here you can include proposals for the [project website](http://slimco.in) and for everything related to community discussion & communications (forums, chat, social media) and outreach (communication with external organizations, businesses and media, logos, communication & marketing strategies ...).
+Here you can include proposals for the [project website](https://slimcoin.info) and for everything related to community discussion & communications (forums, chat, social media) and outreach (communication with external organizations, businesses and media, logos, communication & marketing strategies ...).
 
 # 6. Other
 
