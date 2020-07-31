@@ -2,7 +2,7 @@
 
 **Slimcoin** is a energy-saving, fast-confirming and novel cryptocurrency. It's the first cryptocurrency using [Proof of Burn](https://en.bitcoin.it/wiki/Proof_of_burn) for block generation and currency distribution. Another highlight is the DCrypt algorithm, which is one of the most difficult algorithms to implement in an ASIC and suitable for CPU and GPU mining.
 
-This wiki complements the [Slimcoin project web site](https://slimcoin.info) and contains user documentation and other information about the currency.
+This wiki complements the [Slimcoin project web site](http://slimcoin.info) and contains user documentation and other information about the currency.
 
 ## Download
 
