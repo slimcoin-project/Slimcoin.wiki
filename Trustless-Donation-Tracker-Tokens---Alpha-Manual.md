@@ -1,5 +1,7 @@
 # Proof of Donation Alpha Documentation
 
+(work in progress ... not finished yet!)
+
 # Installation
 
 ## Requirements
