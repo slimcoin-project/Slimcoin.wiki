@@ -111,7 +111,7 @@ Mandatory:
 
 Optional:
 
-* CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
+* CHANGE: Change address (default: address used to send).
 
 ## Issuing the tokens.
 
