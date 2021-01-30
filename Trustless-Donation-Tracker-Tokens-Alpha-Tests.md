@@ -127,7 +127,11 @@ f) Proposer issuance. If there are still tokens left, the Proposer can claim the
 
 You can always check the current period of the test with the following command:
 
-    pacli deck check_period PROPOSAL_TXID
+    pacli proposal current_period PROPOSAL_TXID
+
+If you want to check other blockheights:
+
+    pacli proposal current_period PROPOSAL_TXID --blockheight=BLOCKHEIGHT
 
 ## Test 1: Voting test (End of January 2021 - First February week)
 
@@ -197,9 +201,13 @@ Note: Your first vote (per voting address) always counts. If you repeat the vote
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli transaction dt_get_votes PROPOSAL_TXID PHASE
+    pacli proposal dt_get_votes PROPOSAL_TXID PHASE
+
+PHASE can be 0 or 1, 0 being the initial phase, 1 the final phase.
 
 This shows how many positive and negative votes the Proposal got. The votes are already weighted by the balance of the Voting Token each voter had at the start of the voting round. So if you had 3 tokens at this moment, you will have 3 times more voting weight than an user with 1 token.
+
+(This function can be a little bit slow. There are lots of calculations involved.)
 
 ### Play around with the voting token
 
