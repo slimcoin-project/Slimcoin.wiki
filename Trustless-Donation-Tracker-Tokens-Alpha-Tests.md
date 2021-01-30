@@ -13,38 +13,38 @@ NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 3) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
 
-    cd /path/to/installation
+       cd /path/to/installation
 
 
 4) Download the **at** branch of pypeerassets here:
 
 
-    git clone https://github.com/d5000/pypeerassets.git
-    git checkout at
+       git clone https://github.com/d5000/pypeerassets.git
+       git checkout at
 
 
 5) Download the **at** branch of pacli here:
 
 
-    git clone https://github.com/d5000/pypeerassets.git
-    git checkout at
+       git clone https://github.com/d5000/pypeerassets.git
+       git checkout at
 
 
 6) Change to the folders where pypeerassets and pacli are installed. To complete the installation you need to install them with pip3 so all requirements are solved and the program is added to the PYTHONPATH.
 
 
-    cd path/to/pypeerassets
-    pip3 install .
+       cd path/to/pypeerassets
+       pip3 install .
 
-    cd path/to/pacli
-    pip3 install .
+       cd path/to/pacli
+       pip3 install .
 
 
 (the "period" symbol is mandatory.)
 
 7) You can use pacli now in the following way, while Peercoin Testnet is running:
 
-      pacli command_category command
+       pacli command_category command
 
 The interesting command categories are deck, address, transaction, or card.
 
