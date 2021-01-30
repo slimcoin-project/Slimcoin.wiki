@@ -2,6 +2,8 @@ Here you can find instructions for the Proof of Donation tests of Q1 2021. (**St
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
+I also recommend all participants to read the [description of this token](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) before participating. It is a token with pretty complex rules but they all have a purpose (mainly regarding incentives/game theory).
+
 # How to participate
 
 ## Needed software
@@ -157,19 +159,39 @@ To vote, you need to request some **voting tokens**. This is necessary because a
 
 ### Preparation 2: Initialize deck
 
-Insert the following command:
+First: Your peercoin client must run all the time in headless/daemon mode, so if you haven't, start it:
+
+    peercoind -testnet
+
+Second: You must type the following command:
 
     pacli deck dt_init DECK_ID
 
-This imports relevant addresses into your wallet: all P2TH addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
+This imports relevant addresses into your wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
 
-### Voting 
+### Voting
+
+Before you vote make sure you have at least a balance of 0.02 testnet PPC (in a single output) for fees.
 
 You can vote positively or negatively for the Proposal with the following code:
 
-    pacli transaction dt_vote PROPOSAL_TXID "positive"
+    pacli transaction dt_vote PROPOSAL_TXID "positive" --sign --send
 
-    pacli transaction dt_vote PROPOSAL_TXID "negative"
+    pacli transaction dt_vote PROPOSAL_TXID "negative" --sign --send
+
+The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to try the call out.
+
+If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
+
+    pacli transaction dt_vote PROPOSAL_TXID YOUR_VOTE --check_phase=0 --wait --sign --send
+
+For phase 2:
+
+    pacli transaction dt_vote PROPOSAL_TXID YOUR_VOTE --check_phase=1 --wait --sign --send
+
+This will wait until the block height for the specified phase and then broadcast the transaction (computer and peercoin client must be obviously running).
+
+Note: Your first vote (per voting address) always counts. If you repeat the vote, this won't change the outcome in this round.
 
 ### See voting state
 
