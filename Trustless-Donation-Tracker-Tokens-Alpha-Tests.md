@@ -1,0 +1,165 @@
+Here you can find some instructions for the Proof of Donation tests of Q1 2021. (Still work in progress!)
+
+NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
+
+# How to participate
+
+## Needed software
+
+1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+
+2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
+
+3) Select a path where you want to install the pypeerassets/pacli software and change to it.
+
+    cd /path/to/installation
+
+4) Download the **at** branch of pypeerassets here:
+
+    git clone https://github.com/d5000/pypeerassets.git
+    git checkout at
+
+5) Download the **at** branch of pacli here:
+
+    git clone https://github.com/d5000/pypeerassets.git
+    git checkout at
+
+6) Change to the folders where pypeerassets and pacli are installed. To complete the installation you need to install them with pip3 so all requirements are solved and the program is added to the PYTHONPATH.
+
+    cd path/to/pypeerassets
+    pip3 install .
+
+    cd path/to/pacli
+    pip3 install .
+
+7) You can use pacli now in the following way, while Peercoin Testnet is running:
+
+    pacli command_category command
+
+The interesting command categories are deck, address, transaction, or card.
+
+You can always see your current Pacli address with the following code:
+
+    pacli address show
+
+To see the balance, type:
+
+    pacli address balance
+
+
+## Preparation
+
+* First, pacli needs a Settings file called pacli.conf. This file is generated when pacli is installed, but you will have to add the following code into this file, taking the values from your peercoin.conf file:
+
+    rpcuser=<your-rpcuser-value>
+    rpcpassword=<your rpcpassword-value>
+
+
+* You will need Peercoin testnet coins (about 100 are enough but 1000 is better if you want to participate extensively in the tests). You can mine them or send me a message to mine so I send some to you.
+* You will need Voting (SDP) tokens. These tokens are necessary at the start of the test, because in the first rounds no tokens will have been distributed. This is a regular PeerAssets token I will create and send to all participants.
+
+## Test roadmap
+
+Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most of them are at least 3 days long, so you have plenty of time.
+
+There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait for block 48990 until it conducts the transaction.
+
+The test actions themselves should not take more than 5 minutes for you.
+
+This is the rough "roadmap":
+
+1) On Day 1 of the test, I will create a **deck**. This is the "token" system. It is a regular transaction, and its **ID** is the transaction id.
+2) I will also create a **proposal**. This is the announcement that someone is requesting donations. The Proposals are also regular transactions, and its ID is also its transaction ID.
+
+3) Each proposal lifecycle has **different phases** (for a more detailed description see the concept description of the PoD token):
+
+a) Voting Phase 1: In this phase the Voters can vote positively or negatively for a Proposal (see: "Who is a Voter?" below).
+b) Slot distribution phase 1: In this phase, potential donors can "signal" that they have funds available for a donation to the Proposal. If there are more donors than requested coins, then each donor gets a "slot" - an amount to donate which will result in the maximum token earning.
+c) Working phase. This is the phase where the Proposer normally works on their project. In the test, nothing happens here :)
+d) Voting Phase 2: Once the deadline for the working phase has passed, the Voters will vote again, approving the work or not. Only Proposals approved in both voting rounds will get donations.
+e) Donation release phase. The donors of round 1 now have to release their donations to get elegible for tokens.
+e) Slot distribution phase 2: Like in phase 1, if there are still no 
+f) Proposer issuance.
+
+
+You can always check the current period of the test with the following command:
+
+    pacli deck check_period PROPOSAL_TXID
+
+
+## Test 1: Voting test (End of January 2021 - First February week)
+
+This test will run from **around January 30/31** (To be confirmed!) to the **first week of February 2021**. Only the voting functions will be tested here. They don't depend on any "donation" transactions. This period will start when all participants received their Testnet coins and Voting tokens.
+
+This is the proposed roadmap (To be confirmed, **once the deck is launched I will add the exact block heights for each phase**):
+
+**Before round 1**: January 30 to 31. You can play around with the voting token, transfering it to other addresses. The valid balance is the one at the first block of the Distribution Period which contains the Voting Period. See the section "Play around with Voting token".
+**Voting round 1**: January 31 - February 2. In this period each Voter can issue voting transactions (see below). The last one counts.
+**Slot distribution/Working period**: February 2 - February 6. In this period votes are invalid, but you can check the voting state (how many votes were conducted), and you can issue votes to check that they really are **not** computed.
+**Voting round 2**: February 6 - February 9. Again, in this period each Voter can issue voting transactions.
+
+### Deck and Proposal IDs
+
+Once the Deck is launched here the Deck and Proposal IDs will be shown.
+
+**Deck ID:**
+
+**Proposal ID:**
+
+### Preparation 1: Request SDP tokens
+
+To vote, you need to request some **voting tokens**. This is necessary because at the start there will be no PoD tokens distributed, so an additional token is needed. Request tokens at Discord per PM to @d5k or at Bitcointalk to @d5000.
+
+### Preparation 2: Initialize deck
+
+Insert the following command:
+
+    pacli deck dt_init_deck DECK_ID
+
+This imports relevant addresses in your wallet. This step is important for the get_votes function.
+
+### Voting 
+
+You can vote positively or negatively for the Proposal with the following code:
+
+    pacli transaction dt_vote PROPOSAL_TXID "positive"
+
+    pacli transaction dt_vote PROPOSAL_TXID "negative"
+
+
+### See voting state
+
+This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
+
+    pacli transaction dt_get_votes PROPOSAL_TXID PHASE
+
+
+This shows how many positive and negative votes the Proposal got. The votes are already weighted by the balance of the Voting Token each voter had at the start of the voting round. So if you had 3 tokens at this moment, you will have 3 times more voting weight than an user with 1 token.
+
+### Play around with the voting token
+
+If you own Voting Tokens, you can transfer them to another address with the following command:
+
+    pacli card transfer --deckid DECK_ID --receiver "\[RECEIVER\]" --amount "\[AMOUNT\]"
+
+You can also specify various receivers and amounts, separating them with commas (note that all spaces and brackets have to be escaped!)
+
+
+## Test 2: Test of the whole donation chain (February / March 2021)
+
+(This section will be completed before the test starts, after the Voting tests have successfully concluded).
+
+* You will need to generate at least one specific address which will be your voting/donation address.
+* Import this address into pacli:
+
+- Each 5 days there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations. I will send at least one Proposal myself but everybody can send one.
+
+### Send a proposal
+
+### Donation step 1: Signal a value (all rounds)
+
+### Donation step 2: Lock the amount until the work has been done (round 1-4)
+
+### Donation step 3: Release the donation to the proposer (all rounds)
+
+### Proposer issuance
