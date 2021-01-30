@@ -7,8 +7,8 @@ The Protocol describes a token based on a modification of PeerAssets, which is d
 # Other characteristics
 
 * Token and voting process are trustless:
- * No central management of any funds
- * Once created the rules of the token cannot be changed (with the exception of a swap)
+  * No central management of any funds
+  * Once created the rules of the token cannot be changed (with the exception of a swap)
 
 * The token should be potentially chain-agnostic (that means, that in the future, holders of coins from other chains should also be allowed to get tokens). This is still not implemented in PeerAssets, but the protocol will be built with the less possible obstacles to future PeerAssets extensions which allow a transfer between chains.
 
