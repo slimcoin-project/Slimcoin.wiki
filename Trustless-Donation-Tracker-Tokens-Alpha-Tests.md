@@ -6,7 +6,7 @@ NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
 ## Needed software
 
-1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
 2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
 
