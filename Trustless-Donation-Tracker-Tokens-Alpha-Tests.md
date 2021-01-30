@@ -1,4 +1,4 @@
-Here you can find some instructions for the Proof of Donation tests of Q1 2021. (Still work in progress!)
+Here you can find instructions for the Proof of Donation tests of Q1 2021. (**Still work in progress! Please install the latest pacli/pypeerassets version which will be uploaded at Saturday night (30/01/21)**)
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
