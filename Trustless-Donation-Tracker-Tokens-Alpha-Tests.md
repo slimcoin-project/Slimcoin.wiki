@@ -53,7 +53,7 @@ Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerass
 
 The command categories are config, deck, address, transaction, card, and proposal. See below for some examples.
 
-### Import voting address into Pacli and other basic commands
+### Import voting address into Pacli
 
 Once everything is installed, the first thing you have to do is to import the testnet address where I sent you the Voting Tokens into pacli.
 
@@ -76,6 +76,16 @@ You can always see your current Pacli address with the following code:
 To see the balance in testnet PPC, type:
 
     pacli address balance
+
+### Initialize deck
+
+Before you use the PoD tokens functions, you will need to initialize the Deck:
+
+    pacli deck dt_init 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
+
+This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
+
+### Other basic commands
 
 To see some info of the voting token, type:
 
@@ -161,17 +171,13 @@ Proof of Donation Test Deck and other IDs:
 
 To vote, you need to request some **voting tokens**. This is necessary because at the start there will be no PoD tokens distributed, so an additional token is needed. Request tokens at Discord per PM to @d5k or at Bitcointalk to @d5000.
 
-### Preparation 2: Initialize deck
+### Preparation 2: Start Peercoin client
 
 First: Your peercoin client must run all the time in headless/daemon mode, so if you haven't done already so, start it:
 
     peercoind -testnet
 
-Second: You must type the following command:
-
-    pacli deck dt_init 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
-
-This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
+If you still didn't, import your voting address and initialize the deck (see above) before continuing.
 
 ### Voting
 
