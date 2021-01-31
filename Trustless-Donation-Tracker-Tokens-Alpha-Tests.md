@@ -18,41 +18,46 @@ I also recommend all participants to read the [description of this token](https:
        cd /path/to/installation
 
 
-4) Download the **at** branch of pypeerassets here:
+4) Download the **at** branch of pypeerassets here and install it with pip3:
 
 
        git clone https://github.com/d5000/pypeerassets.git
+       cd pypeerassets
        git checkout at
-
-
-5) Download the **at** branch of pacli here:
-
-
-       git clone https://github.com/d5000/pypeerassets.git
-       git checkout at
-
-
-6) Change to the folders where pypeerassets and pacli are installed. To complete the installation you need to install them with pip3 so all requirements are solved and the program is added to the PYTHONPATH.
-
-
-       cd path/to/pypeerassets
-       pip3 install .
-
-       cd path/to/pacli
        pip3 install .
 
 
-(the "period" symbol is mandatory.)
+5) Download the **at** branch of pacli here and install it with pip3:
+
+
+       git clone https://github.com/d5000/pacli.git
+       cd pacli
+       git checkout at
+       pip3 install .
+
+
+Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
+
+6) Pacli unfortunately needs an additional step. Go to the path you installed it and search for the file **default_conf.py** and open it with a text editor.
+
+Search for the following two lines:
+
+    "rpcuser" : "USER",
+    "rpcpassword" : "PASSWORD",
+
+To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
+
+If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
 7) You can use pacli now in the following way, while Peercoin Testnet is running:
 
        pacli command_category command
 
-The interesting command categories are deck, address, transaction, or card.
+The command categories are config, deck, address, transaction, card, and proposal. See below for some examples.
 
 ### Import voting address into Pacli and other basic commands
 
-The first thing you have to do is to import the testnet address where I sent you the Voting Tokens into pacli.
+Once everything is installed, the first thing you have to do is to import the testnet address where I sent you the Voting Tokens into pacli.
 
 First export it from Peercoin:
 
@@ -86,12 +91,7 @@ If you want to return to the old mainkey for whatever reason (e.g. if you have t
 
     pacli deck set_main old_mainkey --force
 
-## Settings file
-
-First, pacli needs a Settings file called pacli.conf. This file is generated when pacli is installed, but you will have to add the following code into this file, taking the values from your peercoin.conf file:
-
-      rpcuser=<your-rpcuser-value>
-      rpcpassword=<your rpcpassword-value>
+## Other things you need
 
 You will need Peercoin testnet coins (about 100 are enough but 1000 is better if you want to participate extensively in the tests). You can mine them or send me a message to mine so I send some to you.
 
@@ -179,11 +179,11 @@ Before you vote make sure you have at least a balance of 0.02 testnet PPC (in a 
 
 You can vote positively or negatively for the Proposal with the following code:
 
-    pacli transaction dt_vote PROPOSAL_TXID "positive" --sign --send
+    pacli transaction dt_vote PROPOSAL_TXID "yes" --sign --send
 
-    pacli transaction dt_vote PROPOSAL_TXID "negative" --sign --send
+    pacli transaction dt_vote PROPOSAL_TXID "no" --sign --send
 
-The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to try the call out.
+The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
