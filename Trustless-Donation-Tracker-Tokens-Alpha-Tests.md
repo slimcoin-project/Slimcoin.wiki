@@ -61,11 +61,11 @@ First export it from Peercoin:
 
     peercoin-cli dumpprivkey ADDRESS
 
-Then import it into pacli with the following command:
+Then import it into pacli with the following command (this will assign the name "voting" to the address):
 
     pacli address new_privkey --key=PRIVATEKEY --wif --keyid=voting
 
-Convert it into your main key:
+Set "voting" as your main key:
 
     pacil address set_main voting --backup=old_mainkey
 
@@ -88,6 +88,8 @@ To see your balances of the voting token (including your own's), type:
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
     pacli deck set_main old_mainkey --force
+
+With the same command you can later return to the "voting" key.
 
 ## Other things you need
 
