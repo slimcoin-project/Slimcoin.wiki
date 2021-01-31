@@ -29,29 +29,27 @@ I also recommend all participants to read the [description of this token](https:
        cd pacli
        git checkout at
 
-6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor.
+6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
-Search for the following two lines:
+        "rpcuser" : "USER",
+        "rpcpassword" : "PASSWORD",
 
-    "rpcuser" : "USER",
-    "rpcpassword" : "PASSWORD",
+	 To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
 
-To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
-
-If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
+	 If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
 7) Now you can install pacli with pip3:
 
        cd /path/to/pacli
        pip3 install .
 
-Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
+	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
 
 8) You can use pacli now in the following way, while Peercoin Testnet is running:
 
        pacli command_category command
 
-The command categories are config, deck, address, transaction, card, and proposal. See below for some examples.
+	 The command categories are **config, deck, address, transaction, card, and proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
 
 ### Import voting address into Pacli
 
@@ -142,6 +140,10 @@ You can always check the current period of the test with the following command:
 If you want to check other blockheights:
 
     pacli proposal current_period de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 --blockheight=BLOCKHEIGHT
+
+To get the current blockheight simply use peercoin-cli:
+
+    peercoin-cli getblockcount
 
 ## Test 1: Voting test (End of January 2021 - First February week)
 
