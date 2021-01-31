@@ -77,11 +77,11 @@ To see the balance in testnet PPC, type:
 
 ### Initialize deck
 
-Before you use the PoD tokens functions, you will need to initialize the Deck:
+Before you use the PoD tokens functions, you will need to initialize the PoD Deck:
 
     pacli deck dt_init 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
 
-This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
+This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
 
 ### Other basic commands
 
