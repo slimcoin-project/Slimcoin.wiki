@@ -65,7 +65,7 @@ Then import it into pacli with the following command (this will assign the name 
 
 Set "voting" as your main key:
 
-    pacil address set_main voting --backup=old_mainkey
+    pacli address set_main voting --backup=old_mainkey
 
 You can always see your current Pacli address with the following code:
 
@@ -95,7 +95,7 @@ To see your balances of the voting token (including your own's), type:
 
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
-    pacli deck set_main old_mainkey --force
+    pacli address set_main old_mainkey --force
 
 With the same command you can later return to the "voting" key.
 
@@ -225,7 +225,7 @@ This shows how many positive and negative votes the Proposal got. The votes are 
 
 If you own Voting Tokens, you can transfer them to another address with the following command (if you do it before the voting period has started, this will change the balance of all addresses accordingly):
 
-    pacli card transfer --deckid=0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 --receiver=[RECEIVERADDRESS] --amount=[AMOUNT]
+    pacli card transfer --deckid=0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 --receiver=[RECEIVERADDRESS] --amount=[AMOUNT] --sign --send
 
 The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
 
