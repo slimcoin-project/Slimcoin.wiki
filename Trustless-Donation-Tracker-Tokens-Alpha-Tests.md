@@ -145,7 +145,7 @@ To get the current blockheight simply use peercoin-cli:
 
     peercoin-cli getblockcount
 
-## Test 1: Voting test (End of January 2021 - First February week)
+## Test 1: Voting test (End of January 2021 - Second February week)
 
 This test will run from **around January 30/31** to the **first week of February 2021**. Only the voting functions will be tested in this round. They don't depend on any "donation" transactions. This period will start when all participants received their Testnet coins and Voting tokens.
 
