@@ -1,4 +1,4 @@
-Here you can find instructions for the Proof of Donation tests of Q1 2021. (**Still work in progress! Please install the latest pacli/pypeerassets version which will be uploaded at Saturday/Sunday night (early morning 01-31-21) to the "at" branch** (before it will reside in at_preliminary, so you'll get an error)
+Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 10, 2021**
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -127,11 +127,11 @@ f) Proposer issuance. If there are still tokens left, the Proposer can claim the
 
 You can always check the current period of the test with the following command:
 
-    pacli proposal current_period PROPOSAL_TXID
+    pacli proposal current_period de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421
 
 If you want to check other blockheights:
 
-    pacli proposal current_period PROPOSAL_TXID --blockheight=BLOCKHEIGHT
+    pacli proposal current_period de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 --blockheight=BLOCKHEIGHT
 
 ## Test 1: Voting test (End of January 2021 - First February week)
 
@@ -139,7 +139,7 @@ This test will run from **around January 30/31** to the **first week of February
 
 This is the proposed roadmap (To be confirmed, **once the deck is launched I will add the exact block heights for each phase**):
 
-**Before round 1**: January 30 to 31. You can play around with the voting token, transfering it to other addresses. The valid balance is the one at the first block of the Distribution Period which contains the Voting Period. See the section "Play around with Voting token".
+**Before round 1**: January 31. You can play around with the voting token, transfering it to other addresses. The valid balance is the one at the first block of the Distribution Period which contains the Voting Period. See the section "Play around with Voting token".
 
 **Voting round 1**: January 31 - February 2. In this period each Voter can issue voting transactions (see below). The last one counts.
 
@@ -149,11 +149,11 @@ This is the proposed roadmap (To be confirmed, **once the deck is launched I wil
 
 ### Deck and Proposal IDs
 
-Once the Deck is launched here the Deck and Proposal IDs will be shown.
+Proof of Donation Test Deck and other IDs:
 
-**Deck ID:**
+**PoD Test Deck ID:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
 
-**Proposal ID:**
+**Proposal ID:** de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421
 
 **Voting Token Deck ID:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0
 
@@ -163,15 +163,15 @@ To vote, you need to request some **voting tokens**. This is necessary because a
 
 ### Preparation 2: Initialize deck
 
-First: Your peercoin client must run all the time in headless/daemon mode, so if you haven't, start it:
+First: Your peercoin client must run all the time in headless/daemon mode, so if you haven't done already so, start it:
 
     peercoind -testnet
 
 Second: You must type the following command:
 
-    pacli deck dt_init DECK_ID
+    pacli deck dt_init 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
 
-This imports relevant addresses into your wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
+This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Donation Token deck and one from the Voting Token deck. This step is important for the get_votes function.
 
 ### Voting
 
@@ -179,19 +179,19 @@ Before you vote make sure you have at least a balance of 0.02 testnet PPC (in a 
 
 You can vote positively or negatively for the Proposal with the following code:
 
-    pacli transaction dt_vote PROPOSAL_TXID "yes" --sign --send
+    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 "yes" --sign --send
 
-    pacli transaction dt_vote PROPOSAL_TXID "no" --sign --send
+    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 "no" --sign --send
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
-    pacli transaction dt_vote PROPOSAL_TXID YOUR_VOTE --check_phase=0 --wait --sign --send
+    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 YOUR_VOTE --check_phase=0 --wait --sign --send
 
 For phase 2:
 
-    pacli transaction dt_vote PROPOSAL_TXID YOUR_VOTE --check_phase=1 --wait --sign --send
+    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 YOUR_VOTE --check_phase=1 --wait --sign --send
 
 This will wait until the block height for the specified phase and then broadcast the transaction (computer and peercoin client must be obviously running).
 
@@ -201,7 +201,7 @@ Note: Your first vote (per voting address) always counts. If you repeat the vote
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli proposal dt_get_votes PROPOSAL_TXID PHASE
+    pacli proposal dt_get_votes de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 PHASE
 
 PHASE can be 0 or 1, 0 being the initial phase, 1 the final phase.
 
@@ -219,6 +219,7 @@ The voting token has 2 decimal places, so the smallest unit you can move is 0.01
 
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
 
+<!--
 ## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
 
 (This section is totally WIP! Will be completed before the test starts, after the Voting tests have successfully concluded.)
@@ -237,3 +238,5 @@ You can also specify various receivers and amounts, separating them with commas 
 ### Donation step 3: Release the donation to the proposer (all rounds)
 
 ### Proposer issuance
+
+-->
