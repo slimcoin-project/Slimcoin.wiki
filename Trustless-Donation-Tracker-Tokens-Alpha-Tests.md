@@ -83,6 +83,10 @@ Before you use the PoD tokens functions, you will need to initialize the PoD Dec
 
 This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
 
+After this step you need to rescan the blockchain (this will in a later version, be added to the dt_init command):
+
+    peercoin-cli rescanblockchain
+
 ### Other basic commands
 
 To see some info of the voting token, type:
