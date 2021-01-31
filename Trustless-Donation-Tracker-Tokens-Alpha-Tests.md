@@ -23,16 +23,13 @@ I also recommend all participants to read the [description of this token](https:
        git checkout at
        pip3 install .
 
-5) Download the **at** branch of pacli here and install it with pip3:
+5) Download the **at** branch of pacli here:
 
        git clone https://github.com/d5000/pacli.git
        cd pacli
        git checkout at
-       pip3 install .
 
-Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
-
-6) Pacli unfortunately needs an additional step. Go to the path you installed it and search for the file **default_conf.py** and open it with a text editor.
+6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor.
 
 Search for the following two lines:
 
@@ -43,7 +40,14 @@ To enter the correct values, open your Peercoin configuration file (**peercoin.c
 
 If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
-7) You can use pacli now in the following way, while Peercoin Testnet is running:
+7) Now you can install pacli with pip3:
+
+       cd /path/to/pacli
+       pip3 install .
+
+Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
+
+8) You can use pacli now in the following way, while Peercoin Testnet is running:
 
        pacli command_category command
 
