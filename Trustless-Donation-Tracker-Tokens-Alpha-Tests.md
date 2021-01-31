@@ -207,9 +207,9 @@ This shows how many positive and negative votes the Proposal got. The votes are 
 
 If you own Voting Tokens, you can transfer them to another address with the following command (if you do it before the voting period has started, this will change the balance of all addresses accordingly):
 
-    pacli card transfer --deckid=0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 --receiver= [RECEIVERADDRESS] --amount=[AMOUNT]
+    pacli card transfer --deckid=0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 --receiver=[RECEIVERADDRESS] --amount=[AMOUNT]
 
-The voting token has 2 decimal places, so the smallest unit you can move is 0.01.
+The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
 
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
 
