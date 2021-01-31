@@ -229,6 +229,8 @@ If you own Voting Tokens, you can transfer them to another address with the foll
 
 The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
 
+To import the receiver addresses for this test into Pacli, which is necessary enable you to vote with these addresses, simply use the **new_privkey** command like [described above](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#import-voting-address-into-pacli), using another name for the **keyid** option. To change to this address use the **set_main** command.
+
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
 
 <!--
