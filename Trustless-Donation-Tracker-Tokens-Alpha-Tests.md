@@ -1,4 +1,4 @@
-Here you can find instructions for the Proof of Donation tests of Q1 2021. (**Still work in progress! Please install the latest pacli/pypeerassets version which will be uploaded at Saturday night (30/01/21) to the "at" branch** (before it will reside in at_preliminary, so you'll get an error)
+Here you can find instructions for the Proof of Donation tests of Q1 2021. (**Still work in progress! Please install the latest pacli/pypeerassets version which will be uploaded at Saturday/Sunday night (early morning 01-31-21) to the "at" branch** (before it will reside in at_preliminary, so you'll get an error)
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -14,27 +14,21 @@ I also recommend all participants to read the [description of this token](https:
 
 3) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
-
        cd /path/to/installation
 
-
 4) Download the **at** branch of pypeerassets here and install it with pip3:
-
 
        git clone https://github.com/d5000/pypeerassets.git
        cd pypeerassets
        git checkout at
        pip3 install .
 
-
 5) Download the **at** branch of pacli here and install it with pip3:
-
 
        git clone https://github.com/d5000/pacli.git
        cd pacli
        git checkout at
        pip3 install .
-
 
 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
 
