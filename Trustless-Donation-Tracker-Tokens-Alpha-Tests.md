@@ -1,4 +1,4 @@
-Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 10, 2021**
+Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 15, 2021**
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -109,7 +109,7 @@ You will need Voting (SDP) tokens. These tokens are necessary at the start of th
 
 ## Test roadmap
 
-Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most of them are around 3 days (and the smallest ones at least about a day) long, so you have plenty of time and nobody is restricted by the timezone they live in.
+Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most periods are around 2 days long, so you have plenty of time and nobody is restricted by the timezone they live in.
 
 There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait 10 blocks for block 490000 until it conducts the transaction.
 
@@ -149,13 +149,17 @@ This test will run from **around January 30/31** to the **first week of February
 
 This is the proposed roadmap (To be confirmed, **once the deck is launched I will add the exact block heights for each phase**):
 
-**Before round 1**: January 31. You can play around with the voting token, transfering it to other addresses. The valid balance is the one at the first block of the Distribution Period which contains the Voting Period. See the section "Play around with Voting token".
+**Before round 1**: January 31 to February 1, until **Block 486185**. You can play around with the voting token, transfering it to other addresses.
 
-**Voting round 1**: January 31 - February 2. In this period each Voter can issue voting transactions (see below). The last one counts.
+The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**. This **deadline** is **Block 486150**, at the morning of February 1. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
 
-**Slot distribution/Working period**: February 2 - February 6. In this period votes are invalid, so it's not so important to stay online. But you can always check the voting state (how many votes were conducted), and you can issue "fake" votes to check that they really are **not** computed. You can also transfer voting tokens around for Round 2.
+**Voting round 1**: February 1 - 3/4, from **Block 486186** to **Block 486473**. In this period, which lasts around 48 hours, (288 blocks, at a rate of 144 per day) each Voter can issue voting transactions (see below). The first one counts.
 
-**Voting round 2**: February 6 - February 9. Again, in this period each Voter can issue voting transactions.
+**Slot distribution/Working period**: February 3/4 - February 10. The slot distribution period (which for this test is meaningless) lasts from **Block 486473** to **Block 487075**, and then the "working period" for the Proposer project lasts from **Block 487076** to **488001** . In this period votes are invalid, so it's not so important to stay online. But you can always check the voting state (how many votes were issued), and you can issue "fake" votes to check that they really are **not** computed. You can also transfer voting tokens around for Round 2. This period will be used for bugfixes and improvements, and probably a new version of pacli/pypeerassets will be published before round 2.
+
+**Voting round 2**: February 13/14 - February 15/16.
+- Deadline for token balance is **block 488001**. Again, in this period each Voter can issue voting transactions.
+- Voting period begins at **block 488038** and lasts until **block 488326**.
 
 ### Deck and Proposal IDs
 
