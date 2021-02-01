@@ -4,7 +4,7 @@ NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
 I also recommend all participants to read the [description of this token](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) before participating. It is a token with pretty complex rules but they all have a purpose (mainly regarding incentives/game theory).
 
-If you get an error while testing: Some are already idenfitied, see the section **Known bugs** below.
+If you get an error while testing: Some are already identified, see the section **Known bugs** below.
 
 # How to participate
 
