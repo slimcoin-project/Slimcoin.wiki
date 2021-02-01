@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(work in progress ... not finished yet!)
+(work in progress ... not finished yet! To participate in the tests better read the [Alpha Tests documentation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests) which is updated more frequently.
 
 # Installation
 
@@ -101,13 +101,12 @@ Optional:
 
 ## Voting
 
-`pacli transaction dt_vote DECK_ID PROPOSAL_TXID VOTE [ --change CHANGE --sign --send ]`
+`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send ]`
 
 Mandatory:
 
-* DECK_ID: ID (transaction id) of the token deck.
 * PROPOSAL_TXID: Transaction ID of the proposal to donate to.
-* VOTE: positive (+) or negative (-).
+* VOTE: positive ("yes") or negative ("no").
 
 Optional:
 
