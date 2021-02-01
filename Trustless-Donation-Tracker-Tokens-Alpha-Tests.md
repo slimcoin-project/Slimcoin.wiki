@@ -4,6 +4,8 @@ NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
 I also recommend all participants to read the [description of this token](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) before participating. It is a token with pretty complex rules but they all have a purpose (mainly regarding incentives/game theory).
 
+If you get an error while testing: Some are already idenfitied, see the section **Known bugs** below.
+
 # How to participate
 
 ## Needed software
@@ -173,9 +175,15 @@ Proof of Donation Test Deck and other IDs:
 
 **PoD Test Deck ID:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
 
+This is the Proof of Donation token.
+
 **Proposal ID:** de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421
 
+The first "Proposal" which can be voted. Maybe later there will be added more.
+
 **Voting Token Deck ID:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0
+
+The Voting token enables to vote for the Proof of Donation token in the first 20 so-called "Distribution Periods".
 
 ### Preparation 1: Request SDP tokens
 
@@ -236,6 +244,16 @@ The voting token has 2 decimal places, so the smallest unit you can move is 0.01
 To import the receiver addresses for this test into Pacli, which is necessary enable you to vote with these addresses, simply use the **new_privkey** command like [described above](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#import-voting-address-into-pacli), using another name for the **keyid** option. To change to this address use the **set_main** command.
 
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
+
+### Known bugs
+
+There is currently one major bug known, which is a problem of the core PeerAssets software and can be annoying: If **you or any other user submit any transaction with pacli** (card issue, transfer, voting, donations) and the transaction is accepted, then when trying out several other pacli commands until the transaction is confirmed, you will an error with the following last line:
+
+    KeyError: 'blockhash'
+
+As written this can also happen if any other user did a Pacli/pypeerassets transaction, so it **can appear totally unexpectedly**. Your only option is to wait until the transaction has confirmed.
+
+I will try to create a workaround for this bug in the next version, but I'm also preparing a bug report for [https://github.com/peerassets/PeerAssets](PeerAssets).
 
 <!--
 ## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
