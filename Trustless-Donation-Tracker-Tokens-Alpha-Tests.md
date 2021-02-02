@@ -1,3 +1,5 @@
+**Announcement 02/02/21: There is a new version or pypeerassets available which fixes important bugs. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests/_edit#update-pypeerassets-or-pacli) and update pypeerassets. Pacli can stay as it is.**
+
 Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 15, 2021**
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
@@ -52,6 +54,18 @@ If you get an error while testing: Some are already identified, see the section 
        pacli command_category command
 
 	 The command categories are **config, deck, address, transaction, card, and proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
+
+### Update pypeerassets or pacli
+
+If there is a new version of pypeerassets or pacli available (will be announced on Discord and on the top of this page) you should use it as it very likely fixes important bugs. Proceed in the following way to update:
+
+1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (if an error gets thrown you're most likely not in the correct folder):
+
+    git pull
+
+2. Now you must install the new version again with pip/pip3.
+
+    pip3 install --upgrade .
 
 ### Import voting address into Pacli
 
