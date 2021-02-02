@@ -61,11 +61,11 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 
 1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (if an error gets thrown you're most likely not in the correct folder):
 
-    git pull
+       git pull
 
 2. Now you must install the new version again with pip/pip3.
 
-    pip3 install --upgrade .
+       pip3 install --upgrade .
 
 ### Import voting address into Pacli
 
