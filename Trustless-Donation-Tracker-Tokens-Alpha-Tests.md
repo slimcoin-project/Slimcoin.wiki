@@ -261,6 +261,8 @@ You can also specify various receivers and amounts, separating them with commas 
 
 ### Known bugs
 
+#### KeyError: "blockhash" (solved/workaround)
+
 There is currently one major bug known, which is a problem of the core PeerAssets software and can be annoying: If **you or any other user submit any transaction with pacli** (card issue, transfer, voting, donations) and the transaction is accepted, then when trying out several other pacli commands until the transaction is confirmed, you will an error with the following last line:
 
     KeyError: 'blockhash'
@@ -268,6 +270,14 @@ There is currently one major bug known, which is a problem of the core PeerAsset
 As written this can also happen if any other user did a Pacli/pypeerassets transaction, so it **can appear totally unexpectedly**. Your only option is to wait until the transaction has confirmed.
 
 I will try to create a workaround for this bug in the next version, but I'm also preparing a bug report for [https://github.com/peerassets/PeerAssets](PeerAssets).
+
+**Update 02-02**: A workaround has been applied. Thus this bug is unlikely to appear anymore.
+
+### Disappearing voting tokens (not really a bug)
+
+If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount will mysteriously "disappear". The amount will be deducted from the sender and granted to the receiver, but it will not increase the receiver's "voting weight".
+
+The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0. 
 
 <!--
 ## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
