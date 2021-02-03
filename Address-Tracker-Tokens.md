@@ -1,8 +1,8 @@
 **Address-Tracker Tokens** is a PeerAssets extension allowing tokens (working title: "AT Tokens") which track a specific address. It allows the issuance of AT tokens to all addresses which have spent coins to that address.
 
-**WARNING**: Address-Tracker Tokens is still alpha-quality software. Do not use for productive purposes, as the rules of the tokens can still change. It is recommended to use it only on Testnet until beta launch (probably mid-2020).
+**WARNING**: Address-Tracker Tokens is still alpha-quality software. Do not use for productive purposes, as the rules of the tokens can still change. It is recommended to use it only on Testnet until beta launch.
 
-**Note** This is the original token concept, which is already under development. For the future trustless proof-of-donation concept which involves voting look at the [Trustless Donation Tracker Token](/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) (also called Proof of Donation token) draft.
+**Note** This is the original token concept for a "Proof of Donation" token. Its development is currently (Q1 2021) on hold. For the future trustless proof-of-donation concept which involves voting look at the [Trustless Donation Tracker Token](/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) (also called Proof of Donation token) draft.
 
 # Concept and Use Cases
 
