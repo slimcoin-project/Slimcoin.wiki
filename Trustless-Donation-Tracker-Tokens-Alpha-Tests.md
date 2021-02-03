@@ -275,9 +275,9 @@ I will try to create a workaround for this bug in the next version, but I'm also
 
 ### Disappearing voting tokens (not really a bug)
 
-If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount will mysteriously "disappear". The amount will be deducted from the sender and granted to the receiver, but it will not increase the receiver's "voting weight".
+If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount will mysteriously "disappear". The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
 
-The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0. 
+The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. This, combined with the decreasing weight of each SDP token (see [here for details](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#special-distribution-periods-sdp)) causes the "disappearance": The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0. 
 
 <!--
 ## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
