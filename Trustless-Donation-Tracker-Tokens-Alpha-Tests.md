@@ -1,4 +1,4 @@
-**Announcement 02/02/21: There is a new version or pypeerassets available which fixes important bugs. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update pypeerassets. Pacli can stay as it is.**
+**Announcement 12/02/21: There are new versions of both pypeerassets and pacli available which fix important bugs and adds new features. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
 
 Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 15, 2021**
 
@@ -177,11 +177,11 @@ The voting token balance of an address is the (confirmed) amount on that address
 
 **Voting round 1**: February 1 - 3/4, from **Block 486186** to **Block 486473**. In this period, which lasts around 48 hours, (288 blocks, at a rate of 144 per day) each Voter can issue voting transactions (see below). The first one counts.
 
-**Slot distribution/Working period**: February 3/4 - February 10. The slot distribution period (which for this test is meaningless) lasts from **Block 486473** to **Block 487075**, and then the "working period" for the Proposer project lasts from **Block 487076** to **488001** . In this period votes are invalid, so it's not so important to stay online. But you can always check the voting state (how many votes were issued), and you can issue "fake" votes to check that they really are **not** computed. You can also transfer voting tokens around for Round 2. This period will be used for bugfixes and improvements, and probably a new version of pacli/pypeerassets will be published before round 2.
+**Slot distribution/Working period**: February 3/4 - February 13. The slot distribution period (which for this test is meaningless) lasts from **Block 486473** to **Block 487075**, and then the "working period" for the Proposer project lasts from **Block 487076** to **488001** . In this period votes are invalid, so it's not so important to stay online. But you can always check the voting state (how many votes were issued), and you can issue "fake" votes to check that they really are **not** computed. You can also transfer voting tokens around for Round 2. This period will be used for bugfixes and improvements, and probably a new version of pacli/pypeerassets will be published before round 2.
 
 **Voting round 2**: February 13/14 - February 15/16.
-- Deadline for token balance is **block 488001**. Again, in this period each Voter can issue voting transactions.
-- Voting period begins at **block 488038** and lasts until **block 488326**.
+- Deadline for token balance is **block 488001** (approximately, at ~20-24 h UTC at 13/2). Until this moment you can still move around voting tokens, later these transfers won't have effect.
+- Voting period begins at **block 488038** and lasts until **block 488326**. Again, in this period each Voter can issue voting transactions.
 
 ### Deck and Proposal IDs
 
@@ -259,6 +259,16 @@ To import the receiver addresses for this test into Pacli, which is necessary en
 
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
 
+### List proposals
+
+Try out this command to see the proposals of a deck (with an id DECKID) and the period they're currently in:
+
+    pacli proposal list DECKID
+
+### List DT decks
+
+    pacli deck dt_list
+
 ### Known bugs
 
 #### KeyError: "blockhash" (solved/workaround)
@@ -275,7 +285,7 @@ I will try to create a workaround for this bug in the next version, but I'm also
 
 ### Disappearing voting tokens (not really a bug)
 
-If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount will mysteriously "disappear". The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
+If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount can mysteriously "disappear" if the weight of the SDP token is reduced in the current round. The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
 
 The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. This, combined with the decreasing weight of each SDP token (see [here for details](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#special-distribution-periods-sdp)) causes the "disappearance": The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0. 
 
