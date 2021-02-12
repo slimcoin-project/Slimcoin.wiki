@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(work in progress ... not finished yet! To participate in the tests better read the [Alpha Tests documentation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests) which is updated more frequently.
+(work in progress ... not finished yet! To participate in the tests better read the [Alpha Tests documentation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests) which is updated more frequently.)
 
 # Installation
 
@@ -16,19 +16,25 @@ To run the PoD alpha you need:
 
 ## Installation
 
-The PoD alpha has two components, which need to be installed separately: *pypeerassets-at* and *pacli-at*.
+The PoD alpha has two components, which need to be installed separately: *pypeerassets* and *pacli*. pypeerassets is the base software, while pacli is a command line interface.
 
-First choose a directory/folder to install both components. Then make sure that your system recognizes them as part of the PYTHONPATH.
+First **choose a directory/folder** to install both components. With pip (in some systems pip3) you can make sure that your system recognizes them as part of the python path, that means that you can launch it from any folder.
 
 Then go to the folder and type the following in the command line:
 
 `git clone https://github.com/d5000/pypeerassets.git`
 `cd pypeerassets`
-`git checkout at_preliminary`
+`git checkout at`
+`cd at`
+`pip install .`
+
+Go back to the base folder. To install pacli type:
 
 `git clone https://github.com/d5000/pacli.git`
 `cd pacli`
-`git checkout at_preliminary`
+`git checkout at`
+`cd at`
+`pip install .`
 
 # Creating a Proof of Donation Token
 
@@ -49,12 +55,29 @@ Optional:
 * DECK - Deck ID of the token whose holders are enabled to vote in the Special Distribution Periods.
 * NUMBER OF DECIMALS - the precision of the token in numbers of decimals (e.g. if the amount is 2, then the minimum token amount is 0.01).
 
---sign and --send are used to really create the transaction which creates the token. It is advisable to do first a "dry run".
+--sign and --send are used to really create the transaction which creates the token. It is advisable to do first a "dry run" without these flags.
 
+# Show decks and proposals
 
-# The steps of the donation process 
+`pacli deck dt_list`
 
-## Proposal
+lists all decks which are following the DT/PoD protocol.
+
+`pacli deck find DECK_NAME`
+
+If you know the deck name (e.g. **PoDTestToken310121** for the test token of January/February 2021), then you can get the Deck ID and some other data with this command.
+
+`pacli deck list_proposals DECK_ID`
+
+lists all proposals which are currently known, by the TXID of the first proposal transaction which is also the ID of the proposal. They are listed according to the period they're currently in (voting, donation, working, slot distribution periods etc.). All periods have also a code attacked to it (from A to G and a number), this is to facilitate interchange with other applications (the codes may change).
+
+`pacli deck current_period PROPOSAL_TXID`
+
+shows only the period the proposal with the specified PROPOSAL_TXID is in.
+
+# The steps of the donation process
+
+## Create Proposal
 
 `pacli transaction dt_create_proposal DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
 
@@ -69,6 +92,31 @@ Optional:
 * DURATION: Blocks used for each round of the slot allocation.
 * PTX: If this is a modification of a previous proposal, indicate the PTX of the first proposal transaction here.
 * CHANGE: Change address (default: address used to send).
+
+## Voting
+
+`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send ]`
+
+Mandatory:
+
+* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* VOTE: positive ("yes") or negative ("no").
+
+Optional:
+
+* CHANGE: Change address (default: address used to send).
+
+## Show current voting state.
+
+`pacli proposal dt_get_votes PROPOSAL_TXID [PHASE]`
+
+Mandatory:
+
+* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+
+Optional:
+
+* PHASE: Voting round 0 or 1.
 
 ## Signalling
 
@@ -85,7 +133,23 @@ Optional:
 
 * CHANGE: Change address (default: address used to send).
 
-## Donation
+## Locking donation
+
+NOTE: Still not fully implemented in the current alpha.
+
+`pacli transaction dt_lock_funds DECK_ID PROPOSAL_TXID AMOUNT [ --change_address CHANGE --sign --send ]`
+
+Mandatory:
+
+* DECK_ID: ID (transaction id) of the token deck.
+* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* AMOUNT: Amount of coins to lock.
+
+Optional:
+
+* CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
+
+## Donation and Donation Release
 
 `pacli transaction dt_donate_funds DECK_ID PROPOSAL_TXID AMOUNT [ --change_address CHANGE --sign --send ]`
 
@@ -98,19 +162,6 @@ Mandatory:
 Optional:
 
 * CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
-
-## Voting
-
-`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send ]`
-
-Mandatory:
-
-* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
-* VOTE: positive ("yes") or negative ("no").
-
-Optional:
-
-* CHANGE: Change address (default: address used to send).
 
 ## Issuing the tokens.
 
