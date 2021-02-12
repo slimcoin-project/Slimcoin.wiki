@@ -23,17 +23,25 @@ First **choose a directory/folder** to install both components. With pip (in som
 Then go to the folder and type the following in the command line:
 
 `git clone https://github.com/d5000/pypeerassets.git`
+
 `cd pypeerassets`
+
 `git checkout at`
+
 `cd at`
+
 `pip install .`
 
 Go back to the base folder. To install pacli type:
 
 `git clone https://github.com/d5000/pacli.git`
+
 `cd pacli`
+
 `git checkout at`
+
 `cd at`
+
 `pip install .`
 
 # Creating a Proof of Donation Token
@@ -61,17 +69,17 @@ Optional:
 
 `pacli deck dt_list`
 
-lists all decks which are following the DT/PoD protocol.
+lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that possible SDP Voting tokens will not be shown here.
 
 `pacli deck find DECK_NAME`
 
 If you know the deck name (e.g. **PoDTestToken310121** for the test token of January/February 2021), then you can get the Deck ID and some other data with this command.
 
-`pacli deck list_proposals DECK_ID`
+`pacli proposal list DECK_ID`
 
 lists all proposals which are currently known, by the TXID of the first proposal transaction which is also the ID of the proposal. They are listed according to the period they're currently in (voting, donation, working, slot distribution periods etc.). All periods have also a code attacked to it (from A to G and a number), this is to facilitate interchange with other applications (the codes may change).
 
-`pacli deck current_period PROPOSAL_TXID`
+`pacli proposal current_period PROPOSAL_TXID`
 
 shows only the period the proposal with the specified PROPOSAL_TXID is in.
 
@@ -95,7 +103,7 @@ Optional:
 
 ## Voting
 
-`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send ]`
+`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send --confirm]`
 
 Mandatory:
 
@@ -105,6 +113,8 @@ Mandatory:
 Optional:
 
 * CHANGE: Change address (default: address used to send).
+
+--confirm waits until the voting transaction got confirmed.
 
 ## Show current voting state.
 
