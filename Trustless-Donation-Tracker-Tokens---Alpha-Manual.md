@@ -14,35 +14,102 @@ To run the PoD alpha you need:
  * Peercoin client 0.9 or higher (command line version)
  * some additions
 
-## Installation
+## Installation and configuration
 
-The PoD alpha has two components, which need to be installed separately: *pypeerassets* and *pacli*. pypeerassets is the base software, while pacli is a command line interface.
+### Download and install
 
-First **choose a directory/folder** to install both components. With pip (in some systems pip3) you can make sure that your system recognizes them as part of the python path, that means that you can launch it from any folder.
+1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
-Then go to the folder and type the following in the command line:
+2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
 
-`git clone https://github.com/d5000/pypeerassets.git`
+3) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
-`cd pypeerassets`
+       cd /path/to/installation
 
-`git checkout at`
+4) Download the **at** branch of pypeerassets here and install it with pip3:
 
-`cd at`
+       git clone https://github.com/d5000/pypeerassets.git
+       cd pypeerassets
+       git checkout at
+       pip3 install .
 
-`pip install .`
+5) Download the **at** branch of pacli here:
 
-Go back to the base folder. To install pacli type:
+       git clone https://github.com/d5000/pacli.git
+       cd pacli
+       git checkout at
 
-`git clone https://github.com/d5000/pacli.git`
+6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
-`cd pacli`
+        "rpcuser" : "USER",
+        "rpcpassword" : "PASSWORD",
 
-`git checkout at`
+	 To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
 
-`cd at`
+	 If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
-`pip install .`
+7) Now you can install pacli with pip3:
+
+       cd /path/to/pacli
+       pip3 install .
+
+	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install the "vanilla" (standard) version of pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
+
+8) You can use pacli now in the following way, while Peercoin Testnet is running:
+
+       pacli command_category command
+
+	 The command categories are **config, deck, address, transaction, card, and proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
+
+### Update pypeerassets or pacli
+
+If there is a new version of pypeerassets or pacli available (will be announced on Discord and on the top of this page) you should use it as it very likely fixes important bugs. Proceed in the following way to update:
+
+1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (you can ignore warnings if you're not commiting code yourself):
+
+       git pull
+
+2. Now you must install the new version again with pip/pip3.
+
+       pip3 install --upgrade .
+
+### Import voting address into Pacli
+
+Once everything is installed, the first thing you have to do is to import addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating, and signalling.
+
+NOTE: This procedure exposes private keys! It is highly recommended only use this commands on Testnets with "play money" until the software is more stable and advanced.
+
+First export the address from Peercoin:
+
+    peercoin-cli dumpprivkey ADDRESS
+
+Then import it into pacli with the following command (chose a KEY_ID you can easily remember, e.g. "voting") :
+
+    pacli address new_privkey --key=PRIVATEKEY --wif --keyid=KEY_ID
+
+Set the new KEY_ID as your main key:
+
+    pacli address set_main KEY_ID --backup=BACKUP_KEY
+
+You can always see your current Pacli address with the following code:
+
+    pacli address show
+
+To see the balance in testnet PPC, type:
+
+    pacli address balance
+
+### Initialize deck
+
+Before you use the PoD tokens functions, you will need to initialize the PoD Deck:
+
+    pacli deck dt_init DECK_ID
+
+This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
+
+After this step you need to rescan the blockchain (this will in a later version, be added to the dt_init command):
+
+    peercoin-cli rescanblockchain
 
 # Creating a Proof of Donation Token
 
@@ -69,7 +136,7 @@ Optional:
 
 `pacli deck dt_list`
 
-lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that possible SDP Voting tokens will not be shown here.
+lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that possible SDP Voting tokens will not be shown here, because they follow the regular PeerAssets protocol.
 
 `pacli deck find DECK_NAME`
 
