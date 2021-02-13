@@ -61,7 +61,7 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 
 1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (if an error gets thrown you're most likely not in the correct folder):
 
-       git pull
+       git pull --ff-only
 
 2. Now you must install the new version again with pip/pip3.
 
@@ -117,7 +117,7 @@ If you want to return to the old mainkey for whatever reason (e.g. if you have t
 
     pacli address set_main old_mainkey --force
 
-With the same command you can later return to the "voting" key.
+With the same command you can later return to the "voting" key, or to any other key you have created with the new_privkey command.
 
 ## Other things you need
 
@@ -135,7 +135,7 @@ The test actions themselves should not take more than 5 minutes for you.
 
 This is the rough "roadmap":
 
-1) At the beginning of the test, I will create a **deck**. This is the "token" system. It is a regular transaction, and its **ID** is the transaction id.
+1) At the beginning of the test, I will create a **deck**. This is the "token" system. Deck creation is achieved with a regular transaction, and the deck's **ID** (called DECK_ID here) is the transaction id.
 
 2) I will also create a **proposal**. This is the announcement that someone is requesting donations. The Proposals are also regular transactions, and its ID is also its transaction ID.
 
@@ -164,6 +164,10 @@ If you want to check other blockheights:
 To get the current blockheight simply use peercoin-cli:
 
     peercoin-cli getblockcount
+
+You can also list all proposals which were submitted for a specific deck, and the periods they're in:
+
+    pacli proposal list DECK_ID
 
 ## Test 1: Voting test (End of January 2021 - Second February week)
 
@@ -223,6 +227,8 @@ You can vote positively or negatively for the Proposal with the following code:
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
+Update 02-12: The command will now wait for a confirmation. If you want to omit this, add `--confirm=False` at the end of the vote.
+
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
     pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 YOUR_VOTE --check_phase=0 --wait --sign --send
@@ -233,19 +239,19 @@ For phase 2:
 
 This will wait until the block height for the specified phase and then broadcast the transaction (computer and peercoin client must be obviously running).
 
-Note: Your first vote (per voting address) always counts. If you repeat the vote, this won't change the outcome in this round.
+Note: Your last vote (per voting address) always counts. This means you can always change the vote until the end of the round is reached.
 
 ### See voting state
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli proposal dt_get_votes de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 PHASE
+    pacli proposal get_votes de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 PHASE
 
-PHASE can be 0 or 1, 0 being the initial phase, 1 the final phase.
+PHASE can be 0 or 1, 0 being the initial phase or first round, 1 the final phase or second round.
 
 This shows how many positive and negative votes the Proposal got. The votes are already weighted by the balance of the Voting Token each voter had at the start of the voting round. So if you had 3 tokens at this moment, you will have 3 times more voting weight than an user with 1 token.
 
-(This function can be a little bit slow. There are lots of calculations involved.)
+(This function can be a bit slow. There are lots of calculations involved. Probably it can be optimized a bit more, but this has currently low priority.)
 
 ### Play around with the voting token
 
@@ -283,11 +289,13 @@ I will try to create a workaround for this bug in the next version, but I'm also
 
 **Update 02-02**: A workaround has been applied. Thus this bug is unlikely to appear anymore.
 
-### Disappearing voting tokens (not really a bug)
+### Disappearing voting tokens (not really a bug, unlikely with new weight mechanism)
 
 If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount can mysteriously "disappear" if the weight of the SDP token is reduced in the current round. The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
 
-The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. This, combined with the decreasing weight of each SDP token (see [here for details](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#special-distribution-periods-sdp)) causes the "disappearance": The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0. 
+The reason is the rounding algorithm. All numbers are rounded down to the next decimal. So for example, a value of 1.309 becomes 1.30 if the token has 2 decimal places. This, combined with the decreasing weight of each SDP token (see [here for details](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#special-distribution-periods-sdp)) causes the "disappearance": The value of 0.01, when a weight of 95% is applied, becomes 0.0095, but this value is rounded down to 0.
+
+Note: With the new weight mechanism introduced in the pypeerassets version from February 13, 2021, this flaw is actually very unlikely to appear. It is however still possible: if you transfer the minimal unit in a distribution period, and after this transaction a proposal is approved completely, then in the next distribution period (after the proposal's approval) the unit will "disappear" like described here.
 
 <!--
 ## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
