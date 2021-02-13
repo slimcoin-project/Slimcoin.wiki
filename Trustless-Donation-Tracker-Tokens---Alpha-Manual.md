@@ -10,9 +10,9 @@ To run the PoD alpha you need:
 
  * Python 3.6 or higher
  * Git (not mandatory, but makes things easier)
- * Pip
+ * Pip (package installer for Python 3, highly recommended)
  * Peercoin client 0.9 or higher (command line version)
- * some additions
+ * some Python requirements which are automatically installed by pip.
 
 ## Installation and configuration
 
@@ -65,9 +65,9 @@ To run the PoD alpha you need:
 
 If there is a new version of pypeerassets or pacli available (will be announced on Discord and on the top of this page) you should use it as it very likely fixes important bugs. Proceed in the following way to update:
 
-1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (you can ignore warnings if you're not commiting code yourself):
+1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update the code to the newest version (the --ff-only prevents a warning which can appear in newer Git versions and may be confusing):
 
-       git pull
+       git pull --ff-only
 
 2. Now you must install the new version again with pip/pip3.
 
@@ -98,6 +98,10 @@ You can always see your current Pacli address with the following code:
 To see the balance in testnet PPC, type:
 
     pacli address balance
+
+You can always change back to another address with the set_main command. If you already have a key for the current address, you can type:
+
+    pacli address set_main KEY_ID --force
 
 ### Initialize deck
 
@@ -144,7 +148,7 @@ If you know the deck name (e.g. **PoDTestToken310121** for the test token of Jan
 
 `pacli proposal list DECK_ID`
 
-lists all proposals which are currently known, by the TXID of the first proposal transaction which is also the ID of the proposal. They are listed according to the period they're currently in (voting, donation, working, slot distribution periods etc.). All periods have also a code attacked to it (from A to G and a number), this is to facilitate interchange with other applications (the codes may change).
+lists all proposals which are currently known for the specified deck, by the TXID of the first proposal transaction which is also the ID of the proposal. They are listed according to the period they're currently in (voting, donation, working, slot distribution periods etc.). All periods have also a code attached to it (from A to G and a number), this is to facilitate data exchange with other applications (the codes may change, so don't rely on them).
 
 `pacli proposal current_period PROPOSAL_TXID`
 
@@ -185,7 +189,7 @@ Optional:
 
 ## Show current voting state.
 
-`pacli proposal get_votes PROPOSAL_TXID [PHASE]
+`pacli proposal get_votes PROPOSAL_TXID [PHASE]`
 
 Mandatory:
 
@@ -253,4 +257,3 @@ Mandatory:
 Optional:
 
 * RECEIVER: List of the receivers of the tokens. If this is not given, then the address of the first input of this transaction is used as the only receiver.
-* MOVE_TXID: If the donation transaction was time/hashlocked, this is the TXID of the Proposer moving it to his own address.
