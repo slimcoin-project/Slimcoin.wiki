@@ -185,7 +185,7 @@ Optional:
 
 ## Show current voting state.
 
-`pacli proposal dt_get_votes PROPOSAL_TXID [PHASE]`
+`pacli proposal get_votes PROPOSAL_TXID [PHASE]
 
 Mandatory:
 
@@ -193,7 +193,7 @@ Mandatory:
 
 Optional:
 
-* PHASE: Voting round 0 or 1.
+* PHASE: Voting round, 0 (first round) or 1 (second round).
 
 ## Signalling
 
