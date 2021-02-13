@@ -289,7 +289,7 @@ I will try to create a workaround for this bug in the next version, but I'm also
 
 **Update 02-02**: A workaround has been applied. Thus this bug is unlikely to appear anymore.
 
-### Disappearing voting tokens (not really a bug, unlikely with new weight mechanism)
+#### Disappearing voting tokens (not really a bug, unlikely with new weight mechanism)
 
 If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount can mysteriously "disappear" if the weight of the SDP token is reduced in the current round. The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
 
