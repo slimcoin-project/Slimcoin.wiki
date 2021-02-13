@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(work in progress ... not finished yet! To participate in the tests better read the [Alpha Tests documentation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests) which is updated more frequently.)
+(Update 02-13-21: This text is now hopefully correct for the current version, so it can be used for the current tests. Take into account however that some commands will change in future versions, above all those related to the "signalling-locking-donation chain".)
 
 # Installation
 
@@ -18,7 +18,7 @@ To run the PoD alpha you need:
 
 ### Download and install
 
-1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. The last version was tested with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
 2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
 
@@ -63,7 +63,7 @@ To run the PoD alpha you need:
 
 ### Update pypeerassets or pacli
 
-If there is a new version of pypeerassets or pacli available (will be announced on Discord and on the top of this page) you should use it as it very likely fixes important bugs. Proceed in the following way to update:
+If there is a new version of pypeerassets or pacli available you should use it as it very likely fixes important bugs. Proceed in the following way to update:
 
 1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update the code to the newest version (the --ff-only prevents a warning which can appear in newer Git versions and may be confusing):
 
@@ -77,7 +77,7 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 
 Once everything is installed, the first thing you have to do is to import addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating, and signalling.
 
-NOTE: This procedure exposes private keys! It is highly recommended only use this commands on Testnets with "play money" until the software is more stable and advanced.
+**NOTE:** This procedure exposes private keys! It is highly recommended to only use these commands on Testnets with "play money" until the software is more stable and was thoroughly tested also for security issues.
 
 First export the address from Peercoin:
 
