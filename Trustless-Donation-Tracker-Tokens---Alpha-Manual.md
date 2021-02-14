@@ -65,11 +65,13 @@ To run the PoD alpha you need:
 
 If there is a new version of pypeerassets or pacli available you should use it as it very likely fixes important bugs. Proceed in the following way to update:
 
-1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update the code to the newest version (the --ff-only prevents a warning which can appear in newer Git versions and may be confusing):
+1. This applies only to pacli: If this is the first time you upgrade and you have recently edited the default_conf.py like described in the paragraph  "Installation", rename the file default_conf.py to default_conf-old.py. Otherwise, skip this step.
+
+2. Go to the folder where you installed pacli or pypeerassets and enter the following command to update the code to the newest version (the --ff-only prevents a warning which can appear in newer Git versions and may be confusing):
 
        git pull --ff-only
-
-2. Now you must install the new version again with pip/pip3.
+ 
+3. Now you must install the new version again with pip/pip3.
 
        pip3 install --upgrade .
 
