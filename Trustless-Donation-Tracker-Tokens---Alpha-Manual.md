@@ -59,7 +59,7 @@ To run the PoD alpha you need:
 
        pacli command_category command
 
-	 The command categories are **config, deck, address, transaction, card, and proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
+	 The command categories are **config, deck, address, transaction, card,** and **proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
 
 ### Update pypeerassets or pacli
 
