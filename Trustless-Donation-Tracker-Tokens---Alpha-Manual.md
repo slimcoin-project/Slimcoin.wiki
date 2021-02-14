@@ -259,3 +259,23 @@ Mandatory:
 Optional:
 
 * RECEIVER: List of the receivers of the tokens. If this is not given, then the address of the first input of this transaction is used as the only receiver.
+
+# Codes for periods of the Proposal Lifecycle
+
+For each period in the Proposal Lifecycle there is a code, consisting in a letter, from A to G, and a number:
+
+
+* Period A0: Before the proposal submission (blockchain is probably not completely synced).
+* Period A1: Before the distribution start of the Initial Phase.
+* Period B0: Before the distribution start of the Initial Phase (security period).
+* Period B1: Voting Round 1.
+* Period C10, 20, 30, 40: Initial Slot Distribution, Signalling Phase round 1-4.
+* Period C11, 21, 31, 41: Initial Slot Distribution, Locking Phase round 1-4.
+* Period D0: Working phase (no voting nor slot distribution ongoing).
+* Period E0: Before the distribution start of the Final Phase (security period).
+* Period E1: Voting Round 2.
+* Period E2: Donation Release Period.
+* Period F10, 20, 30, 40: Final Slot Distribution, Signalling Phase round 1-4.
+* Period F11, 21, 31, 41: Final Slot Distribution, Donation Phase.
+* Period G0: Proposer Issuance Period
+* Period G1. All distribution phases concluded.
