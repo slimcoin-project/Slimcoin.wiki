@@ -6,7 +6,7 @@ This wiki complements the [Slimcoin project web site](https://slimcoin.info) and
 
 ## Download
 
-The current stable version is **v0.5**. Download the distinct versions at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page. Or checkout the **[master](https://github.com/slimcoin-project/Slimcoin)** branch of the Slimcoin Github repo for bleeding-edge code.
+The current stable version is **v0.6**. Download the distinct versions at the **[Releases](https://github.com/slimcoin-project/Slimcoin/releases)** page. Or checkout the **[master](https://github.com/slimcoin-project/Slimcoin)** branch of the Slimcoin Github repo for bleeding-edge code.
 
 A legacy version, v0.3.2, still works but already misses some newer features. For Windows, **[download it here](https://github.com/kryptoslab/slimcoin/releases/download/v0.3.2.1/slimcoin-qt.7z)**. For Linux, you should compile the source code ([Instructions](https://github.com/slimcoin-project/Slimcoin/blob/slimcoin/doc/build-unix.txt)). For productive use, download the [newest code of the v0.3.2 branch](https://github.com/slimcoin-project/Slimcoin/tree/fcefbc170c96cb5ee44d69f76024684861e7c112).
 
