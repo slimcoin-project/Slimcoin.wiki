@@ -75,9 +75,9 @@ If there is a new version of pypeerassets or pacli available you should use it a
 
        pip3 install --upgrade .
 
-### Import voting address into Pacli
+### Import addresses into Pacli
 
-Once everything is installed, the first thing you have to do is to import addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating, and signalling.
+Once everything is installed, the first thing you have to do is to import addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating/locking, and signalling.
 
 **NOTE:** This procedure exposes private keys! It is highly recommended to only use these commands on Testnets with "play money" until the software is more stable and was thoroughly tested also for security issues.
 
@@ -101,9 +101,13 @@ To see the balance in testnet PPC, type:
 
     pacli address balance
 
-You can always change back to another address with the set_main command. If you already have a key for the current address, you can type:
+You can always change back to another address with the set_main command. If you already have created a key for the current address, you can type:
 
     pacli address set_main KEY_ID --force
+
+If you didn't create a key for the current address, use:
+
+    pacli address set_main KEY_ID --backup=KEY_FOR_CURRENT_ADDRESS
 
 ### Initialize deck
 
@@ -111,9 +115,9 @@ Before you use the PoD tokens functions, you will need to initialize the PoD Dec
 
     pacli deck dt_init DECK_ID
 
-This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
+This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
 
-After this step you need to rescan the blockchain (this will in a later version, be added to the dt_init command):
+After this step you need to rescan the blockchain (in a later version this step will be added to the dt_init command):
 
     peercoin-cli rescanblockchain
 
@@ -137,6 +141,8 @@ Optional:
 * NUMBER OF DECIMALS - the precision of the token in numbers of decimals (e.g. if the amount is 2, then the minimum token amount is 0.01).
 
 --sign and --send are used to really create the transaction which creates the token. It is advisable to do first a "dry run" without these flags.
+
+NOTE: The absolute minimum for the distribution period is 26 blocks. Inside a distribution period, proposals need to "accomodate" 4 rounds of signalling/donation rounds (which last at least 2 blocks each, better more), one voting round (equivalent ot 4 signalling/donation rounds), a security period (at least 2 blocks) and, in the second round, a donation release period of at least 8 blocks.
 
 # Show decks and proposals
 
@@ -166,13 +172,19 @@ Mandatory:
 
 * DECK_ID: ID (transaction id) of the token deck.
 * REQ_AMOUNT: Amount of coins requested for the work.
-* PERIODS: Distribution periods until the delivery of the work.
+* PERIODS: Number of distribution periods until the delivery of the work (Time To Completion).
 
 Optional:
 
-* DURATION: Blocks used for each round of the slot allocation.
+* DURATION: Blocks used for each round of the slot allocation, where donors can signal, lock and donate funds. Basic unit for all other periods of the Proposal Lifecycle (see below).
 * PTX: If this is a modification of a previous proposal, indicate the PTX of the first proposal transaction here.
 * CHANGE: Change address (default: address used to send).
+
+NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days, so the donors are not restricted by their timezone. It determinates the following lengths of periods:
+* Slot allocation period - 1 unit each period, 4 units total per epoch. In both the distribution period after the Proposal's submission and the period after the "working period" has ended, there are 4 slot allocation rounds, divided in a signalling and a locking/donation phase.
+* Voting period - 4 units. It is equivalent to a whole donation/signalling round.
+* Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
+* Security period - 1/2 (half) unit, but at least 2 blocks. It is placed before the voting period. The reason for this period is to prevent problems in the case of block reorganizations.
 
 ## Voting
 
