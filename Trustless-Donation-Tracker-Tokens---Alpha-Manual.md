@@ -275,30 +275,38 @@ Optional:
 <!--
 # Codes for periods of the Proposal Lifecycle
 
-For each period in the Proposal Lifecycle there is a code, consisting in a letter, from A to G, and a number.
+NOTE: The codes were modified with respect to the current version! Instead of A to G they're now only using the letters from A to E.
+
+The Proposal Lifecycle is the period between the submission of a Proposal and the completion, i.e. when the requested funds were donated.
+
+For each period there is a code, consisting in a letter, from A to E, and a number. The letters refer to Distribution Periods (epochs). For example, B is the distribution period where the Initial Vote and the initial slot allocation rounds take place, and D is the distribution period with the Final Vote and the Final Slot Allocation.
 
 The letters have the following significance:
-A - periods before the first cycle.
-B - First cycle. This is the cycle
-C - Working period (lasts normally several distribution periods)
-D - Second cycle.
-E - After second cycle.
+A - Periods before the first cycle.
+B - First Voting/Donation Epoch: Distribution Period with the Initial Vote and Initial Slot Allocation.
+C - Working periods (this phase lasts normally several distribution periods).
+D - Second Voting/Donation Epoch: Distribution Period Period with the Final Vote, Donation Release and Final Slot Allocation.
+E - After the second cycle.
+
+## Before the First Voting/Donation Epoch
 
 * Period A0: Before the proposal submission (blockchain is probably not completely synced).
 * Period A1: Before the distribution start of the Initial Phase.
+
+## First Voting/Donation Epoch
 * Period B0: Before the distribution start of the Initial Phase (security period).
 * Period B1: Voting Round 1.
-* Period C10, 20, 30, 40: Initial Slot Distribution, Signalling Phase round 1-4.
-* Period C11, 21, 31, 41: Initial Slot Distribution, Locking Phase round 1-4.
+* Period B10, 20, 30, 40: Initial Slot Distribution, Signalling Phase round 1-4.
+* Period B11, 21, 31, 41: Initial Slot Distribution, Locking Phase round 1-4.
 ## Distribution periods where the Project is working
-* Period D0: Working phase (no voting nor slot distribution ongoing).
-## Distribution period when work is done
-* Period E0: Before the distribution start of the Final Phase (security period).
-* Period E1: Voting Round 2.
-* Period E2: Donation Release Period.
-* Period F10, 20, 30, 40: Final Slot Distribution, Signalling Phase round 1-4.
-* Period F11, 21, 31, 41: Final Slot Distribution, Donation Phase.
-* Period G0: Proposer Issuance Period
+* Period C0: Working phase (no voting nor slot distribution ongoing).
+## Second Voting/Donation Epoch
+* Period D0: Before the distribution start of the Final Phase (security period).
+* Period D1: Voting Round 2.
+* Period D2: Donation Release Period.
+* Period D10, 20, 30, 40: Final Slot Distribution, Signalling Phase round 1-4.
+* Period D11, 21, 31, 41: Final Slot Distribution, Donation Phase.
+* Period E0: Proposer Issuance Period
 ## Distribution periods after the token issuance
 * Period G1. All distribution phases concluded.
 
