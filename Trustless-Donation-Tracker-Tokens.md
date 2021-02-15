@@ -54,15 +54,15 @@ The Swap Transaction is a transaction where the Deck Issuer can distribute token
 
 ## Special Distribution Periods (SDP)
 
-The first distribution periods have some special characteristics. In the first round, there are still no holders of the Token. So the Deck Issuer has to specify the Deck ID of another existing token, called here *SDP Voting Token*, whose holders can vote in the first rounds. All kinds of PeerAssets tokens, including [AT tokens](./Address-Tracker-Tokens) (e.g. Proof of Burn tokens) can be used as SDP tokens.
+The first distribution periods, after a deck was issued, have some special characteristics. In the first round, there are still no holders of Token Units. So the Deck Issuer has to specify the Deck ID of another existing token deck, called here *SDP Voting Token*, whose holders can vote in the first rounds. All kinds of PeerAssets tokens, including [AT tokens](./Address-Tracker-Tokens) (e.g. Proof of Burn tokens) can be used as SDP tokens.
 
-The number of the Special Distribution Periods is specified by the Deck Issuer. In Token projects with an ambitious scope, it's advisable that this number is greater than 1, to make it more difficult for whales to control the voting process. A number between 10 and 30 may be ideal.<!-- To avoid lots of periods without any Proposer voted positively, the counter only increases if there is a valid Final Vote and there was an effective distribution of tokens. (This was still not implemented but may be possible) -->
+The number of the Special Distribution Periods is specified by the Deck Issuer. In Token projects with an ambitious scope, it's advisable that this number is greater than 1, to make it more difficult for whales to control the voting process. A number between 10 and 30 may be ideal for a token supported by large parts of the community.
 
-The voting weight of the SP Voting Token decreases proportionally in each Distribution Period. This way, after half of the Distribution Periods the SP Voting Token retains only half of the total voting weight. 
+The voting weight of the SP Voting Token decreases in a proportional fashion, each time there is a valid Final Vote for a Proposal, so there was an effective distribution of tokens. After half of the Special Distribution Periods (if there was a successful Final Vote in each) the SP Voting Token retains only half of the total voting weight. Thus, the total number of Special Distribution Periods varies according to the success of the Proposals.
 
 ## Donation process
 
-The distribution process is divided into *Distribution Periods*. For each round, a limited number of Token Units is released.
+The distribution process is divided into *Distribution Periods*. In each period, a limited number of Token Units is released.
 
 **Note:** All transactions that are shown as *marked* transfer the minimum amount of funds of a transaction (0.01 SLM) to the [P2TH](https://github.com/peercoin/P2TH) address of the Deck. This allows them to be consulted fastly.
 
