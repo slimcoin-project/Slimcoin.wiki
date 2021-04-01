@@ -186,11 +186,11 @@ NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It 
 
 ## Voting
 
-`pacli proposal vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send --confirm]`
+`pacli proposal vote PROPOSAL_ID VOTE [ --change CHANGE --sign --send --confirm]`
 
 Mandatory:
 
-* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* PROPOSAL_ID: Transaction ID of the proposal to donate to.
 * VOTE: positive ("yes") or negative ("no").
 
 Optional:
@@ -201,11 +201,11 @@ Optional:
 
 ## Show current voting state.
 
-`pacli proposal get_votes PROPOSAL_TXID [PHASE]`
+`pacli proposal get_votes PROPOSAL_ID [PHASE]`
 
 Mandatory:
 
-* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* PROPOSAL_ID: Transaction ID of the proposal transaction to donate to.
 
 Optional:
 
@@ -213,11 +213,11 @@ Optional:
 
 ## Signalling
 
-`pacli donation signal PROPOSAL_TXID AMOUNT ADDRESS [ --change_address CHANGE --sign --send ]`
+`pacli donation signal PROPOSAL_ID AMOUNT ADDRESS [ --change_address CHANGE --sign --send ]`
 
 Mandatory:
 
-* PROPOSAL_TXID: Transaction ID of the proposal to signal for.
+* PROPOSAL_ID: Transaction ID of the proposal to signal for.
 * AMOUNT: Amount in coins to signal availability.
 * ADDRESS: The Donation Address where the coins should be transferred. This must be an address the donor controls.
 
@@ -227,11 +227,11 @@ Optional:
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_TXID ADDRESS [ --amount=AMOUNT --change_address=CHANGE --manual_timelock=TIMELOCK --sign --send ]`
+`pacli donation lock PROPOSAL_ID ADDRESS [ --amount=AMOUNT --change_address=CHANGE --manual_timelock=TIMELOCK --sign --send ]`
 
 Mandatory:
 
-* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* PROPOSAL_ID: Transaction ID of the proposal to donate to.
 * ADDRESS: Address to send the transaction to. It must be one controlled by the donor.
 
 Optional:
@@ -242,11 +242,11 @@ Optional:
 
 ## Donation and Donation Release
 
-`pacli donation release PROPOSAL_TXID [ --amount AMOUNT --change_address CHANGE --sign --send ]`
+`pacli donation release PROPOSAL_ID [ --amount AMOUNT --change_address CHANGE --sign --send ]`
 
 Mandatory:
 
-* PROPOSAL_TXID: Transaction ID of the proposal to donate to.
+* PROPOSAL_ID: Transaction ID of the proposal to donate to.
 
 Optional:
 
@@ -279,11 +279,11 @@ Gives some information about the proposal transaction. Still rudimentary and tec
 
 Gives information about the state of a proposal, for example the blocks where the slot allocation rounds begin, and the number and values of donations. Also still rudimentary and technical.
 
-`pacli proposal my_donation_states PROPOSAL_TXID`
+`pacli proposal my_donation_states PROPOSAL_ID`
 
 Shows all donation states (which contain all transaction related to a donation: signalling, locking and release transaction) of the current active address.
 
-`pacli proposal show_all_donation_states PROPOSAL_TXID`
+`pacli proposal all_donation_states PROPOSAL_ID`
 
 Shows all donation states for a proposal, regardless of the address.
 
@@ -299,11 +299,15 @@ Shows the number of votes in round 0 (initial) or 1 (final).
 
 Shows the current period of a proposal.
 
+`pacli proposal my_votes [ --advanced ]`
+
+Shows all votes to proposals made from a certain address. Advanced mode (slow!) also shows the voting weight of each one. 
+
 ## Address
 
 `pacli address show_all`
 
-Shows all addresses with keys saved in the keyring and their balance. (Does not show private keys.)
+Shows all addresses with keys saved in the keyring and their balance. (Does not show private nor public keys.)
 
 ## Donation
 
