@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(Update 02-13-21: This text is now hopefully correct for the current version, so it can be used for the current tests. Take into account however that some commands will change in future versions, above all those related to the "signalling-locking-donation chain".)
+(Update 04-01-21: Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
 
 # Installation
 
@@ -162,7 +162,7 @@ shows only the period the proposal with the specified PROPOSAL_TXID is in.
 
 # The steps of the donation process
 
-## Create Proposal (changed 01/04)
+## Create Proposal
 
 `pacli proposal create DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
 
