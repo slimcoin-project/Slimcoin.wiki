@@ -117,9 +117,7 @@ Before you use the PoD tokens functions, you will need to initialize the PoD Dec
 
 This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
 
-After this step you need to rescan the blockchain (in a later version this step will be added to the dt_init command):
-
-    peercoin-cli rescanblockchain
+NOTE: The manual rescanning of the blockchain after this step is not longer necessary as it will be done automatically.
 
 # Creating a Proof of Donation Token
 
@@ -164,9 +162,9 @@ shows only the period the proposal with the specified PROPOSAL_TXID is in.
 
 # The steps of the donation process
 
-## Create Proposal
+## Create Proposal (changed 01/04)
 
-`pacli transaction dt_create_proposal DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
+`pacli proposal create DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
 
 Mandatory:
 
@@ -188,7 +186,7 @@ NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It 
 
 ## Voting
 
-`pacli transaction dt_vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send --confirm]`
+`pacli proposal vote PROPOSAL_TXID VOTE [ --change CHANGE --sign --send --confirm]`
 
 Mandatory:
 
@@ -215,48 +213,45 @@ Optional:
 
 ## Signalling
 
-`pacli transaction dt_signal_funds DECK_ID PROPOSAL_TXID AMOUNT ADDRESS [ --change_address CHANGE --sign --send ]`
+`pacli donation signal PROPOSAL_TXID AMOUNT ADDRESS [ --change_address CHANGE --sign --send ]`
 
 Mandatory:
 
-* DECK_ID: ID (transaction id) of the token deck.
 * PROPOSAL_TXID: Transaction ID of the proposal to signal for.
-* AMOUNT: Amount in coins to signal.
+* AMOUNT: Amount in coins to signal availability.
 * ADDRESS: The Donation Address where the coins should be transferred. This must be an address the donor controls.
 
 Optional:
 
-* CHANGE: Change address (default: address used to send).
+* CHANGE: Change address (address for change coins, default: address used to send).
 
 ## Locking donation
 
-NOTE: Still not fully implemented in the current alpha.
-
-`pacli transaction dt_lock_funds DECK_ID PROPOSAL_TXID AMOUNT [ --change_address CHANGE --sign --send ]`
+`pacli donation lock PROPOSAL_TXID ADDRESS [ --amount=AMOUNT --change_address=CHANGE --manual_timelock=TIMELOCK --sign --send ]`
 
 Mandatory:
 
-* DECK_ID: ID (transaction id) of the token deck.
 * PROPOSAL_TXID: Transaction ID of the proposal to donate to.
-* AMOUNT: Amount of coins to lock.
+* ADDRESS: Address to send the transaction to. It must be one controlled by the donor.
 
 Optional:
 
 * CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
+* AMOUNT: Amount of coins to lock. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it.
+* TIMELOCK: Normally the timelock is calculated automatically but you also can specify a value manually. Take into account that for the donation to be valid it must last until the last block of the *working period* of the Proposer.
 
 ## Donation and Donation Release
 
-`pacli transaction dt_donate_funds DECK_ID PROPOSAL_TXID AMOUNT [ --change_address CHANGE --sign --send ]`
+`pacli donation release PROPOSAL_TXID [ --amount AMOUNT --change_address CHANGE --sign --send ]`
 
 Mandatory:
 
-* DECK_ID: ID (transaction id) of the token deck.
 * PROPOSAL_TXID: Transaction ID of the proposal to donate to.
-* AMOUNT: Amount of coins to donate.
 
 Optional:
 
 * CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
+* AMOUNT: Amount of coins to donate. Like in the case of *donation lock* normally the slot is used.
 
 ## Issuing the tokens.
 
@@ -272,10 +267,51 @@ Optional:
 
 * RECEIVER: List of the receivers of the tokens. If this is not given, then the address of the first input of this transaction is used as the only receiver.
 
-<!--
-# Codes for periods of the Proposal Lifecycle
+# Other useful commands
 
-NOTE: The codes were modified with respect to the current version! Instead of A to G they're now only using the letters from A to E.
+## Proposals
+
+`pacli proposal info PROPOSAL_ID`
+
+Gives some information about the proposal transaction. Still rudimentary and technical, mainly for debugging.
+
+`pacli proposal state PROPOSAL_ID`
+
+Gives information about the state of a proposal, for example the blocks where the slot allocation rounds begin, and the number and values of donations. Also still rudimentary and technical.
+
+`pacli proposal my_donation_states PROPOSAL_TXID`
+
+Shows all donation states (which contain all transaction related to a donation: signalling, locking and release transaction) of the current active address.
+
+`pacli proposal show_all_donation_states PROPOSAL_TXID`
+
+Shows all donation states for a proposal, regardless of the address.
+
+`pacli proposal list DECKID`
+
+Shows all proposals and the periods where there are in (see codes below).
+
+`pacli proposal get_votes PROPOSAL_ID --check_round=ROUND`
+
+Shows the number of votes in round 0 (initial) or 1 (final).
+
+`pacli proposal current_period PROPOSAL_ID`
+
+Shows the current period of a proposal.
+
+## Address
+
+`pacli address show_all`
+
+Shows all addresses with keys saved in the keyring and their balance. (Does not show private keys.)
+
+## Donation
+
+`pacli donation check_tx TXID`
+
+Gives information about a donation, locking, signalling or voting transaction or a proposal creation.
+
+# Codes for periods of the Proposal Lifecycle
 
 The Proposal Lifecycle is the period between the submission of a Proposal and the completion, i.e. when the requested funds were donated.
 
@@ -308,6 +344,4 @@ E - After the second cycle.
 * Period D11, 21, 31, 41: Final Slot Distribution, Donation Phase.
 * Period E0: Proposer Issuance Period
 ## Distribution periods after the token issuance
-* Period G1. All distribution phases concluded.
-
--->
+* Period E1. All distribution phases concluded.
