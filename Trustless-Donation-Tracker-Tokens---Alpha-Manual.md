@@ -180,7 +180,7 @@ Optional:
 
 NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days, so the donors are not restricted by their timezone. It determinates the following lengths of periods:
 * Slot allocation period - 1 unit each period, 4 units total per epoch. In both the distribution period after the Proposal's submission and the period after the "working period" has ended, there are 4 slot allocation rounds, divided in a signalling and a locking/donation phase.
-* Voting period - 4 units. It is equivalent to a whole donation/signalling round.
+* Voting period - 4 units. It is equivalent to a whole donation/signalling phase.
 * Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
 * Security period - 1/2 (half) unit, but at least 2 blocks. It is placed before the voting period. The reason for this period is to prevent problems in the case of block reorganizations.
 
