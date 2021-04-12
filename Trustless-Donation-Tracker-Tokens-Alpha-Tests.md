@@ -302,7 +302,7 @@ Note: With the new weight mechanism introduced in the pypeerassets version from 
 * You will need to generate at least one specific address which will be your voting/donation address.
 * Import this address into pacli.
 
-Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations.
+Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
 
 ### The Proposal Lifecycle, step by step
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
@@ -377,8 +377,14 @@ If there is enough time to vote and assign slots in the current distribution per
 
 ### Blocks and phases
 
-* **Deck:**
-* **Voting deck:**
+This is for the first deck/proposal combination, launched on April 12. There will be probably more later. 
+
+* **Deck:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00 (same as in the voting test)
+* **Voting deck:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 (same as in the voting test)
+* **Proposal:** 327f09e5715a6664fbd7a7e67ac25c662c812f05dbffdad4773202ae4bd8886d
+* **Requested amount in the proposal:** 20 tPPC (a low value was chosen to test the slot mechanism properly)
+
+* **Start of Initial Phase:** block 496336
 * **Initial Phase Voting period:**
 * **Initial Phase, signalling round 0:**
 * **Initial Phase, locking round 0:**
