@@ -302,7 +302,7 @@ Note: With the new weight mechanism introduced in the pypeerassets version from 
 * You will need to generate at least one specific address which will be your voting/donation address.
 * Import this address into pacli.
 
-Each 926 blocks (~5 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations.
+Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations.
 
 ### The Proposal Lifecycle, step by step
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
@@ -321,11 +321,37 @@ For a new Proposal to be approved it will have to go through several steps with 
 
 ### Donation step 1: Signal a value (all rounds)
 
-The Signalling Process is described [here](). Basically, "signalling" consists in transferring coins from one address to another one using a special format which "marks" the coins as signalled. You have to use pacli for this step.
+The **signalling** process is described [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). Basically, "signalling" consists in transferring a number of coins you are willing to donate from one address to another one (you must have control over both) using a special format which "marks" the coins as signalled. You have to indicate the Proposal for which you signal these coins.
 
-### Donation step 2: Lock the amount until the work has been done (round 1-4)
+After each signalling round, the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount.
+
+Each person wanting to donate can issue Signalling Transactions freely in rounds 0 and 3 (the first and the fourth round) of the Initial Phase. In round 1 and 2, signalling is restricted to those who have donated the amount corresponding to their slot in the previous round. The goal of this rule is to incentive an early participation and commitment.
+
+### Donation step 2: Lock the amount until the work has been done (round 0-3)
+
+A **Locking Transaction** is an on-chain transaction which blocks spending of the coins until the end of the working phase (see above) of the Proposer. Signalling is almost free (everybody could simply move all his coins just to speculate, they would only lose transaction fees), so a second step is needed to ensure the commitment of the potential donor to really reserve the coins for a donation to the Proposer's project. The potential donor does however not give up control of his coins: they can decide to abort the donation in the second round.
+
+The locking process is mostly automatic. You simply change to the address where you sent the coins in the Signalling Transaction and [lock the coins](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) with a simple command. In the simplest form, the algorithm calculates the value of your slot, and then waits until the corresponding "locking period" begins.
+
+All coins signalled in the first four rounds (round 0 to round 3) must be locked to be taken into account in the token distribution.
+
+### Donation step 2b: Reserve funds for later rounds
+
+When you lock funds, you can signal funds for the next round in the same transaction. This is called **reserving funds**. Take into account that only those potential donors who "fill their slot" (i.e. lock an amount equal or higher then the calculated slot, see above) will be taken into account in rounds 1 and 2.
+
+See the syntax for this step in the [Locking Transaction](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) section of the manual.
 
 ### Donation step 3: Release the donation to the proposer (all rounds)
+
+Once the Proposer has finished their work, and the token holders have positively voted for it, the **donation release** phase begins. Here, the donors transfer the coins they want to donate to the Proposer's address.
+
+As normally most people will want to donate the exact quantity corresponding to their slot (to maximize their reward in PoD tokens) this is the standard behaviour. So you only have to specify the Proposal ID (the transaction ID of the Proposer), the address of the Proposer is automatically retrieved from his Proposal transaction.
+
+You can of course donate less or more than the slot (donating less will also lessen your reward in tokens, but donation more wouldn't increase it!) and specify this in the donation release transaction.
+
+See the proceedment [in this section of the manual](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#donation-and-donation-release).
+
+### Donation step 4: Signalling and direct donations in the final rounds
 
 ### Proposer issuance
 
