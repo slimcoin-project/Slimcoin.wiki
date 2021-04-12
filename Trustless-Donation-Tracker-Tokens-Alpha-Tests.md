@@ -307,23 +307,23 @@ Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 
 ### The Proposal Lifecycle, step by step
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
 
-* **Initial Phase**: This phase begins when the proposal is submitted.
- * Voting Phase. Proposals are voted by the holders of voting tokens. Only Proposals with more positive than negative votes are eligible to continue the process.
- * **Slot distribution phase, signalling phase**: People who want to donate to the project which submitted the Proposal will have to announce the amount publicly with an on-chain transaction. This transaction is called a Signalling Transaction.
- * **Slot distribution phase, locking phase**: People who have signalled funds and aim to get tokens for a donation must lock their funds until the distribution the Proposal creator has specified as the end of the working phase. The slot distribution has 4 rounds with distinct rules described [in this part of the description of the PoD Token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
-* **Working Phase**: the time the Proposer has defined for their work.
-* **Final Phase**: Begins when the working phase has ended. The Proposer is now expected to show the results of their work.
- * **Final Voting Phase**: The token holders can vote again. Now they decide if the Proposal has met their expectations. If the project is voted positively the last step - the proper Donation period - begins.
- * **Donation Release Phase**: The donors who locked funds in the Initial Phase now have to release their donations. If this is done correctly, they acquire the right to get tokens.
- * **Final Donation Phase**: This round happens when the donors donated less coins than the Proposer required. Like in the Initial Phase there are 4 rounds with distinct rules. See again [the token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
-* **PoD Token Issuance**. After the Final Donation Phase has ended, donors have to wait until the end of the distribution period to be able to issue tokens (see below).
-* **PoD Proposer Issuance**. If after the 4 final donation rounds the donations still are less than the required by the Proposer, the Proposer himself can claim the quantity of tokens which would correspond to him if he had donated the missing coins.
+1. **Initial Phase**: This phase begins when the proposal is submitted.
+  * Voting Phase. Proposals are voted by the holders of voting tokens. Only Proposals with more positive than negative votes are eligible to continue the process.
+  * **Slot distribution phase, signalling phase**: People who want to donate to the project which submitted the Proposal will have to announce the amount publicly with an on-chain transaction. This transaction is called a Signalling Transaction.
+  * **Slot distribution phase, locking phase**: People who have signalled funds and aim to get tokens for a donation must lock their funds until the distribution the Proposal creator has specified as the end of the working phase. The slot distribution has 4 rounds with distinct rules described [in this part of the description of the PoD Token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
+2. **Working Phase**: the time the Proposer has defined for their work.
+3. **Final Phase**: Begins when the working phase has ended. The Proposer is now expected to show the results of their work.
+  * **Final Voting Phase**: The token holders can vote again. Now they decide if the Proposal has met their expectations. If the project is voted positively the last step - the proper Donation period - begins.
+  * **Donation Release Phase**: The donors who locked funds in the Initial Phase now have to release their donations. If this is done correctly, they acquire the right to get tokens.
+  * **Final Donation Phase**: This round happens when the donors donated less coins than the Proposer required. Like in the Initial Phase there are 4 rounds with distinct rules. See again [the token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
+4. **PoD Token Issuance**. After the Final Donation Phase has ended, donors have to wait until the end of the distribution period to be able to issue tokens (see below).
+5. **PoD Proposer Issuance**. If after the 4 final donation rounds the donations still are less than the required by the Proposer, the Proposer himself can claim the quantity of tokens which would correspond to him if he had donated the missing coins.
 
 ### Donation step 1: Signal a value (all rounds)
 
 The **signalling** process is described [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). Basically, "signalling" consists in transferring a number of coins you are willing to donate from one address to another one (you must have control over both) using a special format which "marks" the coins as signalled. You have to indicate the Proposal for which you signal these coins.
 
-After each signalling round, the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount.
+After rounds 0,1 and 2, the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount. Round 4 is a first-comes-first-serve round: the donors who signal first (according to block and position in a block) gets the full slot.
 
 Each person wanting to donate can issue Signalling Transactions freely in rounds 0 and 3 (the first and the fourth round) of the Initial Phase. In round 1 and 2, signalling is restricted to those who have donated the amount corresponding to their slot in the previous round. The goal of this rule is to incentive an early participation and commitment.
 
@@ -353,10 +353,50 @@ See the proceedment [in this section of the manual](https://github.com/slimcoin-
 
 ### Donation step 4: Signalling and direct donations in the final rounds
 
+When more donation rounds are necessary because the Proposer's requirements have not been satisfied by the donors, the four additional donation rounds have a similar scheme than the initial 4 rounds - they all involve a signalling and a donation phase.
+
+There are however several differences: First, there is no locking of the funds, they must be donated directly. And second: In the first two rounds, only those donors who have participated in the initial 4 rounds and donated an amount corresponding to their whole slot in the release phase can participate. This creates an incentive to participate in the first phase. In the last two rounds participation is free for all willing potential donors. Round 7, the last round, is again a first-come-first-serve round, aiming to fill the missing coins in the easiest way possible.
+
+The signalling process is similar to the Initial Phase, see [here for the documentation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). In round 1 you can reserve funds for round 2 like it was possible in the Locking phase. The donation command instead is similar to the donation release, see [this section of the manual](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#donation-and-donation-release).
+
+### Getting the token reward
+
+Once the distribution period which contained the voting, release and final donation rounds has concluded, you need to perform a PeerAssets transaction to get the tokens corresponding to your donation. See [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#issuing-the-tokens) for the documentation of the command.
+
+NOTE: Currently this process is manual: you must know the quantity of tokens you can issue, otherwise the process will fail. This will be automatized in the next alpha release, hopefully before the command will be used.
+
 ### Proposer issuance
 
-### Send a proposal
+When not the whole requested amount is donated, Proposers can get tokens with the same command than Donors. (Also here, the process is currently manual, an automatized variant is planned).
+
+### Send a new proposal
 
 You can send a proposal at any time with the procedure described [here in the Alpha manual](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#create-proposal).
 
 If there is enough time to vote and assign slots in the current distribution period (926 blocks in the current token), then the voting starts a few blocks after the Proposal submission. The length of the voting period is defined by the Proposer.
+
+### Blocks and phases
+
+*'''Deck:'''
+*'''Voting deck:'''
+*'''Initial Phase Voting period:'''
+*'''Initial Phase, signalling round 0:'''
+*'''Initial Phase, locking round 0:'''
+*'''Initial Phase, signalling round 1:'''
+*'''Initial Phase, locking round 1:'''
+*'''Initial Phase, signalling round 2:'''
+*'''Initial Phase, locking round 2:'''
+*'''Initial Phase, signalling round 3:'''
+*'''Initial Phase, locking round 3:'''
+*'''Working Phase:'''
+*'''Donation Release Phase:'''
+*'''Final Phase Voting period:'''
+*'''Final Phase, signalling round 4:'''
+*'''Final Phase, locking round 4:'''
+*'''Final Phase, signalling round 5:'''
+*'''Final Phase, locking round 5:'''
+*'''Final Phase, signalling round 6:'''
+*'''Final Phase, locking round 6:'''
+*'''Final Phase, signalling round 7:'''
+*'''Final Phase, locking round 7:'''
+*'''Issuance:''' after block
