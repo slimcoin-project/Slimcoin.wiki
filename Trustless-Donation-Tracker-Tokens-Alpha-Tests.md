@@ -297,19 +297,31 @@ The reason is the rounding algorithm. All numbers are rounded down to the next d
 
 Note: With the new weight mechanism introduced in the pypeerassets version from February 13, 2021, this flaw is actually very unlikely to appear. It is however still possible: if you transfer the minimal unit in a distribution period, and after this transaction a proposal is approved completely, then in the next distribution period (after the proposal's approval) the unit will "disappear" like described here.
 
-<!--
-## Test 2: Test of the whole signalling/locking/donation chain (February / March 2021)
-
-(This section is totally WIP! Will be completed before the test starts, after the Voting tests have successfully concluded.)
+## Test 2: Test of the whole signalling/locking/donation chain (April 2021)
 
 * You will need to generate at least one specific address which will be your voting/donation address.
 * Import this address into pacli.
 
-- Each 5 days there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations. I will send at least one Proposal myself but everybody can send one.
+Each 926 blocks (~5 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Someone must submit "Proposals" in the period. Proposals are projects which aim to be supported by donations.
 
-### Send a proposal
+### The Proposal Lifecycle, step by step
+For a new Proposal to be approved it will have to go through several steps with distinct phases.
+
+* **Initial Phase**: This phase begins when the proposal is submitted.
+ * Voting Phase. Proposals are voted by the holders of voting tokens. Only Proposals with more positive than negative votes are eligible to continue the process.
+ * **Slot distribution phase, signalling phase**: People who want to donate to the project which submitted the Proposal will have to announce the amount publicly with an on-chain transaction. This transaction is called a Signalling Transaction.
+ * **Slot distribution phase, locking phase**: People who have signalled funds and aim to get tokens for a donation must lock their funds until the distribution the Proposal creator has specified as the end of the working phase. The slot distribution has 4 rounds with distinct rules described [in this part of the description of the PoD Token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
+* **Working Phase**: the time the Proposer has defined for their work.
+* **Final Phase**: Begins when the working phase has ended. The Proposer is now expected to show the results of their work.
+ * **Final Voting Phase**: The token holders can vote again. Now they decide if the Proposal has met their expectations. If the project is voted positively the last step - the proper Donation period - begins.
+ * **Donation Release Phase**: The donors who locked funds in the Initial Phase now have to release their donations. If this is done correctly, they acquire the right to get tokens.
+ * **Final Donation Phase**: This round happens when the donors donated less coins than the Proposer required. Like in the Initial Phase there are 4 rounds with distinct rules. See again [the token rules](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens#donation-process).
+* **PoD Token Issuance**. After the Final Donation Phase has ended, donors have to wait until the end of the distribution period to be able to issue tokens (see below).
+* **PoD Proposer Issuance**. If after the 4 final donation rounds the donations still are less than the required by the Proposer, the Proposer himself can claim the quantity of tokens which would correspond to him if he had donated the missing coins.
 
 ### Donation step 1: Signal a value (all rounds)
+
+The Signalling Process is described [here](). Basically, "signalling" consists in transferring coins from one address to another one using a special format which "marks" the coins as signalled. You have to use pacli for this step.
 
 ### Donation step 2: Lock the amount until the work has been done (round 1-4)
 
@@ -317,4 +329,8 @@ Note: With the new weight mechanism introduced in the pypeerassets version from 
 
 ### Proposer issuance
 
--->
+### Send a proposal
+
+You can send a proposal at any time with the procedure described [here in the Alpha manual](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#create-proposal).
+
+If there is enough time to vote and assign slots in the current distribution period (926 blocks in the current token), then the voting starts a few blocks after the Proposal submission. The length of the voting period is defined by the Proposer.
