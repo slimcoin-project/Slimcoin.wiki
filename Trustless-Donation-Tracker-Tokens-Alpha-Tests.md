@@ -377,26 +377,26 @@ If there is enough time to vote and assign slots in the current distribution per
 
 ### Blocks and phases
 
-*'''Deck:'''
-*'''Voting deck:'''
-*'''Initial Phase Voting period:'''
-*'''Initial Phase, signalling round 0:'''
-*'''Initial Phase, locking round 0:'''
-*'''Initial Phase, signalling round 1:'''
-*'''Initial Phase, locking round 1:'''
-*'''Initial Phase, signalling round 2:'''
-*'''Initial Phase, locking round 2:'''
-*'''Initial Phase, signalling round 3:'''
-*'''Initial Phase, locking round 3:'''
-*'''Working Phase:'''
-*'''Donation Release Phase:'''
-*'''Final Phase Voting period:'''
-*'''Final Phase, signalling round 4:'''
-*'''Final Phase, locking round 4:'''
-*'''Final Phase, signalling round 5:'''
-*'''Final Phase, locking round 5:'''
-*'''Final Phase, signalling round 6:'''
-*'''Final Phase, locking round 6:'''
-*'''Final Phase, signalling round 7:'''
-*'''Final Phase, locking round 7:'''
-*'''Issuance:''' after block
+* **Deck:**
+* **Voting deck:**
+* **Initial Phase Voting period:**
+* **Initial Phase, signalling round 0:**
+* **Initial Phase, locking round 0:**
+* **Initial Phase, signalling round 1:**
+* **Initial Phase, locking round 1:**
+* **Initial Phase, signalling round 2:**
+* **Initial Phase, locking round 2:**
+* **Initial Phase, signalling round 3:**
+* **Initial Phase, locking round 3:**
+* **Working Phase:**
+* **Donation Release Phase:**
+* **Final Phase Voting period:**
+* **Final Phase, signalling round 4:**
+* **Final Phase, locking round 4:**
+* **Final Phase, signalling round 5:**
+* **Final Phase, locking round 5:**
+* **Final Phase, signalling round 6:**
+* **Final Phase, locking round 6:**
+* **Final Phase, signalling round 7:**
+* **Final Phase, locking round 7:**
+* **Issuance:''' after block
