@@ -1,10 +1,10 @@
-**Announcement 12/02/21: There are new versions of both pypeerassets and pacli available which fix important bugs and adds new features. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
+**Announcement 14/04/21: For the donation test, you must use the newest version. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
 
-Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test starts at **April 15, 2021** and will probably last at least until the end of the month.
+Here you can find instructions for the **Proof of Donation tests of Q1/Q2 2021**. The current test starts at **April 15, 2021** and will probably last at least until the end of the month. The focus of the tests in April is on the **donation process**, while the voting system (which was tested in February) can continue to be tested.
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
-I also recommend all participants to read the [description of this token](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) before participating. It is a token with pretty complex rules but they all have a purpose (mainly regarding incentives/game theory).
+It is recommended for all participants to read the [description of this token](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) before participating. It is a token with pretty complex rules but they all have a purpose (mainly regarding incentives/game theory).
 
 If you get an error while testing: Some are already identified, see the section **Known bugs** below.
 
@@ -299,12 +299,23 @@ Note: With the new weight mechanism introduced in the pypeerassets version from 
 
 ## Test 2: Test of the whole signalling/locking/donation chain (April 2021)
 
-* You will need to generate at least one specific address which will be your voting/donation address.
-* Import this address into pacli.
+### Preparation
+
+* You will need to generate at least one specific address which will be your **Donor address**. For each donation you must create another donor address.
+* Import these addresses into pacli.
+* You can create an additional address as the **origin address**, from where you signal the coins you want to donate. This may be better to avoid confusion.
+
+Quick commands to copy, to create both a fresh donor address and origin address:
+~~~
+pacli address fresh origin_address --show
+pacli address fresh donor_address --show
+~~~
+These addresses are already saved in your wallet and do not need to be imported. You can transfer funds to them like to any others with your Peercoin client.
+
+### The Proposal Lifecycle, step by step
 
 Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
 
-### The Proposal Lifecycle, step by step
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
 
 1. **Initial Phase**: This phase begins when the proposal is submitted.
@@ -333,9 +344,9 @@ Each person wanting to donate can issue Signalling Transactions freely in rounds
 
 A **Locking Transaction** is an on-chain transaction which blocks spending of the coins until the end of the working phase (see above) of the Proposer. Signalling is almost free (everybody could simply move all his coins just to speculate, they would only lose transaction fees), so a second step is needed to ensure the commitment of the potential donor to really reserve the coins for a donation to the Proposer's project. The potential donor does however not give up control of his coins: they can decide to abort the donation in the second round.
 
-The locking process is mostly automatic. You simply change to the address where you sent the coins in the Signalling Transaction and [lock the coins](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) with a simple command. In the simplest form, the algorithm calculates the value of your slot, and then waits until the corresponding "locking period" begins.
+Before you issue the Locking Transaction, you must set the Donor address your main address. The command to [lock the coins](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) is simple, it has plenty of options but they are only needed in very special cases. In the simplest form, the algorithm calculates the value of your slot (see above), and waits until the next "locking period" begins.
 
-All coins signalled in the first four rounds (round 0 to round 3) must be locked to be taken into account in the token distribution.
+All donors who have signalled coins in the first four rounds (round 0 to round 3) must lock them to be taken into account in the token distribution. In the last four rounds, in contrast, this step is omitted, you donate the coins directly.
 
 ### Donation step 2b: Reserve funds for later rounds
 
