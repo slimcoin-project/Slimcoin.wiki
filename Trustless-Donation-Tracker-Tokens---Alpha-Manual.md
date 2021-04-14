@@ -207,9 +207,23 @@ There are four types of transactions commonly used: Voting, Signalling, Locking 
 * Locking transactions lock the amount destinated for the donation until the end of the working phase of the Proposal.
 * Donation transactions release the donation, they are transferred to the Proposer's address.
 
+### Pre-planning transactions (with --wait, --check_round and --check_phase)
+
+All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts.
+
+The **--wait** option is available for all transaction types (voting, signalling, locking and donation). It waits until the next suitable round for the transaction is reached. For example, if we want to conduct a Signalling Transaction but we are still in the voting phase, it will broadcast the transaction when it would be included in the first block of the first signalling round.
+
+**--check_round** allows to fine-tune this specifying an exact round where the transaction will be broadcast. For example, if you want to donate in round 6 but you are in round 4 then it will wait for the first block of round 6. If you only included --wait in this case, it would be broadcasted in round 5. This is useful above all for locking and donation transactions: you must always lock/donate in the exact round you have signalled the funds.
+
+**--check_phase** does the same for voting transactions. It is actually less useful as there are only two voting phases, so most of the time simply entering --wait is better.
+
+Both --check_round and --check_phase have to be entered additionally to --wait. Otherwise, if the period has not been reached the transaction will simply abort.
+
+Take into account that for the transactions to actually be signed and broadcasted you **always must** include the **--sign --send** options. This is a security measure to avoid unwanted transactions.
+
 ### Voting
 
-`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGEADDRESS --sign --send --confirm --wait --check_phase=PHASE]`
+`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGE_ADDRESS --sign --send --confirm --wait --check_phase=PHASE]`
 
 Mandatory:
 
@@ -218,7 +232,7 @@ Mandatory:
 
 Optional:
 
-* CHANGEADDRESS: Change address (default: address used to send).
+* CHANGE_ADDRESS: Change address for the coins remaining from the transaction. Take into account that voting transactions only consume fees (P2TH and transaction fee). If not given, the address from where the voting TX was conducted, is used.
 
 --confirm waits until the voting transaction got confirmed.
 
