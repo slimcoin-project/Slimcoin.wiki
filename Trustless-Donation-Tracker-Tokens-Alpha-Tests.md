@@ -1,4 +1,4 @@
-**Announcement 14/04/21: For the donation test, you must use the newest version. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
+**Announcement 04-14-21: For the donation test, you must use the newest version. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
 
 Here you can find instructions for the **Proof of Donation tests of Q1/Q2 2021**. The current test starts at **April 15, 2021** and will probably last at least until the end of the month. The focus of the tests in April is on the **donation process**, while the voting system (which was tested in February) can continue to be tested.
 
