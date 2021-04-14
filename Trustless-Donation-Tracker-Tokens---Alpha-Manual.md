@@ -211,7 +211,7 @@ For a more exhaustive explanation see [the Alpha Test description](https://githu
 
 ### Pre-planning transactions (with --wait, --check_round and --check_phase)
 
-All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts.
+All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts. You must keep your terminal open and the computer running (and connected to the Internet) for that.
 
 The **--wait** option is available for all transaction types (voting, signalling, locking and donation). It waits until the next suitable round for the transaction is reached. For example, if we want to conduct a Signalling Transaction but we are still in the voting phase, it will broadcast the transaction when it would be included in the first block of the first signalling round.
 
@@ -283,6 +283,7 @@ Optional:
 * TIMELOCK: Normally the timelock is calculated automatically but you also can specify a value manually. Take into account that for the donation to be valid it must be locked until the last block of the *working period* of the Proposer.
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
+* --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
 
 ## Donation and Donation Release
 
@@ -301,6 +302,7 @@ Optional:
 * AMOUNT: Amount of coins to donate. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
+* --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
 
 ## Issuing the tokens.
 
