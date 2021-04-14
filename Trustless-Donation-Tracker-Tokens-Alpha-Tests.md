@@ -311,6 +311,12 @@ Quick commands to copy, to create both a fresh donor address and origin address 
 
 These addresses are already saved in your wallet and do not need to be imported. You can transfer funds to them like to any others with your Peercoin client.
 
+Before donation, transfer funds now to the origin address. You can always change to it with the **set_main** command:
+
+        pacli address set_main origin_address --force
+
+which will show the address.
+
 ### The Proposal Lifecycle, step by step
 
 Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
