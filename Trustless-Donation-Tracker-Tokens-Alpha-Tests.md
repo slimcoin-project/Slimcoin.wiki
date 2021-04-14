@@ -364,13 +364,15 @@ There is also a priority mechanism. Each person wanting to donate can issue Sign
 
 A **Locking Transaction** is an on-chain transaction which blocks spending of the coins until the end of the working phase (see above) of the Proposer. Signalling is almost free (everybody could simply move all his coins just to speculate, they would only lose transaction fees), so a second step is needed to ensure the commitment of the potential donor to really reserve the coins for a donation to the Proposer's project. The potential donor does however not give up control of his coins: they can decide to abort the donation in the second round.
 
-Before you issue the Locking Transaction, you must set the Donor address your main address. The command to [lock the coins](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) is simple, it has plenty of options but they are only needed in very special cases. In the simplest form, the algorithm calculates the value of your slot (see above), and waits until the next "locking period" begins.
+Before you issue the Locking Transaction, you must set the Donor address your main address. The command to [lock the coins](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) is simple, it has plenty of options but they are only needed in very special cases. In the simplest form (with the --wait flag), the algorithm calculates the value of your slot (see above), waits until the next "locking period" begins, and then creates and broadcasts the Locking Transaction to the network.
 
 All donors who have signalled coins in the first four rounds (round 0 to round 3) must lock them to be taken into account in the token distribution. In the last four rounds, in contrast, this step is omitted, you donate the coins directly.
 
 ### Donation step 2b: Reserve funds for later rounds
 
-When you lock funds, you can signal funds for the next round in the same transaction, transferring to a **reserve address**. This is called **reserving funds**. Take into account that in the second and third round (round 1 and 2) only those potential donors who "fill their slot" (i.e. lock an amount equal or higher then the calculated slot, see above) will be taken into account.
+When you lock funds, you can signal funds for the next round in the same transaction, transferring coins to a **reserve address**. This is called **reserving funds**. Take into account that in the second and third round (round 1 and 2) only those potential donors who "fill their slot" (i.e. lock an amount equal or higher then the calculated slot, see above) will be taken into account.
+
+When funds are reserved, they are at first **not** locked. Only in the next round, when you are sure that you have chances to get a slot because there are still donations missing, you can lock the funds to participate in it.
 
 The reserve address is also considered a **donor address**. This means you must use another address each time you reserve funds for a donation to a particular Proposal. You also can't use a donor address you used for a Signalling Transaction.
 
