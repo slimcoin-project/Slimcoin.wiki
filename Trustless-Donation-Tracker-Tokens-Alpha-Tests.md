@@ -1,6 +1,6 @@
 **Announcement 12/02/21: There are new versions of both pypeerassets and pacli available which fix important bugs and adds new features. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
 
-Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test started in the early morning of **January 31, 2021** and will last at least until **February 15, 2021**
+Here you can find instructions for the Proof of Donation tests of Q1 2021. The current test starts at **April 15, 2021** and will probably last at least until the end of the month.
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -388,25 +388,27 @@ This is for the first deck/proposal combination, launched on April 13. There wil
 * **Proposal:** 41e38b09b07147a794d79916c8128612378bfaece0231ad5efa13a08a2fb588f
 * **Requested amount in the proposal:** 50 tPPC (a low value was chosen to test the slot mechanism properly)
 
-* **Start of Initial Phase:** block 496336
-* **Initial Phase Voting period:**
-* **Initial Phase, signalling round 0:**
-* **Initial Phase, locking round 0:**
-* **Initial Phase, signalling round 1:**
-* **Initial Phase, locking round 1:**
-* **Initial Phase, signalling round 2:**
-* **Initial Phase, locking round 2:**
-* **Initial Phase, signalling round 3:**
-* **Initial Phase, locking round 3:**
-* **Working Phase:**
-* **Donation Release Phase:**
-* **Final Phase Voting period:**
-* **Final Phase, signalling round 4:**
-* **Final Phase, locking round 4:**
-* **Final Phase, signalling round 5:**
-* **Final Phase, locking round 5:**
-* **Final Phase, signalling round 6:**
-* **Final Phase, locking round 6:**
-* **Final Phase, signalling round 7:**
-* **Final Phase, locking round 7:**
-* **Issuance:''' after block
+
+
+* **Start of Initial Phase:** block 497262
+* **Initial Phase Voting period:** 497298 - 497585
+* **Initial Phase, signalling round 0:** 497586 - 497621
+* **Initial Phase, locking round 0:** 497622 - 497657
+* **Initial Phase, signalling round 1:** 497658 - 497693
+* **Initial Phase, locking round 1:** 497694 - 497729
+* **Initial Phase, signalling round 2:** 497730 - 497765
+* **Initial Phase, locking round 2:** 497766 - 497801
+* **Initial Phase, signalling round 3:** 497802 - 497837
+* **Initial Phase, locking round 3:** 497838 - 497873
+* **Working Phase:** 498188 - 499114
+* **Final Phase Voting period:** 499150 - 499437
+* **Donation Release Phase:** 499438 - 499725
+* **Final Phase, signalling round 4:** 497586 - 497873 (this phase includes reserve transactions of the whole initial distribution period)
+* **Final Phase, locking round 4:** 499438 - 499725
+* **Final Phase, signalling round 5:** 499798 - 499833
+* **Final Phase, locking round 5:** 499834 - 499869
+* **Final Phase, signalling round 6:** 499870 - 499905
+* **Final Phase, locking round 6:** 499906 - 499941
+* **Final Phase, signalling round 7:** 499942 - 499977
+* **Final Phase, locking round 7:** 499978 - 500013
+* **Issuance:''' after block 500040
