@@ -75,13 +75,23 @@ If there is a new version of pypeerassets or pacli available you should use it a
 
        pip3 install --upgrade .
 
-### Import addresses into Pacli
+### Create and import addresses into Pacli
 
-Once everything is installed, the first thing you have to do is to import addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating/locking, and signalling.
+Once everything is installed, the first thing you have to do is to create addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating/locking, and signalling.
 
 **NOTE:** This procedure exposes private keys! It is highly recommended to only use these commands on Testnets with "play money" until the software is more stable and was thoroughly tested also for security issues.
 
-First export the address from Peercoin:
+#### New procedure: pacli address fresh
+
+For new addresses there is the new **fresh** command (the easiest way to create a new one):
+
+    pacli address fresh KEYID --show
+
+KEYID is the "name" you assign to the address. The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary.
+
+#### Old procedure: importing addresses from wallet
+
+If you want to use an already created address from the Peercoin client, you need to use the following procedure. First export the address from Peercoin:
 
     peercoin-cli dumpprivkey ADDRESS
 
@@ -93,6 +103,8 @@ Set the new KEY_ID as your main key:
 
     pacli address set_main KEY_ID --backup=BACKUP_KEY
 
+#### Other address-related commands
+
 You can always see your current Pacli address with the following code:
 
     pacli address show
@@ -101,7 +113,7 @@ To see the balance in testnet PPC, type:
 
     pacli address balance
 
-You can always change back to another address with the set_main command. If you already have created a key for the current address, you can type:
+You can always change back to another address with the set_main command. If you already have created a key ("name") for the current address, you can type:
 
     pacli address set_main KEY_ID --force
 
@@ -111,7 +123,7 @@ If you didn't create a key for the current address, use:
 
 ### Initialize deck
 
-Before you use the PoD tokens functions, you will need to initialize the PoD Deck:
+Before you use the PoD tokens functions, each time you use a new PoD deck, you will need to initialize it:
 
     pacli deck dt_init DECK_ID
 
@@ -164,6 +176,8 @@ shows only the period the proposal with the specified PROPOSAL_TXID is in.
 
 ## Create Proposal
 
+You can create a Proposal at any time with the following command:
+
 `pacli proposal create DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
 
 Mandatory:
@@ -178,15 +192,24 @@ Optional:
 * PTX: If this is a modification of a previous proposal, indicate the PTX of the first proposal transaction here.
 * CHANGE: Change address (default: address used to send).
 
-NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days, so the donors are not restricted by their timezone. It determinates the following lengths of periods:
+NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days (in Peercoin there are aproximately 144 blocks per day), so the donors are not restricted by their timezone. It determinates the following lengths of periods:
 * Slot allocation period - 1 unit each period, 4 units total per epoch. In both the distribution period after the Proposal's submission and the period after the "working period" has ended, there are 4 slot allocation rounds, divided in a signalling and a locking/donation phase.
 * Voting period - 4 units. It is equivalent to a whole donation/signalling phase.
 * Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
 * Security period - 1/2 (half) unit, but at least 2 blocks. It is placed before the voting period. The reason for this period is to prevent problems in the case of block reorganizations.
 
-## Voting
+## Transactions
 
-`pacli proposal vote PROPOSAL_ID VOTE [ --change CHANGE --sign --send --confirm]`
+There are four types of transactions commonly used: Voting, Signalling, Locking and Donation transactions.
+
+* Voting transactions submit a positive or negative votes for a Proposal. The vote is weighted by the amount of voting tokens you own.
+* Signalling transactions show the network how many coins you are willing to donate.
+* Locking transactions lock the amount destinated for the donation until the end of the working phase of the Proposal.
+* Donation transactions release the donation, they are transferred to the Proposer's address.
+
+### Voting
+
+`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGEADDRESS --sign --send --confirm --wait --check_phase=PHASE]`
 
 Mandatory:
 
@@ -195,54 +218,59 @@ Mandatory:
 
 Optional:
 
-* CHANGE: Change address (default: address used to send).
+* CHANGEADDRESS: Change address (default: address used to send).
 
 --confirm waits until the voting transaction got confirmed.
 
 ## Show current voting state.
 
-`pacli proposal get_votes PROPOSAL_ID [PHASE]`
+`pacli proposal get_votes PROPOSAL_ID PHASE`
 
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal transaction to donate to.
-
-Optional:
-
 * PHASE: Voting round, 0 (first round) or 1 (second round).
 
 ## Signalling
 
-`pacli donation signal PROPOSAL_ID AMOUNT ADDRESS [ --change_address CHANGE --sign --send ]`
+`pacli donation signal PROPOSAL_ID AMOUNT --dest_keyid=DONOR_KEYID [ --dest_address=DONOR_ADDRESS --change_address CHANGEADDRESS / --change_keyid CHANGEKEYID --sign --send --wait --check_round=ROUND ]`
 
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal to signal for.
 * AMOUNT: Amount in coins to signal availability.
-* ADDRESS: The Donation Address where the coins should be transferred. This must be an address the donor controls.
+
+The donor address can be entered in two different ways:
+
+* DONOR_KEYID: The keyid (name) you assigned to your Donor Address. This must be an address the donor controls. This is an easier variant of the dest_address command.
+* DONOR_ADDRESS: The Donation Address where the coins should be transferred. The address cannot be used for other donations to the same proposal.
 
 Optional:
 
-* CHANGE: Change address (address for change coins, default: address used to send).
+* CHANGE_ADDRESS: Change address (address for change coins, default: address used to send).
+* CHANGE_KEYID: Keyid of the change address (easier way)
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_ID ADDRESS [ --amount=AMOUNT --change_address=CHANGE --manual_timelock=TIMELOCK --sign --send ]`
+`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_keyid=RESERVE_KEYID --change_address=CHANGE_ADDRESS / --change_keyid=CHANGE_KEYID --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal to donate to.
-* ADDRESS: Address to send the transaction to. It must be one controlled by the donor.
 
 Optional:
 
-* CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
-* AMOUNT: Amount of coins to lock. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it.
-* TIMELOCK: Normally the timelock is calculated automatically but you also can specify a value manually. Take into account that for the donation to be valid it must last until the last block of the *working period* of the Proposer.
+* RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
+* RESERVE_KEYID: Instead of entering the address you can use the keyid of the address with the --reserve_keyid option.
+* RESERVE_AMOUNT: The amount to reserve.
+* AMOUNT: Amount of coins to lock. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
+* TIMELOCK: Normally the timelock is calculated automatically but you also can specify a value manually. Take into account that for the donation to be valid it must be locked until the last block of the *working period* of the Proposer.
+* CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
+* CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
 
 ## Donation and Donation Release
 
-`pacli donation release PROPOSAL_ID [ --amount AMOUNT --change_address CHANGE --sign --send ]`
+`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_keyid=RESERVE_KEYID --change_address=CHANGEADDRESS --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
@@ -250,12 +278,17 @@ Mandatory:
 
 Optional:
 
-* CHANGE: Change address (default: address used to send). This address can be used to signal funds for the next round.
-* AMOUNT: Amount of coins to donate. Like in the case of *donation lock* normally the slot is used.
+* CHANGE_ADDRESS: Change address (default: address used to send).
+* RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
+* RESERVE_KEYID: Instead of entering the address you can use the keyid of the address with the --reserve_keyid option.
+* RESERVE_AMOUNT: The amount to reserve.
+* AMOUNT: Amount of coins to donate. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
+* CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
+* CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
 
 ## Issuing the tokens.
 
-`pacli card dt_issue DECK_ID DONATION_TXID [ --move_txid MOVE_TXID --receiver RECEIVER --amount AMOUNT --verify --sign --send ]`
+`pacli card dt_issue DECK_ID DONATION_TXID [ --receiver RECEIVER --amount AMOUNT --verify --sign --send ]`
 
 Mandatory:
 
@@ -310,6 +343,10 @@ Shows all votes to proposals made from a certain address. Advanced mode (slow!) 
 Shows all addresses with keys saved in the keyring and their balance. (Does not show private nor public keys.)
 
 ## Donation
+
+`pacli donation show_slot PROPOSAL_ID [ --satoshi ]`
+
+Shows the slot of your donation, i.e. the optimal amount to donate to maximize the token reward. The amount is shown regularly in coins, unless you use the --satoshi flag, then it's shown in satoshi (minimal units). 
 
 `pacli donation check_tx TXID`
 
