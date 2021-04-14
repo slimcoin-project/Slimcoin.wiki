@@ -323,7 +323,9 @@ For a new Proposal to be approved it will have to go through several steps with 
 
 The **signalling** process is described [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). Basically, "signalling" consists in transferring a number of coins you are willing to donate from one address to another one (you must have control over both) using a special format which "marks" the coins as signalled. You have to indicate the Proposal for which you signal these coins.
 
-After rounds 0,1 and 2, the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount. Round 4 is a first-comes-first-serve round: the donors who signal first (according to block and position in a block) gets the full slot.
+The address where you transfer the coins to in the Signalling Transaction is called your **donor address**. You can use it only once for each Proposal you support, because it serves to identify your donation among others. For example, if you participate in round 0 and 1, then for each of them you must use a new donor address. You can, however, re-use addresses you used for other purposes, even for donations to other Proposals.
+
+After each one of the first three rounds (0, 1 and 2), the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount. Round 4 is a first-comes-first-serve round: the donors who signal first (according to block and position in a block) gets the full slot.
 
 Each person wanting to donate can issue Signalling Transactions freely in rounds 0 and 3 (the first and the fourth round) of the Initial Phase. In round 1 and 2, signalling is restricted to those who have donated the amount corresponding to their slot in the previous round. The goal of this rule is to incentive an early participation and commitment.
 
@@ -337,7 +339,9 @@ All coins signalled in the first four rounds (round 0 to round 3) must be locked
 
 ### Donation step 2b: Reserve funds for later rounds
 
-When you lock funds, you can signal funds for the next round in the same transaction. This is called **reserving funds**. Take into account that only those potential donors who "fill their slot" (i.e. lock an amount equal or higher then the calculated slot, see above) will be taken into account in rounds 1 and 2.
+When you lock funds, you can signal funds for the next round in the same transaction, transferring to a **reserve address**. This is called **reserving funds**. Take into account that in the second and third round (round 1 and 2) only those potential donors who "fill their slot" (i.e. lock an amount equal or higher then the calculated slot, see above) will be taken into account.
+
+The reserve address is also considered a **donor address**. This means you must use another address each time you reserve funds for a donation to a particular Proposal. You also can't use a donor address you used for a Signalling Transaction.
 
 See the syntax for this step in the [Locking Transaction](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#locking-donation) section of the manual.
 
@@ -377,12 +381,12 @@ If there is enough time to vote and assign slots in the current distribution per
 
 ### Blocks and phases
 
-This is for the first deck/proposal combination, launched on April 12. There will be probably more later. 
+This is for the first deck/proposal combination, launched on April 13. There will be probably more later. 
 
 * **Deck:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00 (same as in the voting test)
 * **Voting deck:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 (same as in the voting test)
-* **Proposal:** 327f09e5715a6664fbd7a7e67ac25c662c812f05dbffdad4773202ae4bd8886d
-* **Requested amount in the proposal:** 20 tPPC (a low value was chosen to test the slot mechanism properly)
+* **Proposal:** 41e38b09b07147a794d79916c8128612378bfaece0231ad5efa13a08a2fb588f
+* **Requested amount in the proposal:** 50 tPPC (a low value was chosen to test the slot mechanism properly)
 
 * **Start of Initial Phase:** block 496336
 * **Initial Phase Voting period:**
