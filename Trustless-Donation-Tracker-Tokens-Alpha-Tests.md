@@ -388,8 +388,6 @@ This is for the first deck/proposal combination, launched on April 13. There wil
 * **Proposal:** 41e38b09b07147a794d79916c8128612378bfaece0231ad5efa13a08a2fb588f
 * **Requested amount in the proposal:** 50 tPPC (a low value was chosen to test the slot mechanism properly)
 
-
-
 * **Start of Initial Phase:** block 497262
 * **Initial Phase Voting period:** 497298 - 497585
 * **Initial Phase, signalling round 0:** 497586 - 497621
@@ -411,4 +409,4 @@ This is for the first deck/proposal combination, launched on April 13. There wil
 * **Final Phase, locking round 6:** 499906 - 499941
 * **Final Phase, signalling round 7:** 499942 - 499977
 * **Final Phase, locking round 7:** 499978 - 500013
-* **Issuance:''' after block 500040
+* **Issuance:** after block 500040
