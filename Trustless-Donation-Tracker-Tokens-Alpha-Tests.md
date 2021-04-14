@@ -69,6 +69,8 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 
 ### Import voting address into Pacli
 
+**This is only necessary if you want to vote. If you only want to participate in the (April) donation test, skip this part.**
+
 Once everything is installed, the first thing you have to do is to import the testnet address where I sent you the Voting Tokens into pacli.
 
 First export it from Peercoin:
@@ -121,13 +123,13 @@ With the same command you can later return to the "voting" key, or to any other 
 
 You will need Peercoin testnet coins (about 100 are enough but 1000 is better if you want to participate extensively in the tests). You can mine them or send me a message to mine so I send some to you.
 
-You will need Voting (SDP) tokens. These tokens are necessary at the start of the test, because in the first rounds no tokens will have been distributed. This is a regular PeerAssets token I will create and send to all participants.
+If you want to try voting, you will need Voting (SDP) tokens. These tokens are necessary at the start of the test, because in the first rounds no tokens will have been distributed. This is a regular PeerAssets token I will create and send to all participants.
 
 ## Test roadmap
 
 Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most periods are around 2 days long, so you have plenty of time and nobody is restricted by the timezone they live in.
 
-There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait 10 blocks for block 490000 until it conducts the transaction.
+There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait 10 blocks for block 490000 until it creates and broadcasts the transaction.
 
 The test actions themselves should not take more than 5 minutes for you.
 
@@ -151,13 +153,13 @@ e) Slot distribution phase 2: Like in phase 1, if there are still tokens left to
 f) Proposer issuance. If there are still tokens left, the Proposer can claim the rest of the tokens.
 
 
-You can always check the current period of the test with the following command:
+You can always check the current period of the test with the following command (see the PROPOSAL value in the section about the specific test):
 
-    pacli proposal current_period de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421
+    pacli proposal current_period PROPOSAL
 
 If you want to check other blockheights:
 
-    pacli proposal current_period de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 --blockheight=BLOCKHEIGHT
+    pacli proposal current_period PROPOSAL --blockheight=BLOCKHEIGHT
 
 To get the current blockheight simply use peercoin-cli:
 
@@ -295,19 +297,18 @@ The reason is the rounding algorithm. All numbers are rounded down to the next d
 
 Note: With the new weight mechanism introduced in the pypeerassets version from February 13, 2021, this flaw is actually very unlikely to appear. It is however still possible: if you transfer the minimal unit in a distribution period, and after this transaction a proposal is approved completely, then in the next distribution period (after the proposal's approval) the unit will "disappear" like described here.
 
-## Test 2: Test of the whole signalling/locking/donation chain (April 2021)
+## Test 2: Test of the donation process (signalling/locking/donation chain, April 2021)
 
 ### Preparation
 
-* You will need to generate at least one specific address which will be your **Donor address**. For each donation you must create another donor address.
-* Import these addresses into pacli.
+* You will need to generate at least one specific address which will be your **Donor address**. For each donation to the same proposal you must create another donor address. It is easiest with the new **fresh** command described below, because you don't need to import it into your Peercoin client nor into pacli.
 * You can create an additional address as the **origin address**, from where you signal the coins you want to donate. This may be better to avoid confusion.
 
-Quick commands to copy, to create both a fresh donor address and origin address:
-~~~
-pacli address fresh origin_address --show
-pacli address fresh donor_address --show
-~~~
+Quick commands to copy, to create both a fresh donor address and origin address (the "show" flags shows the address):
+
+        pacli address fresh origin_address --show
+        pacli address fresh donor_address --show
+
 These addresses are already saved in your wallet and do not need to be imported. You can transfer funds to them like to any others with your Peercoin client.
 
 ### The Proposal Lifecycle, step by step
@@ -328,15 +329,30 @@ For a new Proposal to be approved it will have to go through several steps with 
 4. **PoD Token Issuance**. After the Final Donation Phase has ended, donors have to wait until the end of the distribution period to be able to issue tokens (see below).
 5. **PoD Proposer Issuance**. If after the 4 final donation rounds the donations still are less than the required by the Proposer, the Proposer himself can claim the quantity of tokens which would correspond to him if he had donated the missing coins.
 
-### Donation step 1: Signal a value (all rounds)
+### Donation step 1: Signal the amount of the planned donation
 
-The **signalling** process is described [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). Basically, "signalling" consists in transferring a number of coins you are willing to donate from one address to another one (you must have control over both) using a special format which "marks" the coins as signalled. You have to indicate the Proposal for which you signal these coins.
+The **signalling** process is described [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#signalling). Basically, "signalling" consists in transferring the number of coins you are willing to donate from one address to another one (you must have control over both) using a special format which "marks" the coins as signalled. You have to indicate the Proposal for which you signal these coins.
 
 The address where you transfer the coins to in the Signalling Transaction is called your **donor address**. You can use it only once for each Proposal you support, because it serves to identify your donation among others. For example, if you participate in round 0 and 1, then for each of them you must use a new donor address. You can, however, re-use addresses you used for other purposes, even for donations to other Proposals.
 
-After each one of the first three rounds (0, 1 and 2), the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round. If the amount is equal or lower, the slot is equal to the signalled amount. Round 4 is a first-comes-first-serve round: the donors who signal first (according to block and position in a block) gets the full slot.
+After each one of the first three rounds (0, 1 and 2), the algorithm sums all signalled amounts. If this value is higher than the amount requested in the Proposal, then the algorithm calculates a **slot** for each potential donor. A slot is a number of coins which corresponds to the proportion of the own donation in comparison to the total signalled amount of all potential donors in this round.
 
-Each person wanting to donate can issue Signalling Transactions freely in rounds 0 and 3 (the first and the fourth round) of the Initial Phase. In round 1 and 2, signalling is restricted to those who have donated the amount corresponding to their slot in the previous round. The goal of this rule is to incentive an early participation and commitment.
+As this may be the most complex concept of the PoD token, a short example:
+
+* The Proposer has requested 10 coins
+* You have signalled 6 coins to donate
+* Another donor has also signalled 6 coins
+* The total amount is 12, but it is superior to the requested amount by the Proposer.
+* The proportion of your donation in comparison to the total signalled amount is 0.5 (50 %).
+* Your slot will be 5 coins (50 % of the 10 requested coins).
+
+In other words, the slot can be described as the **optimal amount to donate** because it maximizes your token reward in comparison to the donated amount.
+
+If the total signalled amount is equal or lower than the amount requested by the Proposer, the slot is equal to the amount you signalled (this means: you cannot increase it donating more!).
+
+If in a round the requested amount of the Proposer is reached, then the phase ends. If not, then there are up to three rounds more where the rest is assigned. The fourth round (3) is a **first-come-first-serve round**: the donors who signal first (according to block and position in a block) get the full slot.
+
+There is also a priority mechanism. Each person wanting to donate can issue Signalling Transactions freely in rounds 0 and 3 (the first and the fourth round) of the Initial Phase. In round 1 and 2, signalling is restricted to those who have donated the amount corresponding to their slot in the previous round. The goal of this rule is to incentive an early participation and commitment and discourage speculative waiting until the last moment.
 
 ### Donation step 2: Lock the amount until the work has been done (round 0-3)
 
@@ -356,9 +372,9 @@ See the syntax for this step in the [Locking Transaction](https://github.com/sli
 
 ### Donation step 3: Release the donation to the proposer (all rounds)
 
-Once the Proposer has finished their work, and the token holders have positively voted for it, the **donation release** phase begins. Here, the donors transfer the coins they want to donate to the Proposer's address.
+Once the Proposer has finished their work, and the token holders have positively voted for it, the **donation release** phase begins. Here, the donors should transfer the coins they want to donate to the Proposer's address.
 
-As normally most people will want to donate the exact quantity corresponding to their slot (to maximize their reward in PoD tokens) this is the standard behaviour. So you only have to specify the Proposal ID (the transaction ID of the Proposer), the address of the Proposer is automatically retrieved from his Proposal transaction.
+As normally most people will want to donate the exact quantity corresponding to their slot (to maximize their reward in PoD tokens) this is the standard behaviour. So you only have to specify the Proposal ID (the transaction ID of the Proposer) in the command, the address of the Proposer is automatically retrieved from his Proposal transaction, and the amount is your slot.
 
 You can of course donate less or more than the slot (donating less will also lessen your reward in tokens, but donation more wouldn't increase it!) and specify this in the donation release transaction.
 
@@ -366,7 +382,7 @@ See the proceedment [in this section of the manual](https://github.com/slimcoin-
 
 ### Donation step 4: Signalling and direct donations in the final rounds
 
-When more donation rounds are necessary because the Proposer's requirements have not been satisfied by the donors, the four additional donation rounds have a similar scheme than the initial 4 rounds - they all involve a signalling and a donation phase.
+When more donation rounds are necessary because the Proposer's requirements have not been satisfied by the donors (after all, donors can chose to not donate, or donate less than they locked), then up to **four additional donation rounds** occur with a similar scheme than the initial 4 rounds - they all involve a signalling and a donation phase.
 
 There are however several differences: First, there is no locking of the funds, they must be donated directly. And second: In the first two rounds, only those donors who have participated in the initial 4 rounds and donated an amount corresponding to their whole slot in the release phase can participate. This creates an incentive to participate in the first phase. In the last two rounds participation is free for all willing potential donors. Round 7, the last round, is again a first-come-first-serve round, aiming to fill the missing coins in the easiest way possible.
 
@@ -375,6 +391,8 @@ The signalling process is similar to the Initial Phase, see [here for the docume
 ### Getting the token reward
 
 Once the distribution period which contained the voting, release and final donation rounds has concluded, you need to perform a PeerAssets transaction to get the tokens corresponding to your donation. See [here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#issuing-the-tokens) for the documentation of the command.
+
+You can do this transaction at any time. It is however necessary to get the right to vote, so it is recommended to submit it as early as possible. You can even make payments to other people with the transaction.
 
 NOTE: Currently this process is manual: you must know the quantity of tokens you can issue, otherwise the process will fail. This will be automatized in the next alpha release, hopefully before the command will be used.
 
