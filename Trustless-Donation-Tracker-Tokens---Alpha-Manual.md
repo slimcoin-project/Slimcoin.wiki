@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(Update 04-01-21: Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
+(**Update 04-14-21:** The manual is now up to data for the alpha tests for April. Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
 
 # Installation
 
@@ -87,11 +87,11 @@ For new addresses there is the new **fresh** command (the easiest way to create 
 
     pacli address fresh KEYID --show
 
-KEYID is the "name" you assign to the address. The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary.
+KEYID is a "name" you assign to the address, in this manual it will be referred as "keyid". The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
 
 #### Old procedure: importing addresses from wallet
 
-If you want to use an already created address from the Peercoin client, you need to use the following procedure. First export the address from Peercoin:
+If you want to use an already created address from an existing Peercoin wallet, you need to use the following procedure. First export the address from Peercoin:
 
     peercoin-cli dumpprivkey ADDRESS
 
@@ -103,9 +103,9 @@ Set the new KEY_ID as your main key:
 
     pacli address set_main KEY_ID --backup=BACKUP_KEY
 
-#### Other address-related commands
+#### Showing main address and change it
 
-You can always see your current Pacli address with the following code:
+In Pacli, at any time you will have a main address from where you will conduct all transactions. You can always see your current main Pacli address with the following code:
 
     pacli address show
 
@@ -113,11 +113,11 @@ To see the balance in testnet PPC, type:
 
     pacli address balance
 
-You can always change back to another address with the set_main command. If you already have created a key ("name") for the current address, you can type:
+You can always change to another address with an existing keyid ("name") with the set_main command. If you already have created a keyid for the current address, you can type:
 
     pacli address set_main KEY_ID --force
 
-If you didn't create a key for the current address, use:
+If you didn't create a keyid for the current address, use:
 
     pacli address set_main KEY_ID --backup=KEY_FOR_CURRENT_ADDRESS
 
@@ -152,17 +152,17 @@ Optional:
 
 --sign and --send are used to really create the transaction which creates the token. It is advisable to do first a "dry run" without these flags.
 
-NOTE: The absolute minimum for the distribution period is 26 blocks. Inside a distribution period, proposals need to "accomodate" 4 rounds of signalling/donation rounds (which last at least 2 blocks each, better more), one voting round (equivalent ot 4 signalling/donation rounds), a security period (at least 2 blocks) and, in the second round, a donation release period of at least 8 blocks.
+NOTE: The absolute minimum for the distribution period (DP_LENGTH) is 26 blocks. Inside a distribution period, proposals need to "accommodate" 4 rounds of signalling/donation rounds (which last at least 2 blocks each, better more), one voting round (equivalent ot 4 signalling/donation rounds), a security period (at least 2 blocks) and, in the second round, a donation release period of at least 8 blocks.
 
 # Show decks and proposals
 
 `pacli deck dt_list`
 
-lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that possible SDP Voting tokens will not be shown here, because they follow the regular PeerAssets protocol.
+lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that SDP Voting tokens will not be shown here, because they follow the regular PeerAssets protocol.
 
 `pacli deck find DECK_NAME`
 
-If you know the deck name (e.g. **PoDTestToken310121** for the test token of January/February 2021), then you can get the Deck ID and some other data with this command.
+If you know the deck name (e.g. **PoDTestToken310121** for the main test token issued in January 2021), then you can get the Deck ID and some other data with this command.
 
 `pacli proposal list DECK_ID`
 
@@ -189,7 +189,7 @@ Mandatory:
 Optional:
 
 * DURATION: Blocks used for each round of the slot allocation, where donors can signal, lock and donate funds. Basic unit for all other periods of the Proposal Lifecycle (see below).
-* PTX: If this is a modification of a previous proposal, indicate the PTX of the first proposal transaction here.
+* PTX: If this is a modification of a previous proposal, indicate the Proposal TXID of the first proposal transaction here.
 * CHANGE: Change address (default: address used to send).
 
 NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days (in Peercoin there are aproximately 144 blocks per day), so the donors are not restricted by their timezone. It determinates the following lengths of periods:
@@ -207,13 +207,15 @@ There are four types of transactions commonly used: Voting, Signalling, Locking 
 * Locking transactions lock the amount destinated for the donation until the end of the working phase of the Proposal.
 * Donation transactions release the donation, they are transferred to the Proposer's address.
 
+For a more exhaustive explanation see [the Alpha Test description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#the-proposal-lifecycle-step-by-step) or the [PoD token description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) for an in-depth description.
+
 ### Pre-planning transactions (with --wait, --check_round and --check_phase)
 
 All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts.
 
 The **--wait** option is available for all transaction types (voting, signalling, locking and donation). It waits until the next suitable round for the transaction is reached. For example, if we want to conduct a Signalling Transaction but we are still in the voting phase, it will broadcast the transaction when it would be included in the first block of the first signalling round.
 
-**--check_round** allows to fine-tune this specifying an exact round where the transaction will be broadcast. For example, if you want to donate in round 6 but you are in round 4 then it will wait for the first block of round 6. If you only included --wait in this case, it would be broadcasted in round 5. This is useful above all for locking and donation transactions: you must always lock/donate in the exact round you have signalled the funds.
+**--check_round** allows to fine-tune this specifying an exact round where the transaction will be broadcasted. For example, if you want to donate in round 6 but you are in round 4 then it will wait for the first block of round 6. If you only included --wait in this case, it would be broadcasted in round 5. This is useful above all for locking and donation transactions: you must always lock/donate in the exact round you have signalled the funds.
 
 **--check_phase** does the same for voting transactions. It is actually less useful as there are only two voting phases, so most of the time simply entering --wait is better.
 
