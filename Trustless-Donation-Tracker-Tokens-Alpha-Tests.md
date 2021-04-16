@@ -77,9 +77,9 @@ First export it from Peercoin:
 
     peercoin-cli dumpprivkey ADDRESS
 
-Then import it into pacli with the following command (this will assign the name "voting" to the address):
+Then import it into pacli with the following command (this will assign the label (name) "voting" to the address):
 
-    pacli address new_privkey --key=PRIVATEKEY --wif --keyid=voting
+    pacli address new_privkey --key=PRIVATEKEY --wif --label=voting
 
 Set "voting" as your main key:
 
@@ -115,9 +115,9 @@ To see the balances of the voting token (including your own's), type:
 
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
-    pacli address set_main old_mainkey --force
+    pacli address set_main LABEL --force
 
-With the same command you can later return to the "voting" key, or to any other key you have created with the new_privkey command.
+LABEL being the label of the address you want to change to. With the same command you can later return to the "voting" address, or to any other label you have created with the new_privkey command.
 
 ## Other things you need
 
@@ -149,8 +149,8 @@ c) Working phase. This is the phase where the Proposer normally works on their p
 d) Voting Phase 2: Once the deadline for the working phase has passed, the Voters will vote again, approving the work or not. Only Proposals approved in both voting rounds will get donations.
 
 e) Donation release phase. The donors of round 1 now have to release their donations to get elegible for tokens.
-e) Slot distribution phase 2: Like in phase 1, if there are still tokens left to be distributed, other donors can jump in.
-f) Proposer issuance. If there are still tokens left, the Proposer can claim the rest of the tokens.
+f) Slot distribution phase 2: Like in phase 1, if there are still tokens left to be distributed, other donors can jump in.
+g) Token Issuance. The donors can now issue (get) their tokens as rewards from their donation. If there are still tokens left, the Proposer can claim the rest of the tokens.
 
 
 You can always check the current period of the test with the following command (see the PROPOSAL value in the section about the specific test):
@@ -261,7 +261,7 @@ If you own Voting Tokens, you can transfer them to another address with the foll
 
 The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
 
-To import the receiver addresses for this test into Pacli, which is necessary enable you to vote with these addresses, simply use the **new_privkey** command like [described above](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#import-voting-address-into-pacli), using another name for the **keyid** option. To change to this address use the **set_main** command.
+To import the receiver addresses for this test into Pacli, which is necessary enable you to vote with these addresses, simply use the **new_privkey** command like [described above](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#import-voting-address-into-pacli), using another name for the **label** option. To change to this address use the **set_main** command.
 
 You can also specify various receivers and amounts, separating them with commas (note that all spaces have to be escaped with "\"!)
 
