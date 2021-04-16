@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(**Update 04-14-21:** The manual is now up to data for the alpha tests for April. Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
+(**Update 04-15-21:** The manual is now up to date for the alpha tests for April. Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
 
 # Installation
 
@@ -19,6 +19,8 @@ To run the PoD alpha you need:
 ### Download and install
 
 1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. The last version was tested with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+
+Optional, for a comfort function also **gnome_keyring** is needed on Linux systems.
 
 2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
 
@@ -85,9 +87,9 @@ Once everything is installed, the first thing you have to do is to create addres
 
 For new addresses there is the new **fresh** command (the easiest way to create a new one):
 
-    pacli address fresh KEYID --show
+    pacli address fresh LABEL --show
 
-KEYID is a "name" you assign to the address, in this manual it will be referred as "keyid". The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
+LABEL is a "name" you assign to the address. The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
 
 #### Old procedure: importing addresses from wallet
 
@@ -95,13 +97,13 @@ If you want to use an already created address from an existing Peercoin wallet, 
 
     peercoin-cli dumpprivkey ADDRESS
 
-Then import it into pacli with the following command (chose a KEY_ID you can easily remember, e.g. "voting") :
+Then import it into pacli with the following command (chose a LABEL you can easily remember, e.g. "voting") :
 
-    pacli address new_privkey --key=PRIVATEKEY --wif --keyid=KEY_ID
+    pacli address new_privkey --key=PRIVATEKEY --wif --label=LABEL
 
 Set the new KEY_ID as your main key:
 
-    pacli address set_main KEY_ID --backup=BACKUP_KEY
+    pacli address set_main LABEL --backup=BACKUP_KEY
 
 #### Showing main address and change it
 
@@ -113,13 +115,13 @@ To see the balance in testnet PPC, type:
 
     pacli address balance
 
-You can always change to another address with an existing keyid ("name") with the set_main command. If you already have created a keyid for the current address, you can type:
+You can always change to another address with an existing label ("name") with the set_main command. If you already have created a label for the current address, you can type:
 
-    pacli address set_main KEY_ID --force
+    pacli address set_main LABEL --force
 
-If you didn't create a keyid for the current address, use:
+If you didn't create a label for the current address, use:
 
-    pacli address set_main KEY_ID --backup=KEY_FOR_CURRENT_ADDRESS
+    pacli address set_main LABEL --backup=KEY_FOR_CURRENT_ADDRESS
 
 ### Initialize deck
 
@@ -249,7 +251,7 @@ Mandatory:
 
 ## Signalling
 
-`pacli donation signal PROPOSAL_ID AMOUNT --dest_keyid=DONOR_KEYID [ --dest_address=DONOR_ADDRESS --change_address CHANGEADDRESS / --change_keyid CHANGEKEYID --sign --send --wait --check_round=ROUND ]`
+`pacli donation signal PROPOSAL_ID AMOUNT --dest_label=DONOR_LABEL [ --dest_address=DONOR_ADDRESS --change_address CHANGEADDRESS / --change_label CHANGE_LABEL --sign --send --wait --check_round=ROUND ]`
 
 Mandatory:
 
@@ -258,17 +260,17 @@ Mandatory:
 
 The donor address can be entered in two different ways:
 
-* DONOR_KEYID: The keyid (name) you assigned to your Donor Address. This must be an address the donor controls. This is an easier variant of the dest_address command.
+* DONOR_LABEL: The label (name) you assigned to your Donor Address. This must be an address the donor controls. This is an easier variant of the dest_address command.
 * DONOR_ADDRESS: The Donation Address where the coins should be transferred. The address cannot be used for other donations to the same proposal.
 
 Optional:
 
 * CHANGE_ADDRESS: Change address (address for change coins, default: address used to send).
-* CHANGE_KEYID: Keyid of the change address (easier way)
+* CHANGE_LABEL: Label of the change address (easier way)
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_keyid=RESERVE_KEYID --change_address=CHANGE_ADDRESS / --change_keyid=CHANGE_KEYID --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
@@ -277,17 +279,17 @@ Mandatory:
 Optional:
 
 * RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
-* RESERVE_KEYID: Instead of entering the address you can use the keyid of the address with the --reserve_keyid option.
+* RESERVE_LABEL: Instead of entering the address you can use the label of the address with the --reserve_label option.
 * RESERVE_AMOUNT: The amount to reserve.
 * AMOUNT: Amount of coins to lock. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
 * TIMELOCK: Normally the timelock is calculated automatically but you also can specify a value manually. Take into account that for the donation to be valid it must be locked until the last block of the *working period* of the Proposer.
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
-* CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
+* CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
 
 ## Donation and Donation Release
 
-`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_keyid=RESERVE_KEYID --change_address=CHANGEADDRESS --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGEADDRESS --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
@@ -297,11 +299,11 @@ Optional:
 
 * CHANGE_ADDRESS: Change address (default: address used to send).
 * RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
-* RESERVE_KEYID: Instead of entering the address you can use the keyid of the address with the --reserve_keyid option.
+* RESERVE_LABEL: Instead of entering the address you can use the label of the address with the --reserve_label option.
 * RESERVE_AMOUNT: The amount to reserve.
 * AMOUNT: Amount of coins to donate. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
-* CHANGE_KEYID: Simple mode, uses the keyid instead of the address.
+* CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
 
 ## Issuing the tokens.
@@ -359,6 +361,8 @@ Shows all votes to proposals made from a certain address. Advanced mode (slow!) 
 `pacli address show_all`
 
 Shows all addresses with keys saved in the keyring and their balance. (Does not show private nor public keys.)
+
+NOTE: This command needs gnome-keyring as a dependency.
 
 ## Donation
 
