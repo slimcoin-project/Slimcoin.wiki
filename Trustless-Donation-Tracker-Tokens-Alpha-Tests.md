@@ -146,10 +146,13 @@ a) Voting Phase 1: In this phase the Voters can vote positively or negatively fo
 b) Slot distribution phase 1: In this phase, potential donors can "signal" that they have funds available for a donation to the Proposal. If there are more donors than requested coins, then each donor gets a "slot" - an amount to donate which will result in the maximum token earning.
 
 c) Working phase. This is the phase where the Proposer normally works on their project. In the test, nothing happens here :)
+
 d) Voting Phase 2: Once the deadline for the working phase has passed, the Voters will vote again, approving the work or not. Only Proposals approved in both voting rounds will get donations.
 
 e) Donation release phase. The donors of round 1 now have to release their donations to get elegible for tokens.
+
 f) Slot distribution phase 2: Like in phase 1, if there are still tokens left to be distributed, other donors can jump in.
+
 g) Token Issuance. The donors can now issue (get) their tokens as rewards from their donation. If there are still tokens left, the Proposer can claim the rest of the tokens.
 
 
@@ -165,7 +168,7 @@ To get the current blockheight simply use peercoin-cli:
 
     peercoin-cli getblockcount
 
-You can also list all proposals which were submitted for a specific deck, and the periods they're in:
+You can also list all proposals which were submitted for a specific deck, and see the periods they're in:
 
     pacli proposal list DECK_ID
 
