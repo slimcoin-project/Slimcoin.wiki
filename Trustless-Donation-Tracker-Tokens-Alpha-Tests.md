@@ -12,7 +12,7 @@ If you get an error while testing: Some are already identified, see the section 
 
 ## Needed software
 
-1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3 in some operating systems and distributions) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
 2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
 
@@ -66,6 +66,8 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 2. Now you must install the new version again with pip/pip3.
 
        pip3 install --upgrade .
+
+**IMPORTANT**: Always when you upgrade both packages, you should upgrade first pypeerassets and then pacli.
 
 ### Import voting address into Pacli
 
@@ -230,7 +232,7 @@ You can vote positively or negatively for the Proposal with the following code:
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
-Update 02-12: The command will now wait for a confirmation. If you want to omit this, add `--confirm=False` at the end of the vote.
+Update 02-12: The command will now wait for a confirmation. If you want to omit this, add `--confirm=False` at the end of the command.
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
