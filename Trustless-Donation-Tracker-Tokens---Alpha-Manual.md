@@ -295,9 +295,9 @@ Optional:
 
 **Basic command:**
 
-`pacli donation lock PROPOSAL_ID --sign --send --wait`
+`pacli donation lock PROPOSAL_ID --sign --send --wait --new_inputs`
 
-This will send the locking transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors. Add `--new_inputs` at the end if you have moved funds from the donor address.
+This will send the locking transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors. If you add `--new_inputs` at the end you make sure that the transaction is conducted even if you moved funds from the donor address, as long as you have enough balance at this address.
 
 ## Donation and Donation Release
 
