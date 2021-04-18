@@ -268,6 +268,12 @@ Optional:
 * CHANGE_ADDRESS: Change address (address for change coins, default: address used to send).
 * CHANGE_LABEL: Label of the change address (easier way)
 
+**Basic command:**
+
+`pacli donation signal PROPOSAL_ID AMOUNT DONOR_LABEL --sign --send --wait`
+
+This will send the signalling transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors.
+
 ## Locking donation
 
 `pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
@@ -286,6 +292,12 @@ Optional:
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
+
+**Basic command:**
+
+`pacli donation lock PROPOSAL_ID --sign --send --wait`
+
+This will send the locking transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors. Add `--new_inputs` at the end if you have moved funds from the donor address.
 
 ## Donation and Donation Release
 
