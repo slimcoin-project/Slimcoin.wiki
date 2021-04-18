@@ -380,7 +380,9 @@ NOTE: This command needs gnome-keyring as a dependency.
 
 `pacli donation show_slot PROPOSAL_ID [ --satoshi ]`
 
-Shows the slot of your donation, i.e. the optimal amount to donate to maximize the token reward. The amount is shown regularly in coins, unless you use the --satoshi flag, then it's shown in satoshi (minimal units). 
+Shows the slot of your donation, i.e. the optimal amount to donate to maximize the token reward. The amount is shown regularly in coins, unless you use the --satoshi flag, then it's shown in satoshi (minimal units).
+
+NOTE: For show_slot to work, the donor address (i.e. the address to where you sent coins in a Signalling transaction) must be your main address. You can use set_main to change the main address at any time (see section "Address").
 
 `pacli donation check_tx TXID`
 
