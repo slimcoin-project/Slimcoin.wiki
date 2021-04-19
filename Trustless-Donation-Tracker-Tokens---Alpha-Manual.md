@@ -2,6 +2,15 @@
 
 (**Update 04-15-21:** The manual is now up to date for the alpha tests for April. Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
 
+# Table of Contents
+
+* [Installation]()
+* [Updating Pypeerassets or Pacli]()
+* [Configuration and initialization]()
+* [Decks and Proposals]()
+* [Transactions]()
+* [Other useful commands]()
+
 # Installation
 
 ## Requirements
@@ -14,9 +23,7 @@ To run the PoD alpha you need:
  * Peercoin client 0.9 or higher (command line version)
  * some Python requirements which are automatically installed by pip.
 
-## Installation and configuration
-
-### Download and install
+## Download and install
 
 1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3) installed, and also **git** for the installation method provided here. The last version was tested with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
@@ -63,7 +70,7 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
 
 	 The command categories are **config, deck, address, transaction, card,** and **proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
 
-### Update pypeerassets or pacli
+# Update pypeerassets or pacli
 
 If there is a new version of pypeerassets or pacli available you should use it as it very likely fixes important bugs. Proceed in the following way to update:
 
@@ -77,13 +84,14 @@ If there is a new version of pypeerassets or pacli available you should use it a
 
        pip3 install --upgrade .
 
-### Create and import addresses into Pacli
+# Configuration and initialization
+## Create and import addresses into Pacli
 
 Once everything is installed, the first thing you have to do is to create addresses which you will use with the PoD token. This include addresses used for creating proposals, voting, donating/locking, and signalling.
 
 **NOTE:** This procedure exposes private keys! It is highly recommended to only use these commands on Testnets with "play money" until the software is more stable and was thoroughly tested also for security issues.
 
-#### New procedure: pacli address fresh
+### New procedure: pacli address fresh
 
 For new addresses there is the new **fresh** command (the easiest way to create a new one):
 
@@ -91,7 +99,7 @@ For new addresses there is the new **fresh** command (the easiest way to create 
 
 LABEL is a "name" you assign to the address. The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
 
-#### Old procedure: importing addresses from wallet
+### Old procedure: importing addresses from wallet
 
 If you want to use an already created address from an existing Peercoin wallet, you need to use the following procedure. First export the address from Peercoin:
 
@@ -105,7 +113,7 @@ Set the new KEY_ID as your main key:
 
     pacli address set_main LABEL --backup=BACKUP_KEY
 
-#### Showing main address and change it
+## Showing main address and change it
 
 In Pacli, at any time you will have a main address from where you will conduct all transactions. You can always see your current main Pacli address with the following code:
 
@@ -123,7 +131,7 @@ If you didn't create a label for the current address, use:
 
     pacli address set_main LABEL --backup=KEY_FOR_CURRENT_ADDRESS
 
-### Initialize deck
+## Initialize deck
 
 Before you use the PoD tokens functions, each time you use a new PoD deck, you will need to initialize it:
 
@@ -133,7 +141,8 @@ This imports relevant addresses into your Peercoin wallet: all [P2TH](https://gi
 
 NOTE: The manual rescanning of the blockchain after this step is not longer necessary as it will be done automatically.
 
-# Creating a Proof of Donation Token
+# Decks and Proposals
+## Creating a Proof of Donation Token
 
 You can create a new token with the following code:
 
@@ -156,7 +165,7 @@ Optional:
 
 NOTE: The absolute minimum for the distribution period (DP_LENGTH) is 26 blocks. Inside a distribution period, proposals need to "accommodate" 4 rounds of signalling/donation rounds (which last at least 2 blocks each, better more), one voting round (equivalent ot 4 signalling/donation rounds), a security period (at least 2 blocks) and, in the second round, a donation release period of at least 8 blocks.
 
-# Show decks and proposals
+## Show decks and proposals
 
 `pacli deck dt_list`
 
@@ -200,7 +209,7 @@ NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It 
 * Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
 * Security period - 1/2 (half) unit, but at least 2 blocks. It is placed before the voting period. The reason for this period is to prevent problems in the case of block reorganizations.
 
-## Transactions
+# Transactions
 
 There are four types of transactions commonly used: Voting, Signalling, Locking and Donation transactions.
 
@@ -211,7 +220,7 @@ There are four types of transactions commonly used: Voting, Signalling, Locking 
 
 For a more exhaustive explanation see [the Alpha Test description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#the-proposal-lifecycle-step-by-step) or the [PoD token description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) for an in-depth description.
 
-### Pre-planning transactions (with --wait, --check_round and --check_phase)
+## Pre-planning transactions (with --wait, --check_round and --check_phase)
 
 All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts. You must keep your terminal open and the computer running (and connected to the Internet) for that.
 
@@ -225,7 +234,7 @@ Both --check_round and --check_phase have to be entered additionally to --wait. 
 
 Take into account that for the transactions to actually be signed and broadcasted you **always must** include the **--sign --send** options. This is a security measure to avoid unwanted transactions.
 
-### Voting
+## Voting
 
 `pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGE_ADDRESS --sign --send --confirm --wait --check_phase=PHASE]`
 
@@ -318,7 +327,7 @@ Optional:
 * CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
 
-## Issuing the tokens.
+## Issuing the tokens
 
 `pacli card dt_issue DECK_ID DONATION_TXID [ --receiver RECEIVER --amount AMOUNT --verify --sign --send ]`
 
