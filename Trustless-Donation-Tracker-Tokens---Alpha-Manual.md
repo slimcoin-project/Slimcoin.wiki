@@ -4,12 +4,12 @@
 
 # Table of Contents
 
-* [Installation]()
-* [Updating Pypeerassets or Pacli]()
-* [Configuration and initialization]()
-* [Decks and Proposals]()
-* [Transactions]()
-* [Other useful commands]()
+* [Installation](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#installation): Requirements and procedure
+* [Updating pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#update-pypeerassets-or-pacli)
+* [Configuration and initialization](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#configuration-and-initialization) (basic configs, initializing deck, and creating/importing addresses)
+* [Decks and Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#decks-and-proposals) (creating and list tokens and proposals)
+* [Transactions](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#transactions): (voting and donations)
+* [Other useful commands](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#other-useful-commands)
 
 # Installation
 
