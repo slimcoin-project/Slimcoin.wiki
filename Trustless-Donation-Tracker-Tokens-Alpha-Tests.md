@@ -117,7 +117,7 @@ To see the balances of the voting token (including your own's), type:
 
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
-    pacli address set_main LABEL --force
+    pacli address set_main LABEL
 
 LABEL being the label of the address you want to change to. With the same command you can later return to the "voting" address, or to any other label you have created with the new_privkey command.
 
@@ -194,6 +194,7 @@ The voting token balance of an address is the (confirmed) amount on that address
 
 ### Deck and Proposal IDs
 
+**NOTE**: These were the tokens in the test in February. For the April/May tests see below.
 Proof of Donation Test Deck and other IDs:
 
 **PoD Test Deck ID:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
@@ -224,11 +225,11 @@ If you still didn't, import your voting address and initialize the deck (see abo
 
 Before you vote make sure you have at least a balance of 0.02 testnet PPC (in a single output) for fees.
 
-You can vote positively or negatively for the Proposal with the following code:
+You can vote positively or negatively for the Proposal with the following code (note: these are the current commands, which have changed in April 2021):
 
-    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 "yes" --sign --send
+    pacli proposal vote PROPOSAL_ID "yes" --sign --send
 
-    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 "no" --sign --send
+    pacli proposal vote PROPOSAL_ID "no" --sign --send
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
@@ -236,13 +237,17 @@ Update 02-12: The command will now wait for a confirmation. If you want to omit 
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
-    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 YOUR_VOTE --check_phase=0 --wait --sign --send
+    pacli proposal vote PROPOSAL_ID YOUR_VOTE --check_phase=0 --wait --sign --send
 
 For phase 2:
 
-    pacli transaction dt_vote de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 YOUR_VOTE --check_phase=1 --wait --sign --send
+    pacli proposal vote PROPOSAL_ID YOUR_VOTE --check_phase=1 --wait --sign --send
 
-This will wait until the block height for the specified phase and then broadcast the transaction (computer and peercoin client must be obviously running).
+A simplified option was added in April 2021, which simply votes when the *next* voting phase begins:
+
+    pacli proposal vote PROPOSAL_ID YOUR_VOTE --wait --sign --send
+
+This will wait until the block height for the specified phase has been reached, and then broadcast the transaction (computer and peercoin client must be obviously running).
 
 Note: Your last vote (per voting address) always counts. This means you can always change the vote until the end of the round is reached.
 
@@ -250,7 +255,7 @@ Note: Your last vote (per voting address) always counts. This means you can alwa
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli proposal get_votes de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421 PHASE
+    pacli proposal get_votes PROPOSAL_ID PHASE
 
 PHASE can be 0 or 1, 0 being the initial phase or first round, 1 the final phase or second round.
 
@@ -419,7 +424,7 @@ You can send a proposal at any time with the procedure described [here in the Al
 
 If there is enough time to vote and assign slots in the current distribution period (926 blocks in the current token), then the voting starts a few blocks after the Proposal submission. The length of the voting period is defined by the Proposer.
 
-### Blocks and phases
+### Blocks and phases (April/May)
 
 This is for the first deck/proposal combination, launched on April 13. There will be probably more later. 
 
