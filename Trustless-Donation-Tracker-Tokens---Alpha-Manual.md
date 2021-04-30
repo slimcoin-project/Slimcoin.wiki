@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(**Update 04-30-21:** The manual is now up to date for the second round of the alpha tests for April. There were only slight changes, most prominently set_main does not longer need --force, and the donation release command is simpler. The installation and update process continues to be identic.)
+(**Update 04-30-21:** The manual is now up to date for the second round of the alpha tests for April/May. There were only slight changes, most prominently set_main does not longer need --force, and the donation release command is simpler. The installation and update process continues to be identic.)
 
 # Table of Contents
 
