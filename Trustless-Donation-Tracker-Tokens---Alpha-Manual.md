@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(**Update 04-15-21:** The manual is now up to date for the alpha tests for April. Several commands have changed, they are hopefully more user-friendly now. Comments welcome. The installation and update process continues to be identic.)
+(**Update 04-30-21:** The manual is now up to date for the second round of the alpha tests for April. There were only slight changes, most prominently set_main does not longer need --force, and the donation release command is simpler. The installation and update process continues to be identic.)
 
 # Table of Contents
 
@@ -123,9 +123,9 @@ To see the balance in testnet PPC, type:
 
     pacli address balance
 
-You can always change to another address with an existing label ("name") with the set_main command. If you already have created a label for the current address, you can type:
+You can always change to another address with an existing label ("name") with the set_main command. If you already have created a label for the current address, or created it using the *fresh* command, you can type:
 
-    pacli address set_main LABEL --force
+    pacli address set_main LABEL
 
 If you didn't create a label for the current address, use:
 
@@ -310,7 +310,7 @@ This will send the locking transaction in the next suitable round. Consider a dr
 
 ## Donation and Donation Release
 
-`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGEADDRESS --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGEADDRESS --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
@@ -325,7 +325,7 @@ Optional:
 * AMOUNT: Amount of coins to donate. If not given, automatically the slot value is used - in this case make sure you have enough balance on this address to fill it (if the balance is less than the slot, the whole balance minus fees is used).
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_LABEL: Simple mode, uses the label instead of the address.
-* --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
+* --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction. **Note**: In the donation release transaction this means that you don't use the funds you locked in the LockingTransaction.
 
 ## Issuing the tokens
 
