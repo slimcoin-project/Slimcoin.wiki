@@ -446,8 +446,8 @@ This is for the first deck/proposal combination, launched on April 13. There wil
 * **Working Phase:** 498188 - 499114
 * **Final Phase Voting period:** 499150 - 499437
 * **Donation Release Phase:** 499438 - 499725
-* **Final Phase, signalling round 4:** 497586 - 497873 (this phase includes reserve transactions of the whole initial distribution period)
-* **Final Phase, locking round 4:** 499438 - 499725
+* **Final Phase, signalling round 4:** 499726 - 499761
+* **Final Phase, locking round 4:** 499762, 499797
 * **Final Phase, signalling round 5:** 499798 - 499833
 * **Final Phase, locking round 5:** 499834 - 499869
 * **Final Phase, signalling round 6:** 499870 - 499905
