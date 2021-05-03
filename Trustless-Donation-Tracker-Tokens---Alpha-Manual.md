@@ -366,9 +366,15 @@ Optional:
 
 `pacli card claim_pod_tokens PROPOSAL_ID --sign --send`
 
-This will send the cards to your donor address. If the distribution hasn't finished yet, then the command will terminate with an error.
+This will send the cards to your donor address. If the distribution hasn't finished yet, then the command will terminate with an error. After one confirmation, you can see them on your address with the **card balances** command (see below).
 
 # Other useful commands
+
+## Cards (tokens)
+
+`pacli card balances DECK_ID`
+
+Retrieves the balances of all addresses for a token. It works with regular PeerAssets tokens (e.g. Voting Tokens) and with PoD tokens. Take into account that if you claimed or received tokens and the transaction was not confirmed, the tokens will not be shown here.
 
 ## Proposals
 
