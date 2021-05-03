@@ -428,6 +428,6 @@ E - After the second cycle.
 * Period D2: Donation Release Period.
 * Period D10, 20, 30, 40: Final Slot Distribution, Signalling Phase round 1-4.
 * Period D11, 21, 31, 41: Final Slot Distribution, Donation Phase.
-* Period E0: Proposer Issuance Period
+* Period D50: Remaining period of Final Phase.
 ## Distribution periods after the token issuance
-* Period E1. All distribution phases concluded.
+* Period E0. All distribution phases concluded.
