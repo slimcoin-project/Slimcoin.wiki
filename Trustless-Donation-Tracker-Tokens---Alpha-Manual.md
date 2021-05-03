@@ -274,8 +274,10 @@ The donor address can be entered in two different ways:
 
 Optional:
 
+* --sign --send: signs and broadcasts the transaction.
 * CHANGE_ADDRESS: Change address (address for change coins, default: address used to send).
 * CHANGE_LABEL: Label of the change address (easier way)
+* --wait will conduct the transaction in the next suitable signalling period. You must leave the computer on for that.
 
 **Basic command:**
 
@@ -285,7 +287,7 @@ This will send the signalling transaction in the next suitable round. Consider a
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]
 
 Mandatory:
 
@@ -293,6 +295,7 @@ Mandatory:
 
 Optional:
 
+* --sign --send: signs and broadcasts the transaction.
 * RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
 * RESERVE_LABEL: Instead of entering the address you can use the label of the address with the --reserve_label option.
 * RESERVE_AMOUNT: The amount to reserve.
@@ -301,6 +304,7 @@ Optional:
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction.
+* --wait will conduct the transaction in the next suitable locking period. You must leave the computer on for that.
 
 **Basic command:**
 
@@ -315,6 +319,7 @@ This will send the locking transaction in the next suitable round. Consider a dr
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal to donate to.
+* --sign --send: signs and broadcasts the transaction.
 
 Optional:
 
@@ -326,20 +331,42 @@ Optional:
 * CHANGE_ADDRESS: Change address (default: address used to send) for remaining coins not used in the transaction.
 * CHANGE_LABEL: Simple mode, uses the label instead of the address.
 * --new_inputs allows to use other funds on the address than the inputs of the Signalling/Reserve transaction. **Note**: In the donation release transaction this means that you don't use the funds you locked in the LockingTransaction.
+* --wait will conduct the transaction in the next suitable donation period. You must leave the computer on for that.
+
+**Basic command:**
+
+`pacli donation release PROPOSAL_ID --sign --send --wait`
+
+This will send the donation release transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors.
 
 ## Issuing the tokens
 
-`pacli card dt_issue DECK_ID DONATION_TXID [ --receiver RECEIVER --amount AMOUNT --verify --sign --send ]`
+Donors and Proposers can claim PoD tokens after the end of the Final Distribution Period. They must set their **donor** or **proposer address** as their main address before. The default behaviour is that the tokens are sent to this address.
+
+For **donors**, the command is:
+
+`pacli card claim_pod_tokens PROPOSAL_ID [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
+
+For **proposers**, who want to claim tokens for the missing donations, the command is:
+
+`pacli card claim_pod_tokens PROPOSAL_ID --proposer [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
 
 Mandatory:
 
-* DECK_ID: ID (transaction id) of the token deck.
-* DONATION_TXID: Transaction ID of the donation.
-* AMOUNT: List of the amounts sent to each receiver. The sum of the amounts must correspond to the slot.
+* PROPOSAL_ID: ID (transaction id) of the proposal you donated for (or are the issuer).
 
 Optional:
 
-* RECEIVER: List of the receivers of the tokens. If this is not given, then the address of the first input of this transaction is used as the only receiver.
+* --sign --send: signs and broadcasts the transaction.
+* PAYMENTS: If you want to make a payment (or various) with the tokens you claim, you can specify here the amount of each of them. The sum of the amounts cannot be higher than the reward corresponding to your slot. If there are tokens left, they are issued to your donor/proposer address.
+* RECEIVER: List of the receivers of the payments specified in PAYMENTS. The length of the list of receivers must be equal to the length of the list of payment amounts.
+* DONATION_TXID: Transaction ID of the donation.
+
+**Basic command for donors:**
+
+`pacli card claim_pod_tokens PROPOSAL_ID --sign --send`
+
+This will send the cards to your donor address. If the distribution hasn't finished yet, then the command will terminate with an error.
 
 # Other useful commands
 
