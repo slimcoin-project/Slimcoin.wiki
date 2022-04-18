@@ -8,9 +8,11 @@ If you already have a Slimcoin mainnet node on the computer where you want to op
 
 1. Install dependencies. They're listed [in this article](https://github.com/slimcoin-project/Slimcoin/blob/master/doc/build-unix.txt) in the sections "Dependency Build Instructions" (detailed info provided for Debian/Ubuntu and Gentoo)
 2. Go to the folder where you want to install the software. Git will create a "Slimcoin" subfolder where the whole package will be placed.
-3. Download the software from Git:
+3. Download the software from Git (make sure you are on the "master" branch):
 
        git clone https://github.com/slimcoin-project/Slimcoin.git
+
+   You can also use the latest [release](https://github.com/slimcoin-project/Slimcoin/releases) which however is older.
 
 4. Compile the software:
 
