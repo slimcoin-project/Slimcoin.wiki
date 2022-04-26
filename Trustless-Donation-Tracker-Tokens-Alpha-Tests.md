@@ -1,6 +1,8 @@
-**Announcement 04-14-21: For the donation test, you must use the newest version. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.**
+**Announcement 04-26-22:** For those who have already participated in earlier tests: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.
 
-Here you can find instructions for the **Proof of Donation tests of Q1/Q2 2021**. The current test starts at **April 15, 2021** and will probably last at least until the end of the month. The focus of the tests in April is on the **donation process**, while the voting system (which was tested in February) can continue to be tested.
+**Please wait for the installation pf pacli/pypeerassets until April 30, 2022,** as I will conduct some last user interface tests.
+
+Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers) should be possible to be tested. A DEX is still not available.
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -14,46 +16,46 @@ If you get an error while testing: Some are already identified, see the section 
 
 1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3 in some operating systems and distributions) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
 
-2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
+2) Download Slimcoin, compile/install it and connect to testnet. See [here](https://github.com/slimcoin-project/Slimcoin/wiki/Setting-up-a-testnet-node) for a testnet installation and configuration guide for the command line client. If you already use Slimcoin on mainnet, you can use the same client instance, but create a specific testnet configuration file like explained in the guide.
 
-3) Select a path where you want to install the pypeerassets/pacli software and change to it.
+3) Select a path where you want to install the pypeerassets/pacli software and change to it. **For those having already participated in the Peercoin test, a complete reinstallation of both packages is highly recommended**.
 
        cd /path/to/installation
 
-4) Download the **at** branch of pypeerassets here and install it with pip3:
+4) Download the **slm_exp** branch of pypeerassets here and install it with pip3:
 
        git clone https://github.com/d5000/pypeerassets.git
        cd pypeerassets
-       git checkout at
+       git checkout slm_exp
        pip3 install .
 
-5) Download the **at** branch of pacli here:
+5) Download the **slm_exp** branch of pacli here:
 
        git clone https://github.com/d5000/pacli.git
        cd pacli
-       git checkout at
+       git checkout slm_exp
 
 6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
 
-	 To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
+	 To enter the correct values, open your Slimcoin configuration file (**slimcoin-testnet.conf**). Replace "USER" with the "rpcuser" value in the slimcoin-testnet.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
 
-	 If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
+	 If you don't have a slimcoin-testnet.conf file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMcoin (or Slimcoin) on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only some special characters will not work so better use letters and numbers).
 
 7) Now you can install pacli with pip3:
 
        cd /path/to/pacli
-       pip3 install .
+       pip install .
 
 	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
 
-8) You can use pacli now in the following way, while Peercoin Testnet is running:
+8) You can use pacli now in the following way, while Slimcoin Testnet is running:
 
        pacli command_category command
 
-	 The command categories are **config, deck, address, transaction, card, and proposal**. See below for some examples. You can use **--help** after each category to get some basic help.
+	 The command categories are **config, deck, address, transaction, card, proposal, and donation**. See below for some examples. You can use **--help** after each category to get some basic help.
 
 ### Update pypeerassets or pacli
 
@@ -71,13 +73,13 @@ If there is a new version of pypeerassets or pacli available (will be announced 
 
 ### Import voting address into Pacli
 
-**This is only necessary if you want to vote. If you only want to participate in the (April) donation test, skip this part.**
+**This is only necessary if you want to vote and have voting tokens at the start of the test. If you only want to participate in the donation test, skip this part.**
 
 Once everything is installed, the first thing you have to do is to import the testnet address where I sent you the Voting Tokens into pacli.
 
-First export it from Peercoin:
+First export it from Slimcoin:
 
-    peercoin-cli dumpprivkey ADDRESS
+    slimcoind dumpprivkey ADDRESS
 
 Then import it into pacli with the following command (this will assign the label (name) "voting" to the address):
 
@@ -99,9 +101,9 @@ To see the balance in testnet PPC, type:
 
 Before you use the PoD tokens functions, you will need to initialize the PoD Deck:
 
-    pacli deck dt_init 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
+    pacli deck dt_init $POD_DECK
 
-This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
+This imports relevant addresses into your Slimcoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
 
 Rescanning the blockchain manually is not more needed, it was included in the command.
 
@@ -109,27 +111,27 @@ Rescanning the blockchain manually is not more needed, it was included in the co
 
 To see some info of the voting token, type:
 
-    pacli deck info 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0
+    pacli deck info $VOTING_DECK
 
 To see the balances of the voting token (including your own's), type:
 
-    pacli card balances 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0
+    pacli card balances $VOTING_DECK
 
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
-    pacli address set_main LABEL
+    pacli address set_main $LABEL
 
 LABEL being the label of the address you want to change to. With the same command you can later return to the "voting" address, or to any other label you have created with the new_privkey command.
 
 ## Other things you need
 
-You will need Peercoin testnet coins (about 100 are enough but 1000 is better if you want to participate extensively in the tests). You can mine them or send me a message to mine so I send some to you.
+You will need Slimcoin testnet coins (about 100 are enough but 1000 is better if you want to participate extensively in the tests). You can mine them or send me a message to mine so I send some to you.
 
 If you want to try voting, you will need Voting (SDP) tokens. These tokens are necessary at the start of the test, because in the first rounds no tokens will have been distributed. This is a regular PeerAssets token I will create and send to all participants.
 
 ## Test roadmap
 
-Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most periods are around 2 days long, so you have plenty of time and nobody is restricted by the timezone they live in.
+Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most periods are around 3-5 days long, so you have plenty of time and nobody is restricted by the timezone they live in.
 
 There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait 10 blocks for block 490000 until it creates and broadcasts the transaction.
 
@@ -166,46 +168,51 @@ If you want to check other blockheights:
 
     pacli proposal current_period PROPOSAL --blockheight=BLOCKHEIGHT
 
-To get the current blockheight simply use peercoin-cli:
+If you want to check the blockheights for all proposals:
 
-    peercoin-cli getblockcount
+    pacli proposal all_periods PROPOSAL
+
+To get the current blockheight simply use slimcoind:
+
+    slimcoind getblockcount
 
 You can also list all proposals which were submitted for a specific deck, and see the periods they're in:
 
     pacli proposal list DECK_ID
 
-## Test 1: Voting test (End of January 2021 - Second February week)
+## Voting Test guide
 
-This test will run from **around January 30/31** to the **first week of February 2021**. Only the voting functions will be tested in this round. They don't depend on any "donation" transactions. This period will start when all participants received their Testnet coins and Voting tokens.
+There are two voting rounds, one at the start of each phase (initial and final phase). This test will start when all participants received their Testnet coins and Voting tokens.
+
+**Start block Round 1: TBA**
+**End block Round 1: TBA**
+**Start block Round 2: TBA**
+**End block Round 2: TBA**
 
 This is the proposed roadmap (To be confirmed, **once the deck is launched I will add the exact block heights for each phase**):
 
-**Before round 1**: January 31 to February 1, until **Block 486185**. You can play around with the voting token, transfering it to other addresses.
+**Before round 1**: You can play around with the voting token, transfering it to other addresses.
 
-The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**. This **deadline** is **Block 486150**, at the morning of February 1. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
+The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
 
-**Voting round 1**: February 1 - 3/4, from **Block 486186** to **Block 486473**. In this period, which lasts around 48 hours, (288 blocks, at a rate of 144 per day) each Voter can issue voting transactions (see below). The first one counts.
+**Voting round 1**: In this period each Voter can issue voting transactions (see below). The last one counts.
 
-**Slot distribution/Working period**: February 3/4 - February 13. The slot distribution period (which for this test is meaningless) lasts from **Block 486473** to **Block 487075**, and then the "working period" for the Proposer project lasts from **Block 487076** to **488001** . In this period votes are invalid, so it's not so important to stay online. But you can always check the voting state (how many votes were issued), and you can issue "fake" votes to check that they really are **not** computed. You can also transfer voting tokens around for Round 2. This period will be used for bugfixes and improvements, and probably a new version of pacli/pypeerassets will be published before round 2.
-
-**Voting round 2**: February 13/14 - February 15/16.
-- Deadline for token balance is **block 488001** (approximately, at ~20-24 h UTC at 13/2). Until this moment you can still move around voting tokens, later these transfers won't have effect.
-- Voting period begins at **block 488038** and lasts until **block 488326**. Again, in this period each Voter can issue voting transactions.
+**Voting round 2**: Idem round 1.
 
 ### Deck and Proposal IDs
 
 **NOTE**: These were the tokens in the test in February. For the April/May tests see below.
 Proof of Donation Test Deck and other IDs:
 
-**PoD Test Deck ID:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00
+**PoD Test Deck ID:** $POD_DECK
 
 This is the Proof of Donation token.
 
-**Proposal ID:** de93886ccc841e13f7559dc54851b3c46b41f7c5ebd806840439326a13fae421
+**Proposal ID:** $PROPOSAL
 
 The first "Proposal" which can be voted. Maybe later there will be added more.
 
-**Voting Token Deck ID:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0
+**Voting Token Deck ID:** $VOTING_DECK
 
 The Voting token enables to vote for the Proof of Donation token in the first 20 so-called "Distribution Periods".
 
@@ -213,19 +220,17 @@ The Voting token enables to vote for the Proof of Donation token in the first 20
 
 To vote, you need to request some **voting tokens**. This is necessary because at the start there will be no PoD tokens distributed, so an additional token is needed. Request tokens at Discord per PM to @d5k or at Bitcointalk to @d5000.
 
-### Preparation 2: Start Peercoin client
+### Preparation 2: Start Slimcoin client
 
-First: Your peercoin client must run all the time in headless/daemon mode, so if you haven't done already so, start it:
-
-    peercoind -testnet
+First: Your Slimcoin client must run all the time in headless/daemon mode, so if you haven't done already so, start it, like explained in the [testnet guide](https://github.com/slimcoin-project/Slimcoin/wiki/Setting-up-a-testnet-node)
 
 If you still didn't, import your voting address and initialize the deck (see above) before continuing.
 
 ### Voting
 
-Before you vote make sure you have at least a balance of 0.02 testnet PPC (in a single output) for fees.
+Before you vote make sure you have at least a balance of 0.03 testnet SLM (in a single output) for fees.
 
-You can vote positively or negatively for the Proposal with the following code (note: these are the current commands, which have changed in April 2021):
+You can vote positively or negatively for the Proposal with the following code:
 
     pacli proposal vote PROPOSAL_ID "yes" --sign --send
 
@@ -233,7 +238,7 @@ You can vote positively or negatively for the Proposal with the following code (
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
-Update 02-12: The command will now wait for a confirmation. If you want to omit this, add `--confirm=False` at the end of the command.
+The command will, by default, wait for 1 confirmation. If you want to omit this, add `--confirm=False` at the end of the command.
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
@@ -243,21 +248,21 @@ For phase 2:
 
     pacli proposal vote PROPOSAL_ID YOUR_VOTE --check_phase=1 --wait --sign --send
 
-A simplified option was added in April 2021, which simply votes when the *next* voting phase begins:
+A simplified variant which simply votes when the *next* voting phase begins:
 
     pacli proposal vote PROPOSAL_ID YOUR_VOTE --wait --sign --send
 
-This will wait until the block height for the specified phase has been reached, and then broadcast the transaction (computer and peercoin client must be obviously running).
+This will wait until the block height for the specified phase has been reached, and then broadcast the transaction (computer and Slimcoin client must be obviously running).
 
-Note: Your last vote (per voting address) always counts. This means you can always change the vote until the end of the round is reached.
+Note: Your **last** vote (per voting address) always counts. This means you can always change the vote until the end of the round is reached.
 
 ### See voting state
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli proposal get_votes PROPOSAL_ID PHASE
+    pacli proposal get_votes PROPOSAL_ID
 
-PHASE can be 0 or 1, 0 being the initial phase or first round, 1 the final phase or second round.
+Pacli will show the result of both phases (if available) (the PHASE option was removed).
 
 This shows how many positive and negative votes the Proposal got. The votes are already weighted by the balance of the Voting Token each voter had at the start of the voting round. So if you had 3 tokens at this moment, you will have 3 times more voting weight than an user with 1 token.
 
@@ -267,7 +272,7 @@ This shows how many positive and negative votes the Proposal got. The votes are 
 
 If you own Voting Tokens, you can transfer them to another address with the following command (if you do it before the voting period has started, this will change the balance of all addresses accordingly):
 
-    pacli card transfer --deckid=0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 --receiver=[RECEIVERADDRESS] --amount=[AMOUNT] --sign --send
+    pacli card transfer --deckid=$VOTING_DECK --receiver=[RECEIVERADDRESS] --amount=[AMOUNT] --sign --send
 
 The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
 
@@ -287,19 +292,7 @@ Try out this command to see the proposals of a deck (with an id DECKID) and the 
 
 ### Known bugs
 
-#### KeyError: "blockhash" (solved/workaround)
-
-There is currently one major bug known, which is a problem of the core PeerAssets software and can be annoying: If **you or any other user submit any transaction with pacli** (card issue, transfer, voting, donations) and the transaction is accepted, then when trying out several other pacli commands until the transaction is confirmed, you will an error with the following last line:
-
-    KeyError: 'blockhash'
-
-As written this can also happen if any other user did a Pacli/pypeerassets transaction, so it **can appear totally unexpectedly**. Your only option is to wait until the transaction has confirmed.
-
-I will try to create a workaround for this bug in the next version, but I'm also preparing a bug report for [https://github.com/peerassets/PeerAssets](PeerAssets).
-
-**Update 02-02**: A workaround has been applied. Thus this bug is unlikely to appear anymore.
-
-#### Disappearing voting tokens (not really a bug, unlikely with new weight mechanism)
+#### Disappearing voting tokens (not really a bug, **very** unlikely with new weight mechanism)
 
 If one holder of a SDP voting token sends the absolute minimum of tokens (e.g. if the token has 2 decimals, 0.01 tokens, and if it has 4, 0.0001) to another voter, this amount can mysteriously "disappear" if the weight of the SDP token is reduced in the current round. The amount will be deducted from the sender and granted to the receiver if one uses the `card balances` command, but it will not increase the receiver's "voting weight".
 
@@ -307,11 +300,11 @@ The reason is the rounding algorithm. All numbers are rounded down to the next d
 
 Note: With the new weight mechanism introduced in the pypeerassets version from February 13, 2021, this flaw is actually very unlikely to appear. It is however still possible: if you transfer the minimal unit in a distribution period, and after this transaction a proposal is approved completely, then in the next distribution period (after the proposal's approval) the unit will "disappear" like described here.
 
-## Test 2: Test of the donation process (signalling/locking/donation chain, April 2021)
+## Test guide for the donation process (signalling/locking/donation chain)
 
 ### Preparation
 
-* You will need to generate at least one specific address which will be your **Donor address**. For each donation to the same proposal you must create another donor address. It is easiest with the new **fresh** command described below, because you don't need to import it into your Peercoin client nor into pacli.
+* You will need to generate at least one specific address which will be your **Donor address**. For each donation to the same proposal you must create another donor address. It is easiest with the new **fresh** command described below, because you don't need to import it into your Slimcoin client nor into pacli.
 * You can create an additional address as the **origin address**, from where you signal the coins you want to donate. This may be better to avoid confusion.
 
 Quick commands to copy, to create both a fresh donor address and origin address (the "show" flags shows the address):
@@ -319,17 +312,17 @@ Quick commands to copy, to create both a fresh donor address and origin address 
         pacli address fresh origin_address --show
         pacli address fresh donor_address --show
 
-These addresses are already saved in your wallet and do not need to be imported. You can transfer funds to them like to any others with your Peercoin client.
+These addresses are already saved in your wallet and do not need to be imported. You can transfer funds to them like to any others with your Slimcoin client.
 
 Before donation, transfer funds now to the origin address. You can always change to it with the **set_main** command:
 
-        pacli address set_main origin_address --force
+        pacli address set_main origin_address
 
 which will show the address.
 
 ### The Proposal Lifecycle, step by step
 
-Each 926 blocks (~6-7 days) there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
+Each $DISTRIBUTION_PERIOD blocks there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
 
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
 
@@ -424,34 +417,34 @@ You can send a proposal at any time with the procedure described [here in the Al
 
 If there is enough time to vote and assign slots in the current distribution period (926 blocks in the current token), then the voting starts a few blocks after the Proposal submission. The length of the voting period is defined by the Proposer.
 
-### Blocks and phases (April/May)
+### Blocks and phases
 
 This is for the first deck/proposal combination, launched on April 13. There will be probably more later. 
 
-* **Deck:** 4151f408a453af433ba1239ed8be8c9a549234980c7c053f3255ea7988b07d00 (same as in the voting test)
-* **Voting deck:** 0060df40abb2c95848030ec33b6aba255bf7eb1fb95d2be1c9513f2abe7028d0 (same as in the voting test)
-* **Proposal:** 41e38b09b07147a794d79916c8128612378bfaece0231ad5efa13a08a2fb588f
-* **Requested amount in the proposal:** 50 tPPC (a low value was chosen to test the slot mechanism properly)
+* **Deck:** $POD_DECK
+* **Voting deck:** $VOTING_DECK
+* **Proposal:** $PROPOSAL
+* **Requested amount in the proposal:** $AMOUNT
 
-* **Start of Initial Phase:** block 497262
-* **Initial Phase Voting period:** 497298 - 497585
-* **Initial Phase, signalling round 0:** 497586 - 497621
-* **Initial Phase, locking round 0:** 497622 - 497657
-* **Initial Phase, signalling round 1:** 497658 - 497693
-* **Initial Phase, locking round 1:** 497694 - 497729
-* **Initial Phase, signalling round 2:** 497730 - 497765
-* **Initial Phase, locking round 2:** 497766 - 497801
-* **Initial Phase, signalling round 3:** 497802 - 497837
-* **Initial Phase, locking round 3:** 497838 - 497873
-* **Working Phase:** 498188 - 499114
-* **Final Phase Voting period:** 499150 - 499437
-* **Donation Release Phase:** 499438 - 499725
-* **Final Phase, signalling round 4:** 499726 - 499761
-* **Final Phase, locking round 4:** 499762, 499797
-* **Final Phase, signalling round 5:** 499798 - 499833
-* **Final Phase, locking round 5:** 499834 - 499869
-* **Final Phase, signalling round 6:** 499870 - 499905
-* **Final Phase, locking round 6:** 499906 - 499941
-* **Final Phase, signalling round 7:** 499942 - 499977
-* **Final Phase, locking round 7:** 499978 - 500013
-* **Issuance:** after block 500040
+* **Start of Initial Phase:** 
+* **Initial Phase Voting period:** 
+* **Initial Phase, signalling round 0:**
+* **Initial Phase, locking round 0:**
+* **Initial Phase, signalling round 1:** 
+* **Initial Phase, locking round 1:** 
+* **Initial Phase, signalling round 2:** 
+* **Initial Phase, locking round 2:** 
+* **Initial Phase, signalling round 3:** 
+* **Initial Phase, locking round 3:** 
+* **Working Phase:** 
+* **Final Phase Voting period:** 
+* **Donation Release Phase:** 
+* **Final Phase, signalling round 4:** 
+* **Final Phase, locking round 4:** 
+* **Final Phase, signalling round 5:** 
+* **Final Phase, locking round 5:** 
+* **Final Phase, signalling round 6:** 
+* **Final Phase, locking round 6:** 
+* **Final Phase, signalling round 7:** 
+* **Final Phase, locking round 7:** 
+* **Issuance:** 
