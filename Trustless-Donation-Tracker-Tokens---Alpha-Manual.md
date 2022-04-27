@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(**Update 04-26-22:** The manual is now up to date for the 2022 Slimcoin port tests. If you've installed the Peercoin version please reinstall the whole software, there are also several small changes in the commands.)
+(**Update 04-26-22:** The manual will be up to date for the 2022 Slimcoin port tests around April 30. If you've installed the Peercoin version please reinstall the whole software, there are also several small changes in the commands.)
 
 # Table of Contents
 
@@ -53,9 +53,9 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
 
-	 To enter the correct values, open your Slimcoin Testnet configuration file (**slimcoin-testnet.conf**, or slimcoin.conf if you don't have a specific testnet configuration). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
+	 To enter the correct values, open your Slimcoin Testnet configuration file (**slimcoin-testnet.conf**, or slimcoin.conf if you don't have a specific testnet configuration). Replace "USER" with the "rpcuser" value in the Testnet configuration file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
 
-	 If you don't have a configuration file (this can happen if you never used Slimcoin as a daemon, but peercoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMCoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
+	 If you don't have a configuration file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMCoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
 7) Now you can install pacli with pip3:
 
@@ -137,7 +137,7 @@ Before you use the PoD tokens functions, each time you use a new PoD deck, you w
 
     pacli deck dt_init DECK_ID
 
-This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
+This imports relevant addresses into your Slimcoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
 
 It is possible that you have to restart your Slimcoin client for these changes to take effect due to a bug in the client. If you get any strange errors, restart it with:
 
@@ -205,7 +205,7 @@ Optional:
 * PTX: If this is a modification of a previous proposal, indicate the Proposal TXID of the first proposal transaction here.
 * CHANGE: Change address (default: address used to send).
 
-NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days (in Peercoin there are aproximately 144 blocks per day), so the donors are not restricted by their timezone. It determinates the following lengths of periods:
+NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days (in Slimcoin there are aproximately 960 blocks per day), so the donors are not restricted by their timezone. It determinates the following lengths of periods:
 * Slot allocation period - 1 unit each period, 4 units total per epoch. In both the distribution period after the Proposal's submission and the period after the "working period" has ended, there are 4 slot allocation rounds, divided in a signalling and a locking/donation phase.
 * Voting period - 4 units. It is equivalent to a whole donation/signalling phase.
 * Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
