@@ -1,6 +1,6 @@
 # Proof of Donation Alpha Documentation
 
-(**Update 04-30-21:** The manual is now up to date for the second round of the alpha tests for April/May. There were only slight changes, most prominently set_main does not longer need --force, and the donation release command is simpler. The installation and update process continues to be identic.)
+(**Update 04-26-22:** The manual is now up to date for the 2022 Slimcoin port tests. If you've installed the Peercoin version please reinstall the whole software, there are also several small changes in the commands.)
 
 # Table of Contents
 
@@ -20,7 +20,7 @@ To run the PoD alpha you need:
  * Python 3.6 or higher
  * Git (not mandatory, but makes things easier)
  * Pip (package installer for Python 3, highly recommended)
- * Peercoin client 0.9 or higher (command line version)
+ * Slimcoin client 0.5 or higher (command line version)
  * some Python requirements which are automatically installed by pip.
 
 ## Download and install
@@ -29,33 +29,33 @@ To run the PoD alpha you need:
 
 Optional, for a comfort function also **gnome_keyring** is needed on Linux systems.
 
-2) Download Peercoin 0.9, start it and sync Peercoin 0.9's testnet (should be ready in few hours)
+2) Download Slimcoin 0.6, start it and sync the testnet (should be ready in few hours)
 
 3) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
        cd /path/to/installation
 
-4) Download the **at** branch of pypeerassets here and install it with pip3:
+4) Download the **slm_exp** branch of pypeerassets here and install it with pip3:
 
        git clone https://github.com/d5000/pypeerassets.git
        cd pypeerassets
-       git checkout at
+       git checkout slm_exp
        pip3 install .
 
-5) Download the **at** branch of pacli here:
+5) Download the **slm_exp** branch of pacli here:
 
        git clone https://github.com/d5000/pacli.git
        cd pacli
-       git checkout at
+       git checkout slm_exp
 
 6) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
 
-	 To enter the correct values, open your Peercoin configuration file (**peercoin.conf**). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 9904).
+	 To enter the correct values, open your Slimcoin Testnet configuration file (**slimcoin-testnet.conf**, or slimcoin.conf if you don't have a specific testnet configuration). Replace "USER" with the "rpcuser" value in the peercoin.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
 
-	 If you don't have a peercoin.conf file (this can happen if you never used Peercoin as a daemon, but peercoind will always complain about it!), create one in the Peercoin configuration directory (~/.peercoin on Unix systems, %APPDATA%\Peercoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
+	 If you don't have a configuration file (this can happen if you never used Slimcoin as a daemon, but peercoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMCoin on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only I think some special characters will not work so better use letters and numbers).
 
 7) Now you can install pacli with pip3:
 
@@ -64,7 +64,7 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
 
 	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install the "vanilla" (standard) version of pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
 
-8) You can use pacli now in the following way, while Peercoin Testnet is running:
+8) You can use pacli now in the following way, while Slimcoin Testnet is running:
 
        pacli command_category command
 
@@ -97,13 +97,13 @@ For new addresses there is the new **fresh** command (the easiest way to create 
 
     pacli address fresh LABEL --show
 
-LABEL is a "name" you assign to the address. The command works with the Peercoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
+LABEL is a "name" you assign to the address. The command works with the Slimcoin client commands, so the new addresses are already saved in your wallet, so no importing or exporting is necessary. --show shows the address, while without it no printout will be given so it can be used in scripts.
 
-### Old procedure: importing addresses from wallet
+### Manual import of addresses from wallet
 
-If you want to use an already created address from an existing Peercoin wallet, you need to use the following procedure. First export the address from Peercoin:
+If you want to use an already created address from an existing Slimcoin wallet, you need to use the following procedure. First export the address from Slimcoin:
 
-    peercoin-cli dumpprivkey ADDRESS
+    slimcoind dumpprivkey ADDRESS
 
 Then import it into pacli with the following command (chose a LABEL you can easily remember, e.g. "voting") :
 
@@ -129,7 +129,7 @@ You can always change to another address with an existing label ("name") with th
 
 If you didn't create a label for the current address, use:
 
-    pacli address set_main LABEL --backup=KEY_FOR_CURRENT_ADDRESS
+    pacli address set_main LABEL --backup=LABEL_FOR_CURRENT_ADDRESS
 
 ## Initialize deck
 
@@ -139,7 +139,9 @@ Before you use the PoD tokens functions, each time you use a new PoD deck, you w
 
 This imports relevant addresses into your Peercoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
 
-NOTE: The manual rescanning of the blockchain after this step is not longer necessary as it will be done automatically.
+It is possible that you have to restart your Slimcoin client for these changes to take effect due to a bug in the client. If you get any strange errors, restart it with:
+
+    slimcoind -conf=slimcoin-testnet.conf -rescan
 
 # Decks and Proposals
 ## Creating a Proof of Donation Token
@@ -173,7 +175,7 @@ lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. No
 
 `pacli deck find DECK_NAME`
 
-If you know the deck name (e.g. **PoDTestToken310121** for the main test token issued in January 2021), then you can get the Deck ID and some other data with this command.
+If you know the deck name, then you can get the Deck ID and some other data with this command.
 
 `pacli proposal list DECK_ID`
 
@@ -398,13 +400,17 @@ Shows all donation states for a proposal, regardless of the address.
 
 Shows all proposals and the periods where there are in (see codes below).
 
-`pacli proposal get_votes PROPOSAL_ID --check_round=ROUND`
+`pacli proposal get_votes PROPOSAL_ID`
 
-Shows the number of votes in round 0 (initial) or 1 (final).
+Shows the number of votes in both rounds (if available).
 
 `pacli proposal current_period PROPOSAL_ID`
 
 Shows the current period of a proposal.
+
+`pacli proposal all_periods PROPOSAL_ID`
+
+Shows all periods and phases of a proposal.
 
 `pacli proposal my_votes [ --advanced ]`
 
