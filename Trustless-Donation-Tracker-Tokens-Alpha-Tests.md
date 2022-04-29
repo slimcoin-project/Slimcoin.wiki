@@ -1,8 +1,8 @@
-**Announcement 04-26-22:** For those who have already participated in earlier tests: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. Please go to the section [Update pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#update-pypeerassets-or-pacli) and update first pypeerassets, then pacli.
+**Announcement 04-26-22:** For those who have already participated in earlier tests: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments.
 
 **Please wait for the installation pf pacli/pypeerassets until April 30, 2022,** as I will conduct some last user interface tests.
 
-Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers) should be possible to be tested. A DEX is still not available.
+Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers) should be possible to be tested. A DEX is currently not available.
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
