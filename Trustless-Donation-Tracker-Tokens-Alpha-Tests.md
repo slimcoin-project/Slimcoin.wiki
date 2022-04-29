@@ -1,4 +1,4 @@
-**Announcement 04-26-22:** For those who have already participated in earlier tests: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments.
+**Announcement 04-26-22:** For those who have already participated in earlier tests: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. See below to change the configuration if you used the Peercoin version.
 
 **Please wait for the installation pf pacli/pypeerassets until April 30, 2022,** as I will conduct some last user interface tests.
 
@@ -70,6 +70,34 @@ If there is a new version of pypeerassets or pacli available (will be announced 
        pip3 install --upgrade .
 
 **IMPORTANT**: Always when you upgrade both packages, you should upgrade first pypeerassets and then pacli.
+
+### Configure Pacli for Slimcoin
+
+This section is for those who have already used Pacli with Peercoin. You don't need to uninstall and install Pacli again, but some configuration is needed.
+
+1. Enter the directory where pypeerassets is installed.
+
+      git pull --ff-only
+      git checkout slm_exp
+      pip3 install --upgrade .
+
+2. Repeat the exact same steps with pacli.
+
+3. Now search for the **pacli.conf** file, the main configuration file for Pacli. On Linux, it's most likely in the **.config/pacli** directory of your home directory.
+
+4. Make a backup of this file. Then open the original with a text editor.
+
+5. Change the values for "network", "provider", and "rpcport" to the following ones:
+
+      network = tslm
+      provider = slm_rpcnode
+      rpcport = 41685
+
+6. Open your Slimcoin testnet configuration file. If you followed the Testnet guide it should be in the Slimcoin configuration directory (e.g. .slimcoin under Unix/Linux) on **slimcoin-testnet.conf**
+
+7. Change the values of "rpcuser" and "rpcpassword" in pacli.conf to the values you found in slimcoin-testnet.conf.
+
+The node should now be able to connect to your Slimcoin client.
 
 ### Import voting address into Pacli
 
