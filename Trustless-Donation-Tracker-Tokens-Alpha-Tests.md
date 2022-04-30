@@ -2,7 +2,7 @@
 
 **Please wait for the installation pf pacli/pypeerassets until April 30, 2022,** as I will conduct some last user interface tests.
 
-Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers) should be possible to be tested. A DEX is currently not available.
+Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers, proposal creation) should be possible to be tested. A DEX is currently not available.
 
 NOTE: The commands are for a system with an Unix-style shell (e.g. bash).
 
@@ -12,7 +12,7 @@ It is recommended for all participants to read the [description of this token](h
 
 If you get an error or unexpected behavior while testing:
 
-* Some bugs are already identified, see the section **Known bugs** below.
+* Some bugs (or unusual kinds of behaviour) are already identified, see the section **Known issues** below.
 * You can open an [issue on Github for pacli](https://github.com/d5000/pacli/issues). This is the preferred way if you get an error.
 * You can also report the bug on Reddit. A [thread has been opened for this purpose](https://www.reddit.com/r/slimcoin/comments/ueloax/pod_token_test_2022_bug_reports_thread/).
 * For general questions you can use Discord. But please do not paste error messages into Discord as this is very painful to navigate, use the other two methods.
@@ -223,7 +223,8 @@ You can also list all proposals which were submitted for a specific deck, and se
 
 There are two voting rounds, one at the start of each phase (initial and final phase). This test will start when all participants received their Testnet coins and Voting tokens.
 
-**Start block Round 1: TBA**
+**Voting token ID: 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959
+**Start block Round 1: tentatively around block 16000, alternatively 18000** (first days of May)
 **End block Round 1: TBA**
 **Start block Round 2: TBA**
 **End block Round 2: TBA**
