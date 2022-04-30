@@ -1,6 +1,9 @@
-**Announcement 04-26-22:** For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. See below to change the configuration if you used the Peercoin version.
+**Announcement 04-29-22:** For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. See below to change the configuration if you used the Peercoin version.
 
-**Please wait for the installation pf pacli/pypeerassets until April 30, 2022,** as I will conduct some last user interface tests.
+You can already install Pacli and Pypeerassets, most commands should work. The important phase of the test will start between May 2 and May 5 approximately.
+
+***
+
 
 Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers, proposal creation) should be possible to be tested. A DEX is currently not available.
 
