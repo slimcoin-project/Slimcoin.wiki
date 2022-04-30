@@ -1,6 +1,6 @@
 **Announcement 04-29-22:** For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch which contains slimcoin-specific adjustments. See below to change the configuration if you used the Peercoin version.
 
-You can already install Pacli and Pypeerassets, most commands should work. The important phase of the test will start between May 2 and May 5 approximately.
+You can already install Pacli and Pypeerassets, most commands should work. The important phase of the test will start between May 2 and May 5 approximately. If I still find issues, I will announce here and at Discord that you should update pacli and/or pypeerassets.
 
 ***
 
