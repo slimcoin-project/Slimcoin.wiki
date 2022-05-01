@@ -321,7 +321,7 @@ This will send the signalling transaction in the next suitable round. Consider a
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]
+`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
