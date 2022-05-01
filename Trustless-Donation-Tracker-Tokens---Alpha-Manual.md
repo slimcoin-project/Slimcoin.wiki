@@ -31,9 +31,9 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
 
 ## Pypeerassets and Pacli
 
-If you already have these two packages on your computer because you participated in the Peercoin alpha tests, please go to the section **Configure PeerAssets for Slimcoin**.
+If you already have these two packages on your computer because you participated in the Peercoin alpha tests, please go to the section **[Configure PeerAssets for Slimcoin](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual/#configure-peerassets-for-slimcoin)**.
 
-1) Select a path where you want to install the pypeerassets/pacli software and change to it. **For those having already participated in the Peercoin test, a complete reinstallation of both packages is highly recommended**.
+1) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
        cd /path/to/installation
 
