@@ -22,96 +22,11 @@ If you get an error or unexpected behavior while testing:
 
 # How to participate
 
-## Install Slimcoin and other dependencies
+## Install Slimcoin, dependencies, Pypeerassets and Pacli
 
-1) If you don't have, make sure you have **Python 3.6+** and **pip** (version 3, also called pip3 in some operating systems and distributions) installed, and also **git** for the installation method provided here. I have tested the last version with Python 3.9. Python versions earlier than 3.6 could possibly not work because they treat dictionaries - a data structure used extensively in the code - differently.
+Please refer to [the "Installation" section of the Alpha manual](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#installation).
 
-2) Download Slimcoin, compile/install it and connect to testnet. See [here](https://github.com/slimcoin-project/Slimcoin/wiki/Setting-up-a-testnet-node) for a testnet installation and configuration guide for the command line client. If you already use Slimcoin on mainnet, you can use the same client instance, but create a specific testnet configuration file like explained in the guide.
-
-## Pypeerassets and Pacli
-
-This is only needed if you don't have installed pypeerassets/pacli already. If you already have these two packages on your computer, please go to the section **Configure PeerAssets for Slimcoin**.
-
-1) Select a path where you want to install the pypeerassets/pacli software and change to it. **For those having already participated in the Peercoin test, a complete reinstallation of both packages is highly recommended**.
-
-       cd /path/to/installation
-
-2) Download the **slm_exp** branch of pypeerassets here and install it with pip3:
-
-       git clone https://github.com/d5000/pypeerassets.git
-       cd pypeerassets
-       git checkout slm_exp
-       pip3 install .
-
-3) Download the **slm_exp** branch of pacli here:
-
-       git clone https://github.com/d5000/pacli.git
-       cd pacli
-       git checkout slm_exp
-
-4) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
-
-        "rpcuser" : "USER",
-        "rpcpassword" : "PASSWORD",
-
-	 To enter the correct values, open your Slimcoin configuration file (**slimcoin-testnet.conf**). Replace "USER" with the "rpcuser" value in the slimcoin-testnet.conf file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
-
-	 If you don't have a slimcoin-testnet.conf file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMcoin (or Slimcoin) on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only some special characters will not work so better use letters and numbers).
-
-5) Now you can install pacli with pip3:
-
-       cd /path/to/pacli
-       pip install .
-
-	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
-
-6) You can use pacli now in the following way, while Slimcoin Testnet is running:
-
-       pacli command_category command
-
-	 The command categories are **config, deck, address, transaction, card, proposal, and donation**. See below for some examples. You can use **--help** after each category to get some basic help.
-
-### Update pypeerassets or pacli
-
-If there is a new version of pypeerassets or pacli available (will be announced on Discord and on the top of this page) you should use it as it very likely fixes important bugs. Proceed in the following way to update:
-
-1. Go to the folder where you installed pacli or pypeerassets and enter the following command to update to the newest version (if an error gets thrown you're most likely not in the correct folder):
-
-       git pull --ff-only
-
-2. Now you must install the new version again with pip/pip3.
-
-       pip3 install --upgrade .
-
-**IMPORTANT**: Always when you upgrade both packages, you should upgrade first pypeerassets and then pacli.
-
-### Configure PeerAssets for Slimcoin
-
-This section is for those who have already used Pacli with Peercoin. You don't need to uninstall and install Pacli again, but some configuration is needed.
-
-1. Enter the directory where pypeerassets is installed.
-
-      git pull --ff-only
-      git checkout slm_exp
-      pip3 install --upgrade .
-
-2. Repeat the exact same steps with pacli.
-
-3. Now search for the **pacli.conf** file, the main configuration file for Pacli. On Linux, it's most likely in the **.config/pacli** directory of your home directory.
-
-4. Make a backup of this file. Then open the original with a text editor.
-
-5. Change the values for "network", "provider", and "rpcport" to the following ones:
-
-      network = tslm
-      provider = slm_rpcnode
-      rpcport = 41685
-
-6. Open your Slimcoin testnet configuration file. If you followed the Testnet guide it should be in the Slimcoin configuration directory (e.g. .slimcoin under Unix/Linux) on **slimcoin-testnet.conf**
-
-7. Change the values of "rpcuser" and "rpcpassword" in pacli.conf to the values you found in slimcoin-testnet.conf.
-
-The node should now be able to connect to your Slimcoin client.
+**Note:** If you have Pacli for Peercoin, you can [update the configuration](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens---Alpha-Manual#configure-peerassets-for-slimcoin) to use it with Slimcoin.
 
 ### Import voting address into Pacli
 
