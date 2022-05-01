@@ -92,9 +92,9 @@ This section is for those who have already used Pacli with Peercoin. You don't n
 
 1. Enter the directory where pypeerassets is installed.
 
-      git pull --ff-only
-      git checkout slm_exp
-      pip3 install --upgrade .
+       git pull --ff-only
+       git checkout slm_exp
+       pip3 install --upgrade .
 
 2. Repeat the exact same steps with pacli.
 
@@ -104,9 +104,11 @@ This section is for those who have already used Pacli with Peercoin. You don't n
 
 5. Change the values for "network", "provider", and "rpcport" to the following ones:
 
-      network = tslm
-      provider = slm_rpcnode
-      rpcport = 41685
+       network = tslm
+       provider = slm_rpcnode
+       rpcport = 41685
+
+   41685 is the standard RPC port. If you have changed your RPC port in the Slimcoin (Testnet) configuration file (see below) then you must use the one you configured.
 
 6. Open your Slimcoin testnet configuration file. If you followed the Testnet guide it should be in the Slimcoin configuration directory (e.g. .slimcoin under Unix/Linux) on **slimcoin-testnet.conf**
 
