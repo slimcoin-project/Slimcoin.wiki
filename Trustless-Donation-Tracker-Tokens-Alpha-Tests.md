@@ -1,6 +1,6 @@
 **Announcement 05-02-22:** Please upgrade pypeerassets and pacli like described below. A obscure but critical bug was fixed in the last version, some commands will not operate properly.
 
-**Addition: 05-02-22:** Pacli must be upgraded to the version of approx. 20 h UTC due to the fix of a small bug which affected the command *pacli proposal list*.
+**Addition: 05-02-22:** Pacli must be upgraded to revision 9395416 (the version of approx. 20 h UTC) due to the fix of a small bug which affected the command *pacli proposal list*.
 
 ***
 
