@@ -140,27 +140,7 @@ You can also list all proposals which were submitted for a specific deck, and se
 
     pacli proposal list $POD_DECK_ID
 
-## Voting Test guide
-
-There are two voting rounds, one at the start of each phase (initial and final phase). This test will start when all participants received their Testnet coins and Voting tokens.
-
-* **Voting token ID: 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959
-* **Start block Phase 1: block 16600** (first days of May)
-* **End block Phase 1: block 21399**
-* **Start block Phase 2: block 48600**
-* **End block Phase 2: block 53399**
-
-**Before phase 1**: You can play around with the voting token, transfering it to other addresses.
-
-The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**, in this case **block 16000** and **block 48000**. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
-
-**Voting phase 1**: In this period each Voter can issue voting transactions (see below). The last one counts.
-
-Between both voting phases, the voting token can again be transfered, and the transfer will be taken into account in the second phase.
-
-**Voting phase 2**: Idem round 1.
-
-### Deck and Proposal IDs
+## Deck and Proposal IDs
 
 These are the IDs of the decks and proposals for the test 2022:
 
@@ -175,6 +155,26 @@ There will be probably more proposals later added to try out different settings.
 The Voting token enables to vote for the Proof of Donation token in the first 10 so-called "Distribution Periods".
 
 It is a good idea to create a shell variable (e.g. POD_DECK, PROPOSAL_A etc.) for each of the IDs so you have them handy once you need them. The command `pacli proposal list` is useful to show all proposal IDs.
+
+## Voting Test guide
+
+There are two voting rounds, one at the start of each phase (initial and final phase). This test will start when all participants received their Testnet coins and Voting tokens.
+
+* **Voting token ID: 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959**
+* **Start block Phase 1: block 16600** (first days of May)
+* **End block Phase 1: block 21399**
+* **Start block Phase 2: block 48600**
+* **End block Phase 2: block 53399**
+
+**Before phase 1**: You can play around with the voting token, transfering it to other addresses.
+
+The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**, in this case **block 16000** and **block 48000**. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
+
+**Voting phase 1**: In this period each Voter can issue voting transactions (see below). The last one counts.
+
+Between both voting phases, the voting token can again be transfered, and the transfer will be taken into account in the second phase.
+
+**Voting phase 2**: Idem round 1.
 
 ### Preparation 1: Request SDP tokens
 
