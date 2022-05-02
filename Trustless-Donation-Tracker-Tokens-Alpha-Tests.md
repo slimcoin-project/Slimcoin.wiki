@@ -1,9 +1,12 @@
-**Announcement 04-29-22:** For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch of both pacli and pypeerassets which contains slimcoin-specific adjustments. See below in the section **Configure PeerAssets for Slimcoin** to change the configuration if you used the Peercoin version.
-
-You can already install Pacli and Pypeerassets, most commands should work. The important phase of the test will start between May 2 and May 5 approximately. If I still find issues, I will announce here and at Discord that you should update pacli and/or pypeerassets.
+**Announcement 05-02-22:** Please upgrade pypeerassets and pacli like described below. A obscure but critical bug was fixed in the last version, some commands will not operate properly.
 
 ***
 
+**General announcement**: For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch of both pacli and pypeerassets which contains slimcoin-specific adjustments. See below in the section **Configure PeerAssets for Slimcoin** to change the configuration if you used the Peercoin version.
+
+All relevant commands have been tested for last version of pypeerassets and pacli as of May 2, 5:00 UTC, so you can install both packages. The important phase of the test will start at block 16600, between May 3 and May 4 approximately. If I still find issues, I will announce here and at Discord that you should update pacli and/or pypeerassets.
+
+***
 
 Here you can find instructions for the **Proof of Donation tests of Q2 2022**. The current test starts in **late April/early May 2022** and will probably last for a few weeks. The focus of the tests is the Slimcoin port; all basic functions (voting, donations, token transfers, proposal creation) should be possible to be tested. A DEX is currently not available.
 
@@ -62,7 +65,7 @@ Before you use the PoD tokens functions, you will need to initialize the PoD Dec
 
 This imports relevant addresses into your Slimcoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
 
-Rescanning the blockchain manually is not more needed, it was included in the command.
+Rescanning the blockchain manually is not more needed, it was included in the command. However, in Slimcoin in some situations rescanning does not work due to a bug, so if you get strange errors please restart the Slimcoin client.
 
 ### Other basic commands
 
@@ -88,7 +91,7 @@ If you want to try voting, you will need Voting (SDP) tokens. These tokens are n
 
 ## Test roadmap
 
-Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several dozens to hundreds of blocks. I will configure the periods so that most periods are around 3-5 days long, so you have plenty of time and nobody is restricted by the timezone they live in.
+Note: The test does normally not need you to be online at a specific time of the day, but certain actions like voting, signalling, locking and donation phases have to be done in specific periods which span several hundreds or thousands of blocks (the shortest periods last 600, the longest periods 4800 blocks).
 
 There is also a function which allows you to "plan" a transaction in advance for a specific period, so you can let your computer running and it will conduct the transaction when the block height is reached. For example, if the "voting period" is from block 490000 to 491000 and you enter the command at block 489990, it will wait 10 blocks for block 490000 until it creates and broadcasts the transaction.
 
@@ -96,9 +99,9 @@ The test actions themselves should not take more than 5 minutes for you.
 
 This is the rough "roadmap":
 
-1) At the beginning of the test, I will create a **deck**. This is the "token" system. Deck creation is achieved with a regular transaction, and the deck's **ID** (called DECK_ID here) is the transaction id.
+1) At the beginning of the test, I will create a **deck**. This is the "token" system. Deck creation is achieved with a regular transaction, and the deck's **ID** (called DECK_ID here) is the transaction id. See below for the Deck ID.
 
-2) I will also create a **proposal**. This is the announcement that someone is requesting donations. The Proposals are also regular transactions, and its ID is also its transaction ID.
+2) I will also create a **proposal**. This is the announcement that someone is requesting donations. The Proposals are also regular transactions, and its ID is also its transaction ID. See below for the Proposal ID.
 
 3) Each proposal lifecycle has **different phases** (for a more detailed description see the concept description of the PoD token):
 
@@ -141,38 +144,37 @@ You can also list all proposals which were submitted for a specific deck, and se
 
 There are two voting rounds, one at the start of each phase (initial and final phase). This test will start when all participants received their Testnet coins and Voting tokens.
 
-**Voting token ID: 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959
-**Start block Round 1: tentatively around block 16000, alternatively 18000** (first days of May)
-**End block Round 1: TBA**
-**Start block Round 2: TBA**
-**End block Round 2: TBA**
+* **Voting token ID: 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959
+* **Start block Phase 1: block 16600** (first days of May)
+* **End block Phase 1: block 21399**
+* **Start block Phase 2: block 48600**
+* **End block Phase 2: block 53399**
 
-This is the proposed roadmap (To be confirmed, **once the deck is launched I will add the exact block heights for each phase**):
+**Before phase 1**: You can play around with the voting token, transfering it to other addresses.
 
-**Before round 1**: You can play around with the voting token, transfering it to other addresses.
+The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**, in this case **block 16000** and **block 48000**. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
 
-The voting token balance of an address is the (confirmed) amount on that address **at the first block of the Distribution Period which contains the Voting Period**. See the section "Play around with Voting token". There is a short "pause" between this block and the start of the voting period.
+**Voting phase 1**: In this period each Voter can issue voting transactions (see below). The last one counts.
 
-**Voting round 1**: In this period each Voter can issue voting transactions (see below). The last one counts.
+Between both voting phases, the voting token can again be transfered, and the transfer will be taken into account in the second phase.
 
-**Voting round 2**: Idem round 1.
+**Voting phase 2**: Idem round 1.
 
 ### Deck and Proposal IDs
 
-**NOTE**: These were the tokens in the test in February. For the April/May tests see below.
-Proof of Donation Test Deck and other IDs:
+These are the IDs of the decks and proposals for the test 2022:
 
-**PoD Test Deck ID:** $POD_DECK
+* **Proof of Donation Deck:** e9c2c5bdfdd46372111ec29bf8f30ae39177cf1042ff94b6911e53048c78c0c5
+* **Voting token deck:** 160679b53e6785664e75bc3cde5e1c41e88a9aacc8afcc92b641152f51dec959
+* **Proposal A:** 42895a6f8aaffbb3e26f776e747c8251ef01d80a6a526bc5199f083f7f4356fa
+* **Requested amount in proposal A:** 300 tokens
+* **Total reward per round:** 1000 tokens
 
-This is the Proof of Donation token.
+There will be probably more proposals later added to try out different settings.
 
-**Proposal ID:** $PROPOSAL
+The Voting token enables to vote for the Proof of Donation token in the first 10 so-called "Distribution Periods".
 
-The first "Proposal" which can be voted. Maybe later there will be added more.
-
-**Voting Token Deck ID:** $VOTING_DECK
-
-The Voting token enables to vote for the Proof of Donation token in the first 20 so-called "Distribution Periods".
+It is a good idea to create a shell variable (e.g. POD_DECK, PROPOSAL_A etc.) for each of the IDs so you have them handy once you need them. The command `pacli proposal list` is useful to show all proposal IDs.
 
 ### Preparation 1: Request SDP tokens
 
@@ -232,7 +234,13 @@ If you own Voting Tokens, you can transfer them to another address with the foll
 
     pacli card transfer --deckid=$VOTING_DECK --receiver=[RECEIVERADDRESS] --amount=[AMOUNT] --sign --send
 
-The voting token has 2 decimal places, so the smallest unit you can move is 0.01. The brackets are mandatory.
+The brackets are mandatory. You can send a list of amounts to a list of receivers. Both lists must be separated by commas and have the same length.
+
+There is also a simple transfer command if you want to send coins only to one other address:
+
+    pacli card simple_transfer $VOTING_DECK RECEIVERADDRESS AMOUNT --sign --send
+
+The voting token has 2 decimal places, so the smallest unit you can move is 0.01.
 
 To import the receiver addresses for this test into Pacli, which is necessary enable you to vote with these addresses, simply use the **new_privkey** command like [described above](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#import-voting-address-into-pacli), using another name for the **label** option. To change to this address use the **set_main** command.
 
@@ -280,7 +288,7 @@ which will show the address.
 
 ### The Proposal Lifecycle, step by step
 
-Each $DISTRIBUTION_PERIOD blocks there is a new Distribution Period. In this period, 10 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
+In the current test, each 16000 blocks there a new Distribution Period starts. In each of these periods (called also *epochs*), 1000 tokens are generated for donors. However, they are only distributed if there are Proposals which were voted positive. Proposals are projects which aim to be supported by donations.
 
 For a new Proposal to be approved it will have to go through several steps with distinct phases.
 
@@ -309,8 +317,8 @@ As this may be the most complex concept of the PoD token, a short example:
 * The Proposer has requested 10 coins
 * You have signalled 6 coins to donate
 * Another donor has also signalled 6 coins
-* The total amount is 12, but it is superior to the requested amount by the Proposer.
-* The proportion of your donation in comparison to the total signalled amount is 0.5 (50 %).
+* The total amount is 12, so it is more than the requested amount by the Proposer.
+* The proportion of your potential donation in comparison to the total signalled amount is 0.5 (50 %).
 * Your slot will be 5 coins (50 % of the 10 requested coins).
 
 In other words, the slot can be described as the **optimal amount to donate** because it maximizes your token reward in comparison to the donated amount.
@@ -375,34 +383,34 @@ You can send a proposal at any time with the procedure described [here in the Al
 
 If there is enough time to vote and assign slots in the current distribution period (926 blocks in the current token), then the voting starts a few blocks after the Proposal submission. The length of the voting period is defined by the Proposer.
 
-### Blocks and phases
+### Phases of the Proposal Lifecycle for the May 2022 test
 
-This is for the first deck/proposal combination, launched on April 13. There will be probably more later. 
+To know in which phase the proposal is currently in, type:
 
-* **Deck:** $POD_DECK
-* **Voting deck:** $VOTING_DECK
-* **Proposal:** $PROPOSAL
-* **Requested amount in the proposal:** $AMOUNT
+    pacli proposal all_periods $PROPOSAL
 
-* **Start of Initial Phase:** 
-* **Initial Phase Voting period:** 
-* **Initial Phase, signalling round 0:**
-* **Initial Phase, locking round 0:**
-* **Initial Phase, signalling round 1:** 
-* **Initial Phase, locking round 1:** 
-* **Initial Phase, signalling round 2:** 
-* **Initial Phase, locking round 2:** 
-* **Initial Phase, signalling round 3:** 
-* **Initial Phase, locking round 3:** 
-* **Working Phase:** 
-* **Final Phase Voting period:** 
-* **Donation Release Phase:** 
-* **Final Phase, signalling round 4:** 
-* **Final Phase, locking round 4:** 
-* **Final Phase, signalling round 5:** 
-* **Final Phase, locking round 5:** 
-* **Final Phase, signalling round 6:** 
-* **Final Phase, locking round 6:** 
-* **Final Phase, signalling round 7:** 
-* **Final Phase, locking round 7:** 
-* **Issuance:** 
+These are the relevant phases for **Proposal A**:
+
+* 16000-16599: Period B0: Before the distribution start of the Initial Phase (security period).
+* 16600-21399: Period B1: Voting Round 1.
+* 21400-21999: Period B10: Initial Slot Distribution, round 1 Signalling Phase.
+* 22000-22599: Period B11: Initial Slot Distribution, round 1 Locking Phase.
+* 22600-23199: Period B20: Initial Slot Distribution, round 2 Signalling Phase.
+* 23200-23799: Period B21: Initial Slot Distribution, round 2 Locking Phase.
+* 23800-24399: Period B30: Initial Slot Distribution, round 3 Signalling Phase.
+* 24400-24999: Period B31: Initial Slot Distribution, round 3 Locking Phase.
+* 25000-25599: Period B40: Initial Slot Distribution, round 4 Signalling Phase.
+* 25600-26199: Period B41: Initial Slot Distribution, round 4 Locking Phase.
+* 26200-47999: Period C0: Working phase (no voting nor slot distribution ongoing).
+* 48000-48599: Period D0: Before the distribution start of the Final Phase (security period).
+* 48600-53399: Period D1: Voting Round 2.
+* 53400-58199: Period D2: Donation Release Period.
+* 58200-58799: Period D10: Final Slot Distribution, round 1 Signalling Phase.
+* 58800-59399: Period D11: Final Slot Distribution, round 1 Donation Phase.
+* 59400-59999: Period D20: Final Slot Distribution, round 2 Signalling Phase.
+* 60000-60599: Period D21: Final Slot Distribution, round 2 Donation Phase.
+* 60600-61199: Period D30: Final Slot Distribution, round 3 Signalling Phase.
+* 61200-61799: Period D31: Final Slot Distribution, round 3 Donation Phase.
+* 61800-62399: Period D40: Final Slot Distribution, round 4 Signalling Phase.
+* 62400-62999: Period D41: Final Slot Distribution, round 4 Donation Phase.
+* 63000-63999: Period D50: Final Slot Distribution, round 5 Signalling Phase.
