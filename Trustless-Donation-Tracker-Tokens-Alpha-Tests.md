@@ -1,5 +1,7 @@
 **Announcement 05-02-22:** Please upgrade pypeerassets and pacli like described below. A obscure but critical bug was fixed in the last version, some commands will not operate properly.
 
+**Addition: 05-02-22:** Pacli must be upgraded to the version of approx. 20 h UTC due to the fix of a small bug which affected the command *pacli proposal list*.
+
 ***
 
 **General announcement**: For those who have already participated in earlier tests on the Peercoin chain: for the Slimcoin test you need the **slm_exp** branch of both pacli and pypeerassets which contains slimcoin-specific adjustments. See below in the section **Configure PeerAssets for Slimcoin** to change the configuration if you used the Peercoin version.
