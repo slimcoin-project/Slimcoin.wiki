@@ -39,11 +39,11 @@ Once everything is installed, the first thing you have to do is to import the te
 
 First export it from Slimcoin:
 
-    slimcoind dumpprivkey ADDRESS
+    slimcoind dumpprivkey $ADDRESS
 
 Then import it into pacli with the following command (this will assign the label (name) "voting" to the address):
 
-    pacli address new_privkey --key=PRIVATEKEY --wif --label=voting
+    pacli address new_privkey --key=$PRIVATE_KEY --wif --label=voting
 
 Set "voting" as your main key:
 
@@ -61,7 +61,7 @@ To see the balance in testnet PPC, type:
 
 Before you use the PoD tokens functions, you will need to initialize the PoD Deck:
 
-    pacli deck dt_init $POD_DECK
+    pacli deck dt_init $POD_DECK_ID
 
 This imports relevant addresses into your Slimcoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors.
 
@@ -71,11 +71,11 @@ Rescanning the blockchain manually is not more needed, it was included in the co
 
 To see some info of the voting token, type:
 
-    pacli deck info $VOTING_DECK
+    pacli deck info $VOTING_DECK_ID
 
 To see the balances of the voting token (including your own's), type:
 
-    pacli card balances $VOTING_DECK
+    pacli card balances $VOTING_DECK_ID
 
 If you want to return to the old mainkey for whatever reason (e.g. if you have transferred voting tokens to it):
 
@@ -122,15 +122,15 @@ g) Token Issuance. The donors can now issue (get) their tokens as rewards from t
 
 You can always check the current period of the test with the following command (see the PROPOSAL value in the section about the specific test):
 
-    pacli proposal current_period PROPOSAL
+    pacli proposal current_period $PROPOSAL_ID
 
 If you want to check other blockheights:
 
-    pacli proposal current_period PROPOSAL --blockheight=BLOCKHEIGHT
+    pacli proposal current_period $PROPOSAL_ID --blockheight=$BLOCKHEIGHT
 
 If you want to check the blockheights for all proposals:
 
-    pacli proposal all_periods PROPOSAL
+    pacli proposal all_periods $PROPOSAL_ID
 
 To get the current blockheight simply use slimcoind:
 
@@ -138,7 +138,7 @@ To get the current blockheight simply use slimcoind:
 
 You can also list all proposals which were submitted for a specific deck, and see the periods they're in:
 
-    pacli proposal list DECK_ID
+    pacli proposal list $POD_DECK_ID
 
 ## Voting Test guide
 
@@ -192,9 +192,9 @@ Before you vote make sure you have at least a balance of 0.03 testnet SLM (in a 
 
 You can vote positively or negatively for the Proposal with the following code:
 
-    pacli proposal vote PROPOSAL_ID "yes" --sign --send
+    pacli proposal vote $PROPOSAL_ID "yes" --sign --send
 
-    pacli proposal vote PROPOSAL_ID "no" --sign --send
+    pacli proposal vote $PROPOSAL_ID "no" --sign --send
 
 The "--sign --send" part at the end will definitively broadcast the transaction. You can omit them to do tests with the command.
 
@@ -202,15 +202,15 @@ The command will, by default, wait for 1 confirmation. If you want to omit this,
 
 If you want to vote in the voting phase 1 but don't know if you have time you can do the following:
 
-    pacli proposal vote PROPOSAL_ID YOUR_VOTE --check_phase=0 --wait --sign --send
+    pacli proposal vote $PROPOSAL_ID $YOUR_VOTE --check_phase=0 --wait --sign --send
 
 For phase 2:
 
-    pacli proposal vote PROPOSAL_ID YOUR_VOTE --check_phase=1 --wait --sign --send
+    pacli proposal vote $PROPOSAL_ID $YOUR_VOTE --check_phase=1 --wait --sign --send
 
 A simplified variant which simply votes when the *next* voting phase begins:
 
-    pacli proposal vote PROPOSAL_ID YOUR_VOTE --wait --sign --send
+    pacli proposal vote $PROPOSAL_ID $YOUR_VOTE --wait --sign --send
 
 This will wait until the block height for the specified phase has been reached, and then broadcast the transaction (computer and Slimcoin client must be obviously running).
 
@@ -220,7 +220,7 @@ Note: Your **last** vote (per voting address) always counts. This means you can 
 
 This is perhaps the most important part of the test, because it will show us if the algorithm computes the votes correctly.
 
-    pacli proposal get_votes PROPOSAL_ID
+    pacli proposal get_votes $PROPOSAL_ID
 
 Pacli will show the result of both phases (if available) (the PHASE option was removed).
 
@@ -232,13 +232,13 @@ This shows how many positive and negative votes the Proposal got. The votes are 
 
 If you own Voting Tokens, you can transfer them to another address with the following command (if you do it before the voting period has started, this will change the balance of all addresses accordingly):
 
-    pacli card transfer --deckid=$VOTING_DECK --receiver=[RECEIVERADDRESS] --amount=[AMOUNT] --sign --send
+    pacli card transfer --deckid=$VOTING_DECK_ID --receiver=[$RECEIVER_ADDRESS] --amount=[$AMOUNT] --sign --send
 
 The brackets are mandatory. You can send a list of amounts to a list of receivers. Both lists must be separated by commas and have the same length.
 
 There is also a simple transfer command if you want to send coins only to one other address:
 
-    pacli card simple_transfer $VOTING_DECK RECEIVERADDRESS AMOUNT --sign --send
+    pacli card simple_transfer $VOTING_DECK_ID $RECEIVER_ADDRESS $AMOUNT --sign --send
 
 The voting token has 2 decimal places, so the smallest unit you can move is 0.01.
 
@@ -250,7 +250,7 @@ You can also specify various receivers and amounts, separating them with commas 
 
 Try out this command to see the proposals of a deck (with an id DECKID) and the period they're currently in:
 
-    pacli proposal list DECKID
+    pacli proposal list $POD_DECK_ID
 
 ### List DT decks
 
@@ -387,7 +387,7 @@ If there is enough time to vote and assign slots in the current distribution per
 
 To know in which phase the proposal is currently in, type:
 
-    pacli proposal all_periods $PROPOSAL
+    pacli proposal all_periods $PROPOSAL_ID
 
 These are the relevant phases for **Proposal A**:
 
