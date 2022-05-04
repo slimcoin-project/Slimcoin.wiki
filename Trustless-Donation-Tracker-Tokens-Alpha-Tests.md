@@ -55,7 +55,7 @@ You can always see your current Pacli address with the following code:
 
     pacli address show
 
-To see the balance in testnet PPC, type:
+To see the balance in testnet SLM, type:
 
     pacli address balance
 
