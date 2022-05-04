@@ -151,7 +151,7 @@ In Pacli, at any time you will have a main address from where you will conduct a
 
     pacli address show
 
-To see the balance in testnet PPC, type:
+To see the balance in testnet SLM, type:
 
     pacli address balance
 
