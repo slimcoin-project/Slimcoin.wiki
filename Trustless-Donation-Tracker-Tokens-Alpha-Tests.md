@@ -130,7 +130,7 @@ If you want to check other blockheights:
 
     pacli proposal current_period $PROPOSAL_ID --blockheight=$BLOCKHEIGHT
 
-If you want to check the blockheights for all proposals:
+If you want to check the blockheights for all periods of the proposal:
 
     pacli proposal all_periods $PROPOSAL_ID
 
