@@ -285,12 +285,11 @@ Optional:
 
 ## Show current voting state.
 
-`pacli proposal get_votes PROPOSAL_ID PHASE`
+`pacli proposal get_votes PROPOSAL_ID`
 
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal transaction to donate to.
-* PHASE: Voting round, 0 (first round) or 1 (second round).
 
 ## Signalling
 
