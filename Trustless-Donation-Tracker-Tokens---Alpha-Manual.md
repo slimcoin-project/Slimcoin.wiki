@@ -270,12 +270,17 @@ Take into account that for the transactions to actually be signed and broadcaste
 
 ## Voting
 
-`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGE_ADDRESS --sign --send --confirm --wait --check_phase=PHASE]`
+`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGE_ADDRESS --confirm --wait --check_phase=PHASE] [--sign --send]`
 
-Mandatory:
+Mandatory for dry run and to actually send the vote:
 
 * PROPOSAL_ID: Transaction ID of the proposal to donate to.
 * VOTE: positive ("yes") or negative ("no").
+
+Mandatory to actually send the vote (see above):
+
+* --sign: sign voting transaction
+* --send: broadcast voting transaction 
 
 Optional:
 
@@ -305,9 +310,13 @@ The donor address can be entered in two different ways:
 * DONOR_LABEL: The label (name) you assigned to your Donor Address. This must be an address the donor controls. This is an easier variant of the dest_address command.
 * DONOR_ADDRESS: The Donation Address where the coins should be transferred. The address cannot be used for other donations to the same proposal.
 
+Mandatory to actually send the signalling transaction (see above):
+
+* --sign: sign signalling transaction
+* --send: broadcast signalling transaction 
+
 Optional:
 
-* --sign --send: signs and broadcasts the transaction.
 * CHANGE_ADDRESS: Change address (address for change coins, default: address used to send).
 * CHANGE_LABEL: Label of the change address (easier way)
 * --wait will conduct the transaction in the next suitable signalling period. You must leave the computer on for that.
@@ -326,9 +335,13 @@ Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal to donate to.
 
+Mandatory to actually lock the funds (see above):
+
+* --sign: sign locking transaction
+* --send: broadcast locking transaction 
+
 Optional:
 
-* --sign --send: signs and broadcasts the transaction.
 * RESERVE_ADDRESS: The reserve address is used to reserve a slot in the next round (see [description here](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#donation-step-2b-reserve-funds-for-later-rounds)). It must be different to the Donor Address you specified in the Signalling Transaction and other donor addresses you used for this proposal.
 * RESERVE_LABEL: Instead of entering the address you can use the label of the address with the --reserve_label option.
 * RESERVE_AMOUNT: The amount to reserve.
@@ -352,7 +365,11 @@ This will send the locking transaction in the next suitable round. Consider a dr
 Mandatory:
 
 * PROPOSAL_ID: Transaction ID of the proposal to donate to.
-* --sign --send: signs and broadcasts the transaction.
+
+Mandatory to actually send the donation (cannot be taken back!):
+
+* --sign: sign donation transaction
+* --send: broadcast donation transaction 
 
 Optional:
 
@@ -388,9 +405,13 @@ Mandatory:
 
 * PROPOSAL_ID: ID (transaction id) of the proposal you donated for (or are the issuer).
 
+Mandatory to actually create the tokens ("issue the cards"):
+
+* --sign: sign card issue transaction
+* --send: broadcast card issue transaction 
+
 Optional:
 
-* --sign --send: signs and broadcasts the transaction.
 * PAYMENTS: If you want to make a payment (or various) with the tokens you claim, you can specify here the amount of each of them. The sum of the amounts cannot be higher than the reward corresponding to your slot. If there are tokens left, they are issued to your donor/proposer address.
 * RECEIVER: List of the receivers of the payments specified in PAYMENTS. The length of the list of receivers must be equal to the length of the list of payment amounts.
 * DONATION_TXID: Transaction ID of the donation.
