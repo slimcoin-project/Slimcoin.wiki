@@ -464,17 +464,17 @@ Shows the current period of a proposal.
 
 Shows all periods and phases of a proposal.
 
-`pacli proposal my_votes [ --advanced ]`
-
-Shows all votes to proposals made from a certain address. Advanced mode (slow!) also shows the voting weight of each one. 
-
 ## Address
 
 `pacli address show_all`
 
 Shows all addresses with keys saved in the keyring and their balance. (Does not show private nor public keys.)
 
-NOTE: This command needs gnome-keyring as a dependency.
+NOTE: This command needs gnome-keyring as a dependency, so for now it is Linux/Unix-only.
+
+`pacli address my_votes DECK_ID`
+
+Shows all votes to all proposals made from a certain address.
 
 ## Donation
 
