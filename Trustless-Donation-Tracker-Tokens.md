@@ -82,9 +82,9 @@ The distribution process is divided into *Distribution Periods*. In each period,
 
   * **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Funds signalling (see 3. above) has sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
 
-  * **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created the Donation Contract filling 100% of their slot, can participate in this round either 1) with an output of the time-locked transaction that was not used for the donation, or 2) with additional funds sent to the address of this output with a *marked* transaction.
+  * **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created the Donation Contract filling 100% of their slot, can participate in this round either 1) with an output of the Donation Contract that was not used for the donation, or 2) with additional funds signalled from the Donation Address from round 1 with a *marked* Signalling transaction to another address which will become a Donation address for this round.
   
-  * **Round 3**: If there are still unclaimed or not fully filled Slots left, the Round 2 is repeated. Only Potential Donors who have participated in both round 1 and 2 and have created a Donation Contract filling 100% of their slot will participate in round 3.
+  * **Round 3**: If there are still unclaimed or not fully filled Slots left, the Round 2 is repeated. Only Potential Donors who have participated in both round 1 and 2 and have created a Donation Contract filling 100% of both of their slots will participate in round 3.
 
   * **Round 4**: If there are still unclaimed slots left, Round 4 opens to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
     * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
@@ -114,12 +114,11 @@ This has the following consequences:
 
 10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the funds of their timelocked contracts, the remaining slots are redistributed. It has four rounds. The main difference to the Initial Slot Allocation is that donors who want to claim a slot have to directly transfer the funds, via a Direct Donation Transaction.
 
-  * **Round 1**: Only the Donors who have completed the Donation and filled their slot completely are admitted. The priority is as follows:
-     1) All additional outputs of the Donation Contract or the Direct Donation Transaction
-     2) Funds moved by the Donors to the same address where the additional output funds are located, in the case there are slots left.
-     <!-- 3) Only in the case there are still slots left, funds of new Potential Donors. They only compete for the slots not covered by the first-stage donors. They can signal these funds until a deadline, and after it, to claim the tokens, have to do a Direct Donation Transaction. (Makes things overly complicated and almost makes no sense as we have round 3 and 4 for new donors.)-->
+  * **Round 1**: Only the Donors who have completed the Donation and filled their slot completely are admitted. The round has some similarities to round 2 and 3 of the initial phase; the following methods exist to participate for Donors:
+     1) Donate one of the additional outputs of a Direct Donation Transaction or a Donation Contract from phase 1.<!-- re-check first point! -->
+     2) Signal funds from the Donation Address of the original donation to another address which becomes another Donation Address.
 
-  * **Round 2**: Those first-round donors that have fully filled their slot during the Round 1 and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round.<!-- If slots are not filled, new donors can jump in, but as in round 1, they only compete for the remaining slots. (Again, is overly complicated)-->
+  * **Round 2**: Those first-round donors that have fully filled their slot during the Round 1 and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round, or signal additional funds (similar to round 2 and 3 of Initial phase).
 
   * **Round 3**: Equal priority for all donors, the slots left are distributed among those who signal available funds in this round, like in round 1 of the Initial Allocation. (Obviously first-stage donors can also participate in this round, if they still want to donate more).
 
