@@ -89,13 +89,13 @@ At this phase the token holders (see "Who can vote") are voting for the Proposer
 
 ### 3. Initial Slot Allocation
 
-People who want to participate in the token distribution process of a Proposer (*Potential Donors*) must initially move the funds they wish to donate with a *marked* transaction to a *Donation Address*. This is called **Funds Signalling**. A donation address can be used **only once per phase** (once in the initial and once in the final slot allocation phase), and always the **first transaction counts**.
+People who want to participate in the token distribution process of a Proposer (*Potential Donors*) must initially move the funds they wish to donate with a *marked* transaction to a *Donation Address*. This is called **Signalling**. A donation address can be used **only once per phase** for each Proposal (once in the initial and once in the final slot allocation phase), and always the **first transaction counts**.
 
 (Note: The Donors and the Voters informal signalling of interest can and should occur before the Selection Vote (e.g. on forums), but doesn't need to involve on-chain transactions). 
 
 Slots are distributed in four rounds. The Slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to the Requested Amount. In each round, to claim the Slot, the Potential Donor must create a *marked* Donation Contract, timelocking the funds at least until the last block of the Distribution Period the Proposer has defined for the termination of the work.
 
-* **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Funds signalling (see 3. above) has sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
+* **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Signalling (see above) has sent to a Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
 
 * **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created a Donation Contract filling **at least 95%** of their slot, can participate in this round either 1) with an output of the Donation Contract that was not used for the donation, or 2) with additional funds signalled from the Donation Address from round 1 with a *marked* Signalling transaction to another address which will become a Donation address for this round.
 
