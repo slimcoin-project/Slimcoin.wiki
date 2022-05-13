@@ -1,8 +1,14 @@
+**Note: This protocol is currently in ALPHA state; meaning that it will still probably change. In Q3 2022 it's planned to freeze features to advance to beta stage.**
+
+
+***
+
+
 **Donation Tracker Tokens** is a token protocol for **trustless Proof of Donation tokens**. It allows users to allocate funds for donations and vote to which beneficiary they will be spent. It is similar to an investment community.
 
 # Abstract
 
-The Protocol describes a token based on a modification of PeerAssets, which is distributed in consecutive rounds to donors who send funds to the address of a project voted by the token holders as eligible.
+The Protocol describes a token based on a modification of [PeerAssets](https://peerassets.github.io), which is distributed in consecutive rounds to donors who send funds to the address of a project voted by the token holders as eligible.
 
 # Other characteristics
 
@@ -66,33 +72,44 @@ The distribution process is divided into *Distribution Periods*. In each period,
 
 **Note:** All transactions that are shown as *marked* transfer the minimum amount of funds of a transaction (0.01 SLM) to the [P2TH](https://github.com/peercoin/P2TH) address of the Deck. This allows them to be consulted fastly.
 
+### 1. Proposal submission
 
-1. **Proposal Submission.** Interested projects (*Proposers*) can pledge for funds via a special marked *Proposal Transaction*. They specify:
+Interested projects (*Proposers*) can pledge for funds via a special marked *Proposal Transaction*. They specify:
   * **Time To Completion:** The number of Distribution Periods they think they need to complete their work.
   * **Requested Amount:** The number of SLM they need.
   * Length of the Slot Allocation Period, in blocks.
   * Optional: The address which should be funded. (Default: address of the first input used in this transaction.)
 
-2. **Selection Vote:** At this phase the token holders (see "Who can vote") are voting for the Proposer's projects. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
+### 2. Selection Vote
+
+At this phase the token holders (see "Who can vote") are voting for the Proposer's projects. They can vote for **Yes** or **No**. Votes of token holders who didn't vote are not counted as negative.
   * Optional: The Issuer can specify a threshold of the minimal voting weight. If there is no threshold, any Proposer where there are more positive than negative votes is selected.
 
-3. **Funds Signalling:** People who want to participate in the token distribution process of a Proposer (*Potential Donors*) move the funds they wish to donate with a *marked* transaction to a *Donation Address*. (Note: The Donors and the Voters informal signalling of interest can and should occur before the Selection Vote (e.g. on forums), but doesn't need to involve on-chain transactions).
+### 3. Initial Slot Allocation
 
-4. **Initial Slot Allocation:** Slots are distributed in four rounds. The Slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to the Requested Amount. In each round, to claim the Slot, the Potential Donor must create a *marked* Donation Contract, timelocking the funds at least until the last block of the Distribution Period the Proposer has defined for the termination of the work.
+People who want to participate in the token distribution process of a Proposer (*Potential Donors*) must initially move the funds they wish to donate with a *marked* transaction to a *Donation Address*. This is called **Funds Signalling**. A donation address can be used **only once per phase** (once in the initial and once in the final slot allocation phase), and always the **first transaction counts**.
 
-  * **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Funds signalling (see 3. above) has sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
+(Note: The Donors and the Voters informal signalling of interest can and should occur before the Selection Vote (e.g. on forums), but doesn't need to involve on-chain transactions). 
 
-  * **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created the Donation Contract filling 100% of their slot, can participate in this round either 1) with an output of the Donation Contract that was not used for the donation, or 2) with additional funds signalled from the Donation Address from round 1 with a *marked* Signalling transaction to another address which will become a Donation address for this round.
+Slots are distributed in four rounds. The Slot is assigned to a Potential Donor according to the proportion of SLM he signalled in comparison to the Requested Amount. In each round, to claim the Slot, the Potential Donor must create a *marked* Donation Contract, timelocking the funds at least until the last block of the Distribution Period the Proposer has defined for the termination of the work.
+
+* **Round 1**: A preliminary Slot Allocation is done according to the number of SLM that every Potential Donor who participated in Funds signalling (see 3. above) has sent to the project-specific Donation Address, in relation to the total funds required by the Proposer. If the number of signalled funds exceeds the required funds, to fill the Slot completely, the Potential Donors will only need to timelock the part of their funds which correspond to the proportion of the total SLM required.
+
+* **Round 2**: If after the Round 1 there are any unclaimed Slots left, the Potential Donors who participated in Round 1 and have created a Donation Contract filling **at least 95%** of their slot, can participate in this round either 1) with an output of the Donation Contract that was not used for the donation, or 2) with additional funds signalled from the Donation Address from round 1 with a *marked* Signalling transaction to another address which will become a Donation address for this round.
+
+    The slots are distributed independently for groups 1) and 2). The first group -- the so-called *reserve transactions* -- the system grants a **higher priority**, to ensure the round 1 potential Donors can allocate the maximal possible proportion of the funds they signalled without having to signal funds again. This means that if the first group fills all slots, the second group won't be able to participate in this round.
   
-  * **Round 3**: If there are still unclaimed or not fully filled Slots left, the Round 2 is repeated. Only Potential Donors who have participated in both round 1 and 2 and have created a Donation Contract filling 100% of both of their slots will participate in round 3.
+* **Round 3**: If there are still unclaimed or not fully filled Slots left, the Round 2 is repeated. Only Potential Donors who have participated in both round 1 and 2 and have created a Donation Contract filling 95% of both of their slots will participate in round 3.
 
-  * **Round 4**: If there are still unclaimed slots left, Round 4 opens to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
-    * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
-    * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation Contract, until the slots are full. If one slot isn't filled, its tokens are assigned to the next donor who has signalled.
+* **Round 4**: If there are still unclaimed slots left, Round 4 opens to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
+  * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
+  * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation Contract, until the slots are full. If one slot isn't filled, its tokens are assigned to the next donor who has signalled.
 
-5. Proposer decides, according to the timelocked funds, if to start working on that conditions. If not, then it's advisable that the Voters vote for No in the second round.
+### 4. Working period and Proposal Modification
 
-6. **Proposal Modification** (Optional): If the Proposer wants to extend the Time To Completion or to change the Requested Amount needed (e.g. if the price of SLM moved drastically up or downside), they can issue another Proposal Transaction before the *start* of the Distribution Period they mentioned in their last Proposal Transaction with their Time To Completion entry. This must be done from the same address of the first Proposal Transaction to avoid losing the positive Selection Vote outcome.
+The Proposer now decides, according to the timelocked funds, if to start working on that conditions. If not, then it's advisable that the Voters vote for No in the second voting round.
+
+**Proposal Modification** (Optional): If the Proposer wants to extend the Time To Completion or to change the Requested Amount needed (e.g. if the price of SLM moved drastically up or downside), they can issue another Proposal Transaction before the *start* of the Distribution Period they mentioned in their last Proposal Transaction with their Time To Completion entry. This must be done from the same address of the first Proposal Transaction to avoid losing the positive Selection Vote outcome.
 
 **Note**: Only the last Proposal Modification is taken into account for the remaining process.
 
@@ -104,24 +121,34 @@ This has the following consequences:
   * If the amount is lower, then the Donors will have to send less than the amount in their Donation Contract to fill their Slot. In this case they can use a Direct Donation Transaction for the full donation amount.
   * In both cases, the remaining Slots and parts of Slots which are not completely filled, become distributed in the Final Slot Allocation Phase.
 
-7. **Confirmation Vote**: Within the Distribution Period specified by the Proposer in the Time To Completion entry of his last Proposal Transaction, a second vote takes place, to determine if the project has fulfilled the expectations.<!-- In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind. (This has been proven complicated to implement because of possible transfers of the token between round 1 and 2.)-->
+### 5. Confirmation Vote
+
+Within the Distribution Period specified by the Proposer in the Time To Completion entry of his last Proposal Transaction, a second vote takes place, to determine if the project has fulfilled the expectations.<!-- In this vote, the Token Holders can re-use the Vote they emitted in the first Voting Round, so they only are forced to vote again if they changed their mind. (This has been proven complicated to implement because of possible transfers of the token between round 1 and 2.)-->
   * If the result is Yes, the Donors can receive the reserved amount of Token Units once they can prove they sent the SLM to the Proposer.
   * If the result is No, the process is abandoned and the funds can be used again by the Potential Donors.
 
-8. **Token Allocation**: If there is more than one Proposer with a positive Confirmation Vote in this Distribution Period, then the Token Units corresponding to the Distribution Period are divided between the projects. The proportion of each project corresponds to the requested SLM in the last Proposal Transaction.
+### 6. Token Allocation
 
-9. **Donation Release**: The Donors have to release their donations definitively to the Proposer to be able to claim the Token Units corresponding to their slot.
+If there is more than one Proposer with a positive Confirmation Vote in this Distribution Period, then the Token Units corresponding to the Distribution Period are divided between the projects. The proportion of each project corresponds to the requested SLM in the last Proposal Transaction.
 
-10. **Final Slot Allocation**. In this phase, if not all Potential Donors have donated the funds of their timelocked contracts, the remaining slots are redistributed. It has four rounds. The main difference to the Initial Slot Allocation is that donors who want to claim a slot have to directly transfer the funds, via a Direct Donation Transaction.
+### 7. Donation Release
 
-  * **Round 1**: Only the Donors who have completed the Donation and filled their slot completely are admitted. The round has some similarities to round 2 and 3 of the initial phase; the following methods exist to participate for Donors:
-     1) Donate one of the additional outputs of a Direct Donation Transaction or a Donation Contract from phase 1.<!-- re-check first point! -->
-     2) Signal funds from the Donation Address of the original donation to another address which becomes another Donation Address.
+The Donors have to release their donations definitively to the Proposer to be able to claim the Token Units corresponding to their slot.
 
-  * **Round 2**: Those first-round donors that have fully filled their slot during the Round 1 and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round, or signal additional funds (similar to round 2 and 3 of Initial phase).
+### 8. Final Slot Allocation
 
-  * **Round 3**: Equal priority for all donors, the slots left are distributed among those who signal available funds in this round, like in round 1 of the Initial Allocation. (Obviously first-stage donors can also participate in this round, if they still want to donate more).
+In this phase, if the donations do still not cover the amount of funds the Proposer requested, the remaining slots are redistributed. It has four rounds. The main difference to the Initial Slot Allocation is that donors who want to claim a slot have to directly transfer the funds, via a Direct Donation Transaction.
 
-  * **Round 4**: First-come-first-serve. Like in Round 4 of the Initial Slot Allocation, in two phases, with a signalling phase. The Donation Contract is replaced by a Direct Donation Transaction.
+* **Round 1**: Only the Donors who have completed the Donation and filled their slot completely are admitted. The round has some similarities to round 2 and 3 of the initial phase; the following methods exist to participate for Donors:
+   1) Donate one of the additional outputs of a Direct Donation Transaction or a Donation Contract from phase 1.<!-- re-check first point! -->
+   2) Signal funds from the Donation Address of the original donation to another address which becomes another Donation Address.
 
-11. If there are slots not filled, the remaining Token Units can be claimed by the Proposer.
+* **Round 2**: Those first-round donors that have fully filled their slot during the Round 1 and sent the SLM already to the Proposer, can specify a second output in this transaction, which would have top priority for this round, or signal additional funds (similar to round 2 and 3 of Initial phase).
+
+* **Round 3**: Equal priority for all donors, the slots left are distributed among those who signal available funds in this round, like in round 1 of the Initial Allocation. (Obviously first-stage donors can also participate in this round, if they still want to donate more).
+
+* **Round 4**: First-come-first-serve. Like in Round 4 of the Initial Slot Allocation, in two phases, with a signalling phase. The Donation Contract is replaced by a Direct Donation Transaction.
+
+### 9. Proposer Token Allocation
+
+If there are slots not filled at the end of round 4 of the Final Slot Allocation, the remaining Token Units can be claimed by the Proposer.
