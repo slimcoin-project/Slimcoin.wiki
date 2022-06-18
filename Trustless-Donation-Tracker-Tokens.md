@@ -4,7 +4,7 @@
 ***
 
 
-**Donation Tracker Tokens** is a token protocol for **trustless Proof of Donation tokens**. It allows users to allocate funds for donations and vote to which beneficiary they will be spent. It is similar to an investment community.
+**Donation Tracker Tokens**, also called **Proof of Donation tokens**, is a token protocol for trustless tokens whhich are distributed to donors to certain projects. It allows users to allocate funds for donations and vote to which beneficiary they will be spent. It has similarities with an investment community.
 
 # Abstract
 
@@ -89,7 +89,7 @@ At this phase the token holders (see "Who can vote") are voting for the Proposer
 
 ### 3. Initial Slot Allocation
 
-People who want to participate in the token distribution process of a Proposer (*Potential Donors*) must initially move the funds they wish to donate with a *marked* transaction to a *Donation Address*. This is called **Signalling**. A donation address can be used **only once per phase** for each Proposal (once in the initial and once in the final slot allocation phase), and always the **first transaction counts**.
+People who want to participate in the token distribution process of a Proposer (*Potential Donors*) must initially move the funds they wish to donate with a *marked* transaction to a *Donation Address*. This is called **Signalling**. A donation address can be used **only once per phase** for each Proposal (once in the initial and once in the final slot allocation phase).
 
 (Note: The Donors and the Voters informal signalling of interest can and should occur before the Selection Vote (e.g. on forums), but doesn't need to involve on-chain transactions). 
 
@@ -106,6 +106,8 @@ Slots are distributed in four rounds. The Slot is assigned to a Potential Donor 
 * **Round 4**: If there are still unclaimed slots left, Round 4 opens to all interested Potential Donors again. It is a first-come-first-serve round of two phases:
   * Pḧase 1: The interested Potential Donors signal the funds they want to donate, transferring them with a marked transaction to a Donation Address until a deadline.
   * Phase 2: The first Potential Donors whose transaction was included in a block, can claim a slot creating the Donation Contract, until the slots are full. If one slot isn't filled, its tokens are assigned to the next donor who has signalled.
+
+**Note:** If there are conflicting transactions of the same type and same donor address in the same round, then the priority is: the highest priority is for a transaction spending funds from a transaction of the same donation "chain" (called Donation State in the protocol) and if no transaction of this kind exists, then the first valid transaction of the correct type counts (sorted by block height and position inside the block).
 
 ### 4. Working period and Proposal Modification
 
