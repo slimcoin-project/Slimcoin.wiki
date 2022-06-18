@@ -30,7 +30,8 @@ We will use the following names for the entities in this token.
 * **Proposer**: The address/key from a project which wants to be funded by the PoD mechanism.
 * **Donor**: Donors are addresses/keys belonging to people who have donated to a specific Proposer via the PoD mechanism.
 * **Potential Donor**: Potential Donors are addresses/keys belonging to people who have set up a *Donation Address*.
-* **Donation Address**: An address created by Potential Donors containing the funds they want to spend to a Proposer.
+* **Donor Address**: An address created by Potential Donors containing the funds they want to spend to a Proposer.
+* **Donation State**: The whole transaction chain which leads to a single donation, containing a Signalling or Reserve transaction, a Locking Transaction or Donation Contract (in the first 4 rounds) and a Donation Release Transaction.
 * **Token Distribution**: A regular event where a number of Token Units, defined by the Deck Issuer in the initial rules, is being distributed to the Donors of the Proposer's projects voted positively in the last Distribution Period.
 * **Distribution Period**: A fixed interval of blocks, defined by the Deck Issuer in the initial rules, where one Token Distribution takes place. Also called **epoch**.
 * **Special Distribution Period**: The first Distribution Periods, where holders of another token can also vote.
@@ -38,6 +39,8 @@ We will use the following names for the entities in this token.
 * **Slot Allocation Period**: A fixed interval of blocks, defined by the Proposer, which corresponds to the length of each round in the Slot allocation.
 * **Signalling Transaction**: A special marked transaction carried out to signal interest to donate a freely chosable amount of coins. These transactions have to be carried out before the donation occurs.
 * **Donation Contract**: A time-locked Contract which incentives the Donor to really fulfill his signalled donations. The Potential Donor locks the amount he wants to donate until the end of the distribution period via [CheckLockTimeVerify](https://bitcoinmagazine.com/articles/checklocktimeverify-or-how-a-time-lock-patch-will-boost-bitcoin-s-potential-1446658530). The donation is released in the final period. The reason for the Donation Contract is to ensure that the funds stay reserved for the donation with the highest degree of commitment possible, which shows the Proposer there are real funds potentially ready to cover his work.
+* **Locking Transaction**: A transaction containing a Donation Contract.
+* **Donation Release Transaction**: A transaction which "releases" a donation to the Proposer. Can unlock a Locking Transaction / Donation Contract or be directly transferred as a Direct Donation Transaction.
 * **Direct Donation Transaction**: The Donors participating in the Final Slot Allocation Round will be donating directly with a standard (but *marked*) transaction, as in the final round the Donation Contract isn't necessary.
 * **Reserve Transaction**: If the slot a Donor received is smaller than the signalled funds and the Donor locks (initial phase) the slot amount with a Donation Contract or donates it with a Direct Donation Transaction (final phase), the remaining funds coming from the Signalling Transaction are considered for the next round if this round is a round with priority for earlier donors (round 2, 3, 5 and 6). The Donation Contract (locking transaction) or the Direct Donation Transaction, for this purpose, are treated like Signalling Transactions; they are called reserve transactions. Any Locking/Donation transaction in these rounds which locks/donates at least 95% of the signalled funds is considered a Reserve Transaction.
 
