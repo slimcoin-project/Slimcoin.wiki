@@ -28,6 +28,8 @@ Tonia owns Tokens (PeerAssets cards) and wants to exchange them for coins with C
 
 Tonia creates a CardOffer: She locks the cards she wants to trade until a block X in the future, so that during this period they can only transferred to Colin's address. This is a special CardTransfer transaction using the new card properties *locktime* (value: block X) and *lock_address* (value: Colin's address).
 
+The default behaviour is that Tonia will lock the tokens on the same address they originated. However, Tonia can also move her coins between addresses with this step. The coins will be locked on the address which is defined as the *receiver* of this CardTransfer.
+
 ## Step 2: Creation of the Exchange Transaction
 
 Tonia now asks Colin to tell her which UTXO she should include into the exchange transaction to provide the coins he will sell. This is not dangerous for Colin, as he does *not* sign the UTXO in this step, so Tonia cannot spend it.
