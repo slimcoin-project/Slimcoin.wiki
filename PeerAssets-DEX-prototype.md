@@ -26,7 +26,7 @@ Tonia owns Tokens (PeerAssets cards) and wants to exchange them for coins with C
 
 ## Step 1: Card Offer
 
-Tonia creates a CardOffer: She locks the cards she wants to trade until a block X in the future, so that during this period they can only transferred to Colin's address. This is a special CardTransfer transaction using the new card properties *locktime* (value: block X) and *lock_address* (value: Colin's address).
+Tonia creates a CardOffer: She locks the cards she wants to trade until a block X in the future, so that during this period they can only transferred to Colin's address. This is a special CardTransfer transaction using the new card properties *locktime* (value: block X), *lockhash* (value: hash of the public key corresponding to Colin's address) and *lockhash_type* (value: type of the address or hash, the default value corresponds to a P2PKH address).
 
 The default behaviour is that Tonia will lock the tokens on the same address they originated. However, Tonia can also move her tokens between addresses with this step. The tokens will be locked on the address which is defined as the *receiver* of this CardTransfer.
 
@@ -87,22 +87,22 @@ Of course an 51% attack should be prevented by the coin's consensus, and the las
 
 # Code changes
 
-The main changes to the core PeerAssets code are two new properties of the CardTransfer class: *locktime* and *lock_address*, and a rework of the *DeckState* class.
+The main changes to the core PeerAssets code are three new properties of the CardTransfer class: *locktime*, *lockhash* and *lockhash_type*, and a rework of the *DeckState* class.
 
 ### Card property *locktime*
 
 Indicates a block height. The whole amount moved in the CardTransfer (regardless of the destination address(es)) will be locked until this block height.
 
-*locktime* can be used without *lock_address* for other use cases besides the DEX, a possible use case is of parents wanting to allow access of tokens to their child at a specific age. The use cases are similar to Bitcoin Script's CheckLockTimeVerify.
+*locktime* can be used without *lockhash* for other use cases besides the DEX, a possible use case is of parents wanting to allow access of tokens to their child at a specific age. The use cases are similar to Bitcoin Script's CheckLockTimeVerify.
 
-### Card property *lock address*
+### Card property *lockhash*
 
-If used together with *locktime*, then the locked amount of cards can be used for CardTransfers to the lock_address. Cannot be used without locktime, being ignored in this case.
+If used together with *locktime*, then the locked amount of cards can be used for CardTransfers to any user which can fulfill the conditions. In the DEX use case, it's the *address* corresponding to a hash of a public key. There can be possibly use cases without locktime, but this is currently not supported.
 
 ### DeckState changes
 
-* new property *DeckState.locks*, a dictionary showing all locked card amounts by address and expiration of locktime
-* in *DeckState._process()*, anytime a CardTransfer with a locktime is detected, the locktime and sender is added to DeckState.locks. If also lock_address is detected, it is added too.
-* when *DeckState._process()* detects a CardTransfer, it checks if a lock is active for that address. If the value of the CardTransfer is higher than the "free" (unlocked) coins owned by the address, the CardTransfer becomes invalid (it will not even be partly carried out). The only exception is when a *lock_address* was defined an the CardTransfer goes to this address, then it's valid. (If a CardTransfer violates this rule, it is invalid even if it also transfers some coins to a lock_address.). [note3]
+* new property *DeckState.locks*, a dictionary showing all locked card amounts by hash/address and expiration of locktime
+* in *DeckState._process()*, anytime a CardTransfer with a locktime is detected, the locktime and sender is added to DeckState.locks. If also lockhash and lockhash_type are detected, these properties are added too.
+* when *DeckState._process()* detects a CardTransfer, it checks if a lock is active for that address. If the value of the CardTransfer is higher than the "free" (unlocked) coins owned by the address, the CardTransfer becomes invalid (it will not even be partly carried out). The only exception is when a *lockhash* was defined and the CardTransfer goes to the address corresponding to this hash, then it's valid. (If a CardTransfer violates this rule, it is invalid even if it also transfers some cards to the address corresponding to the lockhash.). [note3]
 
-[note3] If there are multiple locks from an address to a lock_address, it isn't necessary to unlock all locks with a separate transaction. Is possible to unlock them in one single transaction.
+[note3] If there are multiple locks from an address to a lockhash, it isn't necessary to unlock all locks with a separate transaction. It is possible to unlock them in one single transaction.
