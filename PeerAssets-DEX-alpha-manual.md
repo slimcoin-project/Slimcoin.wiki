@@ -1,6 +1,6 @@
 # DEX instructions
 
-Make sure you have updated **pypeerassets** to the last **locktime** branch and **pacli** to the last **dex** branch.
+Make sure you have updated **pypeerassets** to the last update of the **locktime** branch and **pacli** to the last update of the **dex** branch.
 
 # Steps as a token seller (you sell tokens, buying coins)
 
@@ -79,7 +79,7 @@ You can see the valid locks and locktimes with the following command:
 
     pacli dex show_locks $DECKID
 
-If everything is correct, then you should an entry with the **token seller's address**, followed by the **locktime** (block height) you negotiated and **your address**.
+If everything is correct, then you should see an entry with the **token seller's address**, followed by the **locktime** (block height) you negotiated and **your address**.
 
 The token seller should in short send you now the TXHEX, a hexadecimal version of the raw transaction they signed with their keys. It has now to be signed by you.
 
