@@ -1,6 +1,6 @@
 # DEX instructions
 
-Make sure you have updated **pypeerassets** to the last update of the **locktime** branch and **pacli** to the last update of the **dex** branch.
+Make sure you have updated **pypeerassets** to the last update of the **locktime** branch (before updating, type in `git checkout locktime`) and **pacli** to the last update of the **dex** branch (type `git checkout dex`).
 
 # Steps as a token seller (you sell tokens, buying coins)
 
