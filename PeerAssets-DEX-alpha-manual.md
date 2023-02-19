@@ -62,16 +62,22 @@ Once it confirms - congratulations, the exchange was successful.
 
 # Steps as a token buyer (you buy tokens, selling coins)
 
-## 1. Submitting the data to the token seller
+## 1. Selecting coins to exchange
 
-You need first to transmit the following data to the token buyer:
+You need first to select an **UTXO** or **unspent output** containing the coins (or more) you pay for the tokens. You need the TXID and the output number.
 
-   1. An **UTXO** or **unspent output**. You need the TXID and the output number containing the coins (or more) you pay for the tokens. The best way for you to send the UTXO to you is in the format separated by a colon *TXID:OUTPUTNUMBER*, for example: *ca75d9deb71f4d7ec8f5791a33fdcc87f14fcf8a061947a634efb092696cabc3:3* because this is the format it will be taken by pacli.
-   2. The **address** the exchange partner wants you to send the tokens.
-   3. Negotiate the **token amount** ($TOKEN_AMOUNT below) you'll sell, the **coin amount** ($COIN_AMOUNT) you'll buy in exchange, and the **locktime** you want to use. The locktime is a block height until which the coins will be locked. For small amounts, 10-20 blocks from the current block are enough, for big amounts about 100 from the current block will get you almost 100% safety.
+The **select_coins** command in Pacli helps you with that task.
 
+$AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address.
 
-## 2. Confirm CardLock and wait for the TXHEX data
+## 2. Transmitting data to your exchange partner
+
+You now need to communicate with your exchange partner and send them the following items:
+   1. The **unspent output** you selected in step 1 (in the format $TXID:$OUTPUTNUMBER, for example: *ca75d9deb71f4d7ec8f5791a33fdcc87f14fcf8a061947a634efb092696cabc3:3*)
+   2. The **address** you want the exchange partner to send the tokens.
+   3. Negotiate the **token amount** ($TOKEN_AMOUNT below) you'll buy, the **coin amount** ($COIN_AMOUNT) you'll sell in exchange, and the **locktime** you want to use. The locktime is a block height until which the coins will be locked. For small amounts, 10-20 blocks from the current block are enough, for big amounts about 100 from the current block will get you almost 100% safety.
+
+## 3. Confirm CardLock and wait for the TXHEX data
 
 The token seller will now have to create a CardLock transaction to confirm the offer. This transaction ensures the token seller can't double spend funds, so **make sure it was confirmed correctly**.
 
@@ -85,7 +91,7 @@ The token seller should in short send you now the TXHEX, a hexadecimal version o
 
 **Important:** If the token seller waits sending the TXHEX until close to the locktime, then it's possible they want to trick you into creating the transaction after the locktime, when they can simply double-spend funds. So **if you think your transaction won't get included in the blocks before the locktime ends, don't proceed!**
 
-## 3. Submit exchange transaction
+## 4. Submit exchange transaction
 
 With the following command you finalize the exchange transaction, the TXHEX being the data you got from the seller:
 
