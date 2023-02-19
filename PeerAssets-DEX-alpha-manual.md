@@ -18,7 +18,7 @@ Note to step 1: The current version only accepts **p2pkh** outputs, which is the
 
 ## 2. Creating the CardLock
 
-    pacli address set_main $TOKENSELLER_LABEL
+    pacli address set_main $TOKENSELLER_ADDRESS_LABEL
 
     pacli dex create_offer $DECKID $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
 
@@ -68,7 +68,9 @@ You need first to select an **UTXO** or **unspent output** containing the coins 
 
 The **select_coins** command in Pacli helps you with that task.
 
-$AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address.
+    pacli dex select_coins $AMOUNT
+
+$AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
 
 ## 2. Transmitting data to your exchange partner
 
