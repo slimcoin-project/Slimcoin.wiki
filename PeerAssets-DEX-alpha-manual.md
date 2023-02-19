@@ -70,7 +70,7 @@ The **select_coins** command in Pacli helps you with that task.
 
     pacli dex select_coins $AMOUNT
 
-$AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
+$AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address which cointain that amount or more. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
 
 ## 2. Transmitting data to your exchange partner
 
