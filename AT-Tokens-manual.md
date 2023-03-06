@@ -1,3 +1,5 @@
+This is a short manual for the alpha and beta versions of the **address-tracking (AT) Token**, which can be used as **Proof of Burn token**. 
+
 # Installation instructions
 
 Clone the following repos from Github:
@@ -58,38 +60,52 @@ All users have to initialize the deck. This step is needed to ensure your wallet
 
 To be able to issue valid tokens, you must transact some coins to the tracked address. We will call this transaction **donation transaction**, even if it may not be a donation in some cases. Save the transaction ID (txid), we will need them in Step 3.
 
-**IMPORTANT 1**: Take into account that the Core-based clients will select an address from your wallet to make you donation. Thus, it's strongly recommended to use **Coin Control** for the donation so you make sure you select the address you want later use to issue your tokens.
+It is not recommended to transfer coins to the tracked address with the unmodified, simple native methods of your client. The reason is that your wallet contains multiple (dozens) of addresses, and Core-based clients will select the coins automatically from your wallet, and so you'll only see after the transaction which addresses could become credited.
 
-**IMPORTANT 2**: Currently, for simplicity reasons, it is required that donation transactions must have a **single input**. That means: You should use Coin Control and select an input for the donation which contains more coins than the amount yo want to spend. (Reason: It would require additional resource usage to check donation transactions with more than one input.) **note: this is to be changed probably: you can have multiple inputs, and the address of the input(s) with most coins spent in the transaction will be fully credited.**
+Thus it's recommended to use one of those two methods:
 
-### Step 2: Import address into PACLI
+1) Pacli.
 
-If you are the deck issuer and have used the same address for the donation transaction, then you may be able to skip this step. In most cases, however, you will have to import the address into PACLI.
+This is by far the preferred method, at least if working on the command line. The pacli commands are optimized for simplicity and can be extended by the PeerAssets team to cover most use cases, without intervention of the core coin client developers. In addition, you can assign labels to addresses, so once your donation is confirmed you can proceed seamlessly to the coin issuance step.
 
-* First, export the private key of the address with your cryptocurrency client which manages the wallet containing the address you donated from. Usually, the command is **dumpprivkey** and it will give you a key in the so-called WIF format. 
-* Second, import the private key into PACLI and assign it an ID:
+The command to create a donation transaction is the following:
 
-      pacli new_privkey --wif --key KEY --keyid KEY_ID
+    pacli at create_tx TRACKED_ADDRESS AMOUNT [--sign --send]
 
-  * KEY - key you exported from your wallet, in WIF format
-  * KEY_ID - name for the key under which it will be stored by PACLI in the keyring of your operating system.
+Parameters:
 
-* Third, make the new privkey the main one:
+   * AMOUNT: amount to donate/transfer/burn
+   * TRACKED_ADDRESS: address where to send the coins (Note: this parameter will be replaced by the DECK ID).
 
-      pacli set_main KEY_ID [ --backup BACKUP_ID | --force ]
+Optional:
 
-   * KEY_ID has to be the same ID used in the previous step.
-   * BACKUP_ID will store the current main PACLI key in a different location. If you don't need that (e.g. if you already stored the main key in another location), use --force instead.
+   * --tx_fee: Specify a transaction fee (default: 0.01)
+   * --change_address: Specify a different change address. This is recommended for privacy reasons.
+   * --input_address: You can specify a different address of your wallet to get the tokens credited there. Not really recommended besides from some special cases, better create a new address in pacli and change to it via set_main.
 
-### Step 3: Issuing the cards
+2) Coin control.
 
-After the donation transaction has been confirmed, you can create a so called "card issue" transaction with the exact number of cards you're permitted to create. This number is calculated by the following simple formula: **coins_transacted * multiplier**. You can see the multiplier in the column asset_specific_data of the deck, where it is the last number shown.
+If you prefer using a graphical client, Coin control is the method of choice. Select the coin you want to use from the **Coins** tab.
+
+(next paragraph is open for discussion!)
+
+**IMPORTANT**: Currently, for simplicity reasons, it is required that all coins which are spent in a donation transaction come from the same address. This is only guaranteed if you use the pacli/coin control methods.
+
+It is not trivial to credit coins to multiple addresses used for this donation/burn/investment. A solution is currently discussed.
+
+### Step 2: Issuing the cards
+
+After the donation transaction has been confirmed, you can create a so called "card issue" transaction with the exact number of cards you're permitted to create. This number is calculated by the following simple formula: **coins_transacted * multiplier** (the coins_transacted are those which effectively reach the tracked address, the change is subtracted from it!).
+
+You can see the multiplier with the following command:
+
+    pacli deck at_info DECK_ID
 
 It's not possible to assign AT tokens automatically "by the blockchain" when you donated, because the transactions need your signature. You can, however, issue tokens from the moment on your donation transaction gets a single confirmation, and need no approval from another party (e.g. the deck issuer).
 
-The **card at_issue** command takes care of most details when issuing AT tokens.
+The **card claim_at_tokens** command takes care of most details when issuing AT tokens.
 
-    pacli card at_issue DECK_ID TX_ID [ --amount [AMOUNT] --receiver [RECEIVER] --locktime LOCKTIME ][--verify][--sign][--send]
+    pacli card claim_at_tokens DECK_ID TX_ID [ --amount [AMOUNT] --receiver [RECEIVER] --locktime LOCKTIME ][--verify][--sign][--send]
 
 * DECK_ID - ID of the deck of the token.
 * TX_ID - The transaction id of the donation transaction.
@@ -106,16 +122,16 @@ Optional:
 
 The most simple case is when you want to issue all cards to yourself (the same address you donated from). In this case, you only need to provide the DECK_ID and the TX_ID. This is always recommended, because then the software takes care of the exact amount and the multiplier.
 
-In the case you want to distribute the cards to a different address or to several receivers, you can do so. But take care of two things:
-* Both the AMOUNT parameter and the RECEIVER parameters are lists. Their number of items must be the same, because each amount item corresponds to an receiver item (Example: --amount [AMOUNT_FOR_RECEIVER1, AMOUNT_FOR_RECEIVER2] --receiver [RECEIVER1_ADDRESS, RECEIVER2_ADDRESS]
-* The amounts must sum exactly *the amount you donated multiplied by the multiplier of the deck*. Otherwise, PACLI will throw an error (and your issuing transaction would be invalid, so you lose the transaction fees). 
+In the case you want to distribute the cards to a different address or to several receivers, you can do so with the optional --amount argument. But take care of two things:
+* Both the AMOUNT parameter and the RECEIVER parameters are lists. Their number of items must be the same, because each amount item corresponds to an receiver item (Example: --amount [AMOUNT_RECEIVER1, AMOUNT_RECEIVER2] --receiver [RECEIVER1_ADDRESS, RECEIVER2_ADDRESS]
+* The amounts must sum exactly *the amount you donated multiplied by the multiplier of the deck*. Otherwise, PACLI will throw an error (and your issuing transaction would be invalid and not credit you any coins, so you lose the transaction fees). 
 
-Like with deck at_issue, you must use the --sign and --send parameters to effectively send the transaction and include it into the blockchain.
+Like with the *deck at_issue* command, you must use the --sign and --send parameters to effectively send the transaction and include it into the blockchain.
 
 ### Testing the issuance
 
-To test if everything went well, type:
+To test if everything went well, once your transaction has one confirmation, type:
 
-    pacli deck balances DECKID
+    pacli card balances DECKID
 
-If everything went well, you should see your address into the list with the assigned number of tokens.
+If everything went well (only if the transaction was confirmed!), you should see your address into the list with the assigned number of tokens.
