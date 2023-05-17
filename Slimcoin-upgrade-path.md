@@ -13,4 +13,6 @@ The basic idea is to use **Peercoin 0.12** as a base.
 * Change Proof of Work and Proof of Stake parameters
 * Test processing of PoW and PoS blocks.
 * Add Proof of Burn and test processing of PoB blocks.
-* Enable mining and/or 
+* Test mining and fix possible problems.
+* Test PoS minting
+* Test PoB minting
