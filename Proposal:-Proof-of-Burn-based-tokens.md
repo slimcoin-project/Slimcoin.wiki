@@ -2,6 +2,8 @@ A **PoB-Based Token** is a special kind of asset on the Slimcoin blockchain that
 
 The rule for a PoB Based Token is: **every address owner who has burnt Slimcoins has the right to create the same quantity of a PoB-based token**.
 
+NOTE: As of 2023, this token has been implemented in PeerAssets and is currently being tested.
+
 # Implementation
 
 PoB-based tokens can be implemented with a modified version of [PeerAssets](https://github.com/PeerAssets).
@@ -37,3 +39,5 @@ A possible hybrid Proof of Donation concept can use a token that tracks:
 * coins sent to a donation address
 
 This token can be used to vote for proposals for donations (See also "Shareholder Voting" at the [PeerAssets site](https://github.com/PeerAssets/WhitePaper) ).
+
+NOTE: This hybrid token was also implemented in 2023, but PoB is only being considered in an initial phase until there is distribution due to PoD.
