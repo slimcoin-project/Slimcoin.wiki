@@ -21,6 +21,14 @@ The basic idea is to use **Peercoin 0.12** as a base, and modifying it gradually
 
 # Note about protocol breaking changes
 
-Reverting the changes does not mean reverting the commit associated with it. Instead, all really protocol breaking changes contain a timestamp where a new "protocol version" is activated (an example variable is nProtocolV06SwitchTime in kernel.cpp). This can be hardforks (updates completely incompatible with old code and/or relaxing of existing rules, old clients will fork away) or softforks (tightening of existing rules, i.e. old clients may produce incompatible transactions but won't fork away simply checking the blockchain).
+Reverting the changes does not mean reverting the commit associated with it. Instead, the commit has to be revised and it has to be analysed what it changes concretely.
 
-When reviewing each of these changes it is necessary to ensure the new protocol version doesn't get activated on SLM (they may be activated in the future but not in the first version after the code upgrade). This means, one has to make sure the block height associated with the version isn't reached. (I'm not sure if setting the block height to 0 is the correct way to do this, or it has to be commented out, or set to an extremely high value.)
+Protocol breaking changes can occur in two forms: hardforks (updates completely incompatible with old code and/or relaxing of existing rules, old clients will fork away) or softforks (tightening of existing rules, i.e. old clients may produce incompatible transactions but won't fork away simply checking the blockchain).
+
+For compatibility it has to be made sure neither hardforks nor softforks get activated. Even softforks can enable functionality in updated clients not supported by older ones (e.g. Segwit transactions, Taproot scripts), and thus old clients would fork away if they try to mine blocks not containing the new functionality.
+
+Some of the protocol breaking changes, particularly the hardforks concerning the PoS algorithm (which is different in SLM anyway), contain a timestamp where a new "protocol version" is activated (an example variable is nProtocolV06SwitchTime in kernel.cpp). 
+
+When reviewing each of these changes it is necessary to ensure the new protocol version doesn't get activated on SLM (they may be activated in the future but not in the first version after the code upgrade). This means, one has to make sure the timestamp associated with the version isn't reached. 
+
+NOTE: The old Slimcoin code also has the protocol switches in kernel.cpp (nProtocolXXSwitchTime, with XX being 03, 04 and 05). It seems SLM is currently using protocol v03, and two more protocol switches (04 and 05) were set to UNIX timestamps far in the future. Thus when updating kernel.cpp the same strategy can be used: simply choose an Unix timestamp so far in the future it will never be reached.
