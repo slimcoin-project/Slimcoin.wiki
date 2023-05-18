@@ -2,7 +2,7 @@
 
 This document presents a proposal for an upgrade of Slimcoin to modern code.
 
-The basic idea is to use **Peercoin 0.12** as a base. 
+The basic idea is to use **Peercoin 0.12** as a base, and modifying it gradually until it becomes compatible 1) reading the SLM blockchain and 2) creating blocks.
 
 # Basic steps
 
