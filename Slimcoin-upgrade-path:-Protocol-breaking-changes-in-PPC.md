@@ -10,7 +10,7 @@ NOTE: as there are lots of commits, some links to points in PPC's commit history
 
 # Important additional change
 
-MIN_PEER_PROTO_VERSION in version.h has to be reverted to 209. This is the value the comparable variable MIN_PROTO_VERSION has in Slimcoin. This variable sets a minimum version for peers to connect to.
+MIN_PEER_PROTO_VERSION in version.h has to be reverted to the value 209. This is the value the comparable variable MIN_PROTO_VERSION has in the old Slimcoin code. This variable sets a minimum version for peers to connect to.
 
 # Breaking and partly breaking changes in Versions
 
