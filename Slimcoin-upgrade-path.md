@@ -21,6 +21,10 @@ The basic idea is to use **Peercoin 0.12** as a base, and modifying it gradually
 
 There is a document where some of the parameter changes needed for steps 1,4,5 and 7 were detailed by an earlier developer (TODO: upload and link to it)
 
+# List of protocol breaking and other important changes
+
+See [this wiki sub-page](https://github.com/slimcoin-project/Slimcoin/wiki/Slimcoin-upgrade-path:-Protocol-breaking-changes-in-PPC) for a list of protocol breaking changes and important policy/other updates. Most of these changes are assigned to a protocol version, so they will be ignored if simply the ProtocolSwitchTime variable is adjusted (see below). Some have to be reverted manually.
+
 # Note about protocol breaking changes
 
 Reverting the changes does not mean reverting the commit associated with it. Instead, the commit has to be revised and it has to be analysed what it changes concretely.
