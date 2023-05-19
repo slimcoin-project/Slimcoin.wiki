@@ -1,4 +1,4 @@
-This lists protocol breaking changes of Peercoin since version 0.5, which is the last one compatible with Slimcoin. It is part of the [Slimcoin Upgrade Path]().
+This lists protocol breaking changes of Peercoin since version 0.5, which is the last one compatible with Slimcoin. It is part of the [Slimcoin Upgrade Path](https://github.com/slimcoin-project/Slimcoin/wiki/Slimcoin-upgrade-path).
 
 Most of these changes are assigned to a protocol version, so it's probably enough to simply push the protocol activation switch time (e.g. ProtocolV07SwitchTime) into the future. This is however not always the case, a few smaller changes which may break the compatibility are not assigned to such a version and must thus be probably manually reverted.
 
