@@ -256,9 +256,26 @@ Explanation is here: https://bitcoin.stackexchange.com/questions/57121/new-param
 
 (see also pull request: https://github.com/peercoin/peercoin/pull/690)
 
-# Policy rules and other non-breaking (but important) changes
+# Changed policy rules
 
-**Policy rules** are rules set by each node to determine which transactions are considered "standard" and will be relayed to other nodes. Some of the listed changes below change the default policy, so they may have big implications in which transactions get accepted or not. It is perhaps better to revert these changes, to ensure all clients have the same default values until these changes are discussed.
+**Policy rules** are rules set by each node to determine which transactions are considered "standard" and will be relayed to other nodes. The listed changes below change the default policy, so they may have big implications in which transactions get accepted or not. It is perhaps better to revert these changes, to ensure all clients have the same default values until these changes are discussed.
+
+## Version 0.9
+
+### fix max OP_RETURN relay size (policy change)
+
+ * Commit: https://github.com/peercoin/peercoin/commit/acec3523b91bfe58f1a20df4a399191dc1483a22
+
+## 0.12 minor versions:
+
+### RFC 27
+
+rfc-27 witness script size rule (a maximum script size for witness is set, probably anti-spam rule). This anyway seems to affect only Segwit transactions so it won't be enabled until nBTC16BIPsSwitchTime is reached.
+
+ * RFC: https://github.com/peercoin/rfcs/blob/master/text/0027-max-witness-size-policy/0027-max-witness-size-policy.md
+ * Commit: https://github.com/peercoin/peercoin/commit/f321f6ad0e29b76e6b506bc01c17b75672e73d4e
+
+# Other non-breaking (but important) changes
 
 Other changes are included in the list which also may have significant side effects. Probably they won't have to be reverted though.
 
@@ -287,12 +304,6 @@ HD wallet support (BIP 32)
 ### prevent dust outputs for change
 
  * Commit: https://github.com/peercoin/peercoin/commit/0788f17c2b50275c4b454c54bfa5fac52487f808
-
-## Version 0.9
-
-### fix max OP_RETURN relay size (policy change)
-
- * Commit: https://github.com/peercoin/peercoin/commit/acec3523b91bfe58f1a20df4a399191dc1483a22
 
 ## Version 0.10 (rebase to BTC 0.20):
 
@@ -331,13 +342,6 @@ HD wallet support (BIP 32)
  * Related: https://github.com/peercoin/peercoin/commit/f07f322f60e0875fe0b18c4ce44dfa19276298b8
 
 ## 0.12 minor versions:
-
-### RFC 27
-
-rfc-27 witness script size rule (a maximum script size for witness is set, probably anti-spam rule). This anyway seems to affect only Segwit transactions so it won't be enabled until nBTC16BIPsSwitchTime is reached.
-
- * RFC: https://github.com/peercoin/rfcs/blob/master/text/0027-max-witness-size-policy/0027-max-witness-size-policy.md
- * Commit: https://github.com/peercoin/peercoin/commit/f321f6ad0e29b76e6b506bc01c17b75672e73d4e
 
 ### RFC 23
 
