@@ -2,6 +2,10 @@ This lists protocol breaking changes of Peercoin since version 0.5, which is the
 
 Most of these changes are assigned to a protocol version, so it's probably enough to simply push the protocol activation switch time (e.g. ProtocolV07SwitchTime) into the future. This is however not always the case, a few smaller changes which may break the compatibility are not assigned to such a version and must thus be probably manually reverted.
 
+It is not guaranteed that the list is complete, there may still be incompatibilities. See also the [list of probably not-breaking but important changes](https://github.com/slimcoin-project/Slimcoin/wiki/Slimcoin-upgrade-path%3A-Protocol-breaking-changes-in-PPC/#policy-rules-and-other-non-breaking-but-important-changes). However these seem to be the most important changes.
+
+(List may still see updates! May 19/23)
+
 # Important additional change
 
 MIN_PEER_PROTO_VERSION in version.h has to be reverted to 209. This is the value the comparable variable MIN_PROTO_VERSION has in Slimcoin. This variable sets a minimum version for peers to connect to.
