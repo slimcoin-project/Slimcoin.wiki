@@ -6,6 +6,8 @@ It is not guaranteed that the list is complete, there may still be incompatibili
 
 (List may still see updates! May 19/23)
 
+NOTE: as there are lots of commits, some links to points in PPC's commit history are included, in particular before the big rebasings (to BTC 0.8, 0.16, 0.20 and 0.23).
+
 # Important additional change
 
 MIN_PEER_PROTO_VERSION in version.h has to be reverted to 209. This is the value the comparable variable MIN_PROTO_VERSION has in Slimcoin. This variable sets a minimum version for peers to connect to.
