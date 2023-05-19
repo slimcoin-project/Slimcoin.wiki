@@ -258,6 +258,10 @@ Explanation is here: https://bitcoin.stackexchange.com/questions/57121/new-param
 
 # Policy rules and other non-breaking (but important) changes
 
+**Policy rules** are rules set by each node to determine which transactions are considered "standard" and will be relayed to other nodes. Some of the listed changes below change the default policy, so they may have big implications in which transactions get accepted or not. It is perhaps better to revert these changes, to ensure all clients have the same default values until these changes are discussed.
+
+Other changes are included in the list which also may have significant side effects. Probably they won't have to be reverted though.
+
 ## Version 0.6
 
 ### Optionally disable checkpoints
