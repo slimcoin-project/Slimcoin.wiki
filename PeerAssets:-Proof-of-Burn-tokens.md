@@ -4,6 +4,8 @@ The rule for a PoB Based Token is: **every address owner who has burnt Slimcoins
 
 As of 2023, this token has been implemented in PeerAssets with the [Address-Tracker Token]() technology and is currently being tested.
 
+(Note: This is not a full spec, still WIP.)
+
 # Implementation
 
 PoB-based tokens can be implemented with a modified version of [PeerAssets](https://github.com/PeerAssets).
