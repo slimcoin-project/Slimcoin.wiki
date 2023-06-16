@@ -26,13 +26,17 @@ And to retrieve the values for all stored objects of category, type:
 To store and retrieve deck IDs:
 
 `pacli tools store_deck LABEL DECK_ID`
+
 `pacli tools show_deck LABEL`
+
 `pacli tools show_stored_decks`
 
 To store and retrieve proposal IDs:
 
 `pacli tools store_proposal LABEL PROPOSAL_ID`
+
 `pacli tools show_proposal LABEL`
+
 `pacli tools show_stored_proposals`
 
 Note: You will always store the complete ID of the deck or proposal, which is the transaction ID that created the deck or proposal.
@@ -46,7 +50,9 @@ In DEX operations, after the exchange modalities have been exchanged, the *excha
 The TXHEX parameter is the whole partly signed transaction in HEX format, as it is printed out by the DEX command `new_exchange`. It is generally more than 200 characters long, so it's easy to not confuse it with the transaction ID.
 
 `pacli tools store_transaction LABEL TXHEX`
+
 `pacli tools show_transaction LABEL`
+
 `pacli tools show_stored_transactions`
 
 If the transaction is fully signed, you can also use the TXID as a label, which will be extracted automatically. Fully signed transactions are normally be stored in the wallet once they are sent. But if a transaction is meant to be private at first, then this feature may be useful. Retrieve the TX simply with show_transaction, using the TXID as the label.
@@ -54,6 +60,7 @@ If the transaction is fully signed, you can also use the TXID as a label, which 
 Warning: If you use this with a partly signed transaction like the DEX example mentioned above, the TXID you get will not be the final TXID! For this reason it is strongly discouraged to use this command for partly or not signed transactions.
 
 `pacli tools store_tx_by_txid TXHEX`
+
 `pacli tools show_transaction TXID`
 
 ### Addresses
@@ -61,7 +68,9 @@ Warning: If you use this with a partly signed transaction like the DEX example m
 Storing addresses with the extended tools provides some advantages compared to the usage of the extended keystore which uses the keyring of the operating system. Above all, Windows users will be able to list all stored addresses with their balance. Additionally, address retrieval is faster, and does not expose sensible information like private keys because only the address is stored.
 
 `pacli tools store_address LABEL ADDRESS`
+
 `pacli tools show_address LABEL`
+
 `pacli tools show_stored_addresses`
 
 To see which label an address has been assigned this command can be used:
@@ -71,6 +80,7 @@ To see which label an address has been assigned this command can be used:
 Additionally there are some more commands to store the addresses in the keyring also in the config file:
 
 `pacli tools store_addresses_from_keyring`
+
 `pacli tools store_address_from_keyring LABEL`
 
 ## Checkpoints and re-org tests
@@ -80,7 +90,9 @@ Checkpoints are block hashes of a certain height of the blockchain. They allow t
 Each time a PoD token or DEX transaction has been conducted with pacli, a checkpoint is automatically saved, and it is checked if the last checkpoint is still valid. You can do these steps however also manually:
 
 `pacli tools store_checkpoint HEIGHT`
+
 `pacli tools show_checkpoint HEIGHT`
+
 `pacli tools show_stored_checkpoints`
 
 A manual re-org check can also been conducted at any time:
