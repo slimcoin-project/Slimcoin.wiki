@@ -2,7 +2,7 @@ The **Pacli Extended Tools** are a collection of small tools and commands for Pa
 
 They allow to:
 
-* store and retrieve labels for decks, proposals, and addresses.
+* store and retrieve labels for decks, proposals, and addresses. These can be used as parameters for transactions (see "Labels" part below).
 * store checkpoints of the chain (block hashes of a specific height) and realize re-org tests
 
 For these purposes, Extended Tools use a JSON-based configuration file which allows to store a large variety of data types without needing a database.
@@ -20,6 +20,12 @@ To retrieve the value for the label, type:
 And to retrieve the values for all stored objects of category, type:
 
 `pacli tools show_stored_OBJECTCATEGORYs`
+
+Labels for **decks** and **proposals** which were stored with this method can be used in PoD/PoB tokens commands and transactions. Simply insert them in the command every time the full Deck ID / Proposal ID is required. An example:
+
+`pacli proposal list DECK`
+
+Here, the DECK parameter can be either the Deck ID or a label that was assigned to the deck before with the `pacli tools store_deck` command.
 
 ### Decks and proposals
 
