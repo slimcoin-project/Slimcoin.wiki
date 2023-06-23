@@ -52,13 +52,13 @@ ADDRESS is the address to be paid, and AMOUNT is the amount in card units. If yo
 
 #### Multiple payments
 
-This is the regular PeerAssets method to send freshly issued tokens to another addresses. You have to follow strictly the punctuation symbols.
+This is the regular PeerAssets method to send freshly issued tokens to another addresses. You have to follow strictly the punctuation symbols (in this case, the brackets are mandatory, not to mark optional command line arguments).
 
-`pacli pobtoken claim DECK TXID --receiver=\[ADDRESS1,\ ADDRESS2, ...] --amount=\[AMOUNT1,\ AMOUNT2]  [--sign --send]`
+`pacli pobtoken claim DECK TXID --receiver=\[ADDRESS1,\ ADDRESS2,\ ...\] --amount=\[AMOUNT1,\ AMOUNT2\]  --sign --send`
 
 For example, for 3 addresses, the syntax is:
 
-`pacli pobtoken claim DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"]  [--sign --send]`
+`pacli pobtoken claim DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"]  --sign --send`
 
 ADDRESS1, ADDRESS2, ... (up to the number of receivers you want) is the list of payment receivers, and AMOUNT1, AMOUNT2... the list of the amounts sent to each of then. AMOUNT1 will be sent to ADDRESS1, AMOUNT2 to ADDRESS2 and so on. The number of addresses and amounts must be equal or the transfer will fail.
 
