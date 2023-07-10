@@ -1,10 +1,10 @@
-**Note: This protocol is currently in ALPHA state; meaning that it will still probably change. In Q3 2022 it's planned to freeze features to advance to beta stage.**
+**Note: This protocol is currently (mid-2023) in BETA state; meaning that its specs and the transaction format have been stabilized.**
 
 
 ***
 
 
-**Donation Tracker Tokens**, also called **Proof of Donation tokens**, is a token protocol for trustless tokens whhich are distributed to donors to certain projects. It allows users to allocate funds for donations and vote to which beneficiary they will be spent. It has similarities with an investment community.
+**Decentralized Proof of Donation tokens** (**dPoD tokens**), is the underlying technology of a token protocol for trustlessly distributed tokens which are distributed to donors which fund projects. It allows users to allocate funds for donations and vote to which beneficiaries they will be spent. It has similarities with an investment community.
 
 # Abstract
 
