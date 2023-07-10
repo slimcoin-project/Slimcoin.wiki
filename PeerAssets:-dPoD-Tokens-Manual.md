@@ -123,9 +123,9 @@ Once everything is installed, the first thing you have to do is to create addres
 
 **NOTE:** This procedure exposes private keys! It is highly recommended to only use these commands on Testnets with "play money" until the software is more stable and was thoroughly tested also for security issues.
 
-### New procedure: pacli address fresh
+### Create new addresses (fresh command)
 
-For new addresses there is the new **fresh** command (the easiest way to create a new one):
+The easiest way to create and import a new address is the **fresh** command:
 
     pacli address fresh LABEL --show
 
@@ -141,7 +141,7 @@ Then import it into pacli with the following command (chose a LABEL you can easi
 
     pacli address new_privkey --key=PRIVATEKEY --wif --label=LABEL
 
-Set the new KEY_ID as your main key:
+Set the new label as your main key:
 
     pacli address set_main LABEL --backup=BACKUP_KEY
 
@@ -165,9 +165,9 @@ If you didn't create a label for the current address, use:
 
 ## Initialize deck
 
-Before you use the PoD tokens functions, each time you use a new PoD deck, you will need to initialize it:
+Before you use the dPoD tokens functions, each time you use a new doD deck, you will need to initialize it:
 
-    pacli deck dt_init DECK_ID
+    pacli podtoken init_deck DECK_ID
 
 This imports relevant addresses into your Slimcoin wallet: all [P2TH](https://github.com/peercoin/P2TH) addresses from the Proof of Donation Token deck and one from the Voting Token deck. **This step is important**, otherwise it's likely you get a lot of strange errors. It needs to be done only once per deck.
 
@@ -180,42 +180,52 @@ It is possible that you have to restart your Slimcoin client for these changes t
 
 You can create a new token with the following code:
 
-`pacli deck dt_spawn NAME DP_LENGTH DP_QUANTITY MIN_VOTE [ --sdp_periods PERIODS --sdp_deck DECK --number_of_decimals NUMBER_OF_DECIMALS --sign --send ]`
+`pacli podtoken deck_spawn NAME DP_LENGTH DP_REWARD MIN_VOTE [ --sdp_periods PERIODS --sdp_deck DECK --number_of_decimals NUMBER_OF_DECIMALS --sign --send ]`
 
 Mandatory:
 
 * NAME - name of the token
 * DP_LENGTH - length of the distribution period, in blocks.
-* DP_QUANTITY - number of tokens which can be issued each distribution period.
+* DP_REWARD - number of tokens which can be issued each distribution period.
 * MIN_VOTE - minimal percentage of the token holders who must vote positively for a Proposal. Can be 0.
 
 Optional:
 
 * PERIODS - Number of Special Distribution Periods.
 * DECK - Deck ID of the token whose holders are enabled to vote in the Special Distribution Periods.
-* NUMBER OF DECIMALS - the precision of the token in numbers of decimals (e.g. if the amount is 2, then the minimum token amount is 0.01).
+* NUMBER OF DECIMALS - the precision of the token in numbers of decimals (e.g. if this value is set to 2, then the minimum token amount is 0.01).
 
 --sign and --send are used to really create the transaction which creates the token. It is advisable to do first a "dry run" without these flags.
 
-NOTE: The absolute minimum for the distribution period (DP_LENGTH) is 26 blocks. Inside a distribution period, proposals need to "accommodate" 4 rounds of signalling/donation rounds (which last at least 2 blocks each, better more), one voting round (equivalent ot 4 signalling/donation rounds), a security period (at least 2 blocks) and, in the second round, a donation release period of at least 8 blocks.
+NOTE: The absolute minimum for the distribution period (DP_LENGTH) is 28 blocks. Inside a distribution period, proposals need to "accommodate" 4 signalling/donation rounds (at least 12 blocks in the first phase, 8 in the second one), one voting round (at least 8 blocks), two security period (at least 2 blocks each) and, in the second round, a donation release period of at least 8 blocks.
 
 ## Show decks and proposals
 
-`pacli deck dt_list`
+`pacli podtoken deck_list`
 
-lists all decks which are following the DT (i.e. Proof-of-Donation) protocol. Note that SDP Voting tokens will not be shown here, because they follow the regular PeerAssets protocol.
+lists all decks which are following the dPoD (decentralized Proof-of-Donation) protocol. Note that SDP Voting tokens will not be shown here, because they follow the regular PeerAssets protocol.
 
 `pacli deck find DECK_NAME`
 
 If you know the deck name, then you can get the Deck ID and some other data with this command.
 
-`pacli proposal list DECK_ID`
+`pacli proposal list DECK`
 
 lists all proposals which are currently known for the specified deck, by the TXID of the first proposal transaction which is also the ID of the proposal. They are listed according to the period they're currently in (voting, donation, working, slot distribution periods etc.). All periods have also a code attached to it (from A to G and a number), this is to facilitate data exchange with other applications (the codes may change, so don't rely on them).
 
-`pacli proposal current_period PROPOSAL_TXID`
+DECK, as in many commands that follow, can be one of the following things:
+* the Deck ID (a transaction ID)
+* a label assigned to the deck with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools)
 
-shows only the period the proposal with the specified PROPOSAL_TXID is in.
+`pacli proposal current_period PROPOSAL`
+
+shows only the period the specified proposal is in.
+
+PROPOSAL, as in many of the following commands, can be:
+* the Proposal ID
+* a label assigned to the proposal with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools)
+* the short Proposal ID (first 16 characters of the Proposal ID)
+* a part of the description of the proposal.
 
 # The steps of the donation process
 
@@ -223,7 +233,7 @@ shows only the period the proposal with the specified PROPOSAL_TXID is in.
 
 You can create a Proposal at any time with the following command:
 
-`pacli proposal create DECK_ID REQ_AMOUNT PERIODS [ --slot_allocation_duration DURATION first_ptx PTX change_address ADDRESS --sign --send]`
+`pacli proposal create DECK_ID REQ_AMOUNT PERIODS [ --description DESCRIPTION --change_address ADDRESS --sign --send]`
 
 Mandatory:
 
@@ -233,15 +243,8 @@ Mandatory:
 
 Optional:
 
-* DURATION: Blocks used for each round of the slot allocation, where donors can signal, lock and donate funds. Basic unit for all other periods of the Proposal Lifecycle (see below).
-* PTX: If this is a modification of a previous proposal, indicate the Proposal TXID of the first proposal transaction here.
+* DESCRIPTION: A short string to describe the Proposal (maximum around 50 characters, depending on the chars used.)
 * CHANGE: Change address (default: address used to send).
-
-NOTE: The **slot_allocation_duration** value's absolute minimum is 2 blocks. It ist the **basic unit** of all periods of the Proposal Lifecycle, we call it ''unit'' in the following paragraphs. For ambitious Proposals it should be at least the equivalent of two days (in Slimcoin there are aproximately 960 blocks per day), so the donors are not restricted by their timezone. It determinates the following lengths of periods:
-* Slot allocation period - 1 unit each period, 4 units total per epoch. In both the distribution period after the Proposal's submission and the period after the "working period" has ended, there are 4 slot allocation rounds, divided in a signalling and a locking/donation phase.
-* Voting period - 4 units. It is equivalent to a whole donation/signalling phase.
-* Release period - 4 units. Only used in the final distribution period of the Proposal Lifecycle. This is the moment when the donors have time to release the donations - i.e. effectively donating to the Proposers.
-* Security period - 1/2 (half) unit, but at least 2 blocks. It is placed before the voting period. The reason for this period is to prevent problems in the case of block reorganizations.
 
 # Transactions
 
@@ -252,17 +255,15 @@ There are four types of transactions commonly used: Voting, Signalling, Locking 
 * Locking transactions lock the amount destinated for the donation until the end of the working phase of the Proposal.
 * Donation transactions release the donation, they are transferred to the Proposer's address.
 
-For a more exhaustive explanation see [the Alpha Test description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#the-proposal-lifecycle-step-by-step) or the [PoD token description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) for an in-depth description.
+For a more exhaustive explanation see [the Alpha Test description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens-Alpha-Tests#the-proposal-lifecycle-step-by-step) or the [dPoD token description](https://github.com/slimcoin-project/Slimcoin/wiki/Trustless-Donation-Tracker-Tokens) for an in-depth description.
 
 ## Pre-planning transactions (with --wait, --check_round and --check_phase)
 
-All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts. You must keep your terminal open and the computer running (and connected to the Internet) for that.
+All transactions have to be confirmed to the blockchain at the specific block heights of the periods of the Proposal. To avoid problems with that requirement it is possible to enter transactions previously and they will be broadcasted when the correct period starts. You must keep your terminal open and the computer and the Slimcoin client running (and connected to the Internet) for that.
 
-The **--wait** option is available for all transaction types (voting, signalling, locking and donation). It waits until the next suitable round for the transaction is reached. For example, if we want to conduct a Signalling Transaction but we are still in the voting phase, it will broadcast the transaction when it would be included in the first block of the first signalling round.
+The **--wait** option is available for all transaction types (voting, signalling, locking and donation). It waits until the block height starting the next suitable round for the transaction is reached. For example, if we want to conduct a Signalling Transaction but we are still in the voting phase, it will broadcast the transaction when it would be included in the first block of the first signalling round.
 
 **--check_round** allows to fine-tune this specifying an exact round where the transaction will be broadcasted. For example, if you want to donate in round 6 but you are in round 4 then it will wait for the first block of round 6. If you only included --wait in this case, it would be broadcasted in round 5. This is useful above all for locking and donation transactions: you must always lock/donate in the exact round you have signalled the funds.
-
-**--check_phase** does the same for voting transactions. It is actually less useful as there are only two voting phases, so most of the time simply entering --wait is better.
 
 Both --check_round and --check_phase have to be entered additionally to --wait. Otherwise, if the period has not been reached the transaction will simply abort.
 
@@ -270,11 +271,11 @@ Take into account that for the transactions to actually be signed and broadcaste
 
 ## Voting
 
-`pacli proposal vote PROPOSAL_ID VOTE [ --change_address CHANGE_ADDRESS --confirm --wait --check_phase=PHASE] [--sign --send]`
+`pacli proposal vote PROPOSAL VOTE [ --change_address CHANGE_ADDRESS --confirm --wait] [--sign --send]`
 
 Mandatory for dry run and to actually send the vote:
 
-* PROPOSAL_ID: Transaction ID of the proposal to donate to.
+* PROPOSAL: Proposal to donate to; ID, short ID, label or part of description (see [Show Decks and Proposals](#show_decks_and_proposals)).
 * VOTE: positive ("yes") or negative ("no").
 
 Mandatory to actually send the vote (see above):
@@ -290,19 +291,19 @@ Optional:
 
 ## Show current voting state.
 
-`pacli proposal get_votes PROPOSAL_ID`
+`pacli proposal get_votes PROPOSAL`
 
 Mandatory:
 
-* PROPOSAL_ID: Transaction ID of the proposal transaction to donate to.
+* PROPOSAL_ID: Proposal transaction to donate to.
 
 ## Signalling
 
-`pacli donation signal PROPOSAL_ID AMOUNT --dest_label=DONOR_LABEL [ --dest_address=DONOR_ADDRESS --change_address CHANGEADDRESS / --change_label CHANGE_LABEL --sign --send --wait --check_round=ROUND ]`
+`pacli donation signal PROPOSAL AMOUNT --dest_label=DONOR_LABEL [ --dest_address=DONOR_ADDRESS --change_address CHANGEADDRESS / --change_label CHANGE_LABEL --sign --send --wait --check_round=ROUND ]`
 
 Mandatory:
 
-* PROPOSAL_ID: Transaction ID of the proposal to signal for.
+* PROPOSAL: Proposal to signal for.
 * AMOUNT: Amount in coins to signal availability.
 
 The donor address can be entered in two different ways:
@@ -323,17 +324,17 @@ Optional:
 
 **Basic command:**
 
-`pacli donation signal PROPOSAL_ID AMOUNT DONOR_LABEL --sign --send --wait`
+`pacli donation signal PROPOSAL AMOUNT DONOR_LABEL --sign --send --wait`
 
 This will send the signalling transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors.
 
 ## Locking donation
 
-`pacli donation lock PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation lock PROPOSAL [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGE_ADDRESS / --change_label=CHANGE_LABEL --manual_timelock=TIMELOCK --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
-* PROPOSAL_ID: Transaction ID of the proposal to donate to.
+* PROPOSAL: Proposal to donate to.
 
 Mandatory to actually lock the funds (see above):
 
