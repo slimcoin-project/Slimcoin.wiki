@@ -222,10 +222,8 @@ DECK, as in many commands that follow, can be one of the following things:
 shows only the period the specified proposal is in.
 
 PROPOSAL, as in many of the following commands, can be:
-* the Proposal ID
+* the Proposal ID (shown for all proposals of a deck with the `proposal list` command)
 * a label assigned to the proposal with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools)
-* the short Proposal ID (first 16 characters of the Proposal ID)
-* a part of the description of the proposal.
 
 # The steps of the donation process
 
@@ -361,13 +359,13 @@ This will send the locking transaction in the next suitable round. Consider a dr
 
 ## Donation and Donation Release
 
-`pacli donation release PROPOSAL_ID [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGEADDRESS --sign --send --wait --check_round=ROUND --new_inputs]`
+`pacli donation release PROPOSAL [ --amount=AMOUNT --reserve=RESERVE_AMOUNT --reserve_address=RESERVE_ADDRESS / --reserve_label=RESERVE_LABEL --change_address=CHANGEADDRESS --sign --send --wait --check_round=ROUND --new_inputs]`
 
 Mandatory:
 
-* PROPOSAL_ID: Transaction ID of the proposal to donate to.
+* PROPOSAL: The proposal to donate to.
 
-Mandatory to actually send the donation (cannot be taken back!):
+Mandatory to actually send the donation (--send cannot be reverted!):
 
 * --sign: sign donation transaction
 * --send: broadcast donation transaction 
@@ -386,7 +384,7 @@ Optional:
 
 **Basic command:**
 
-`pacli donation release PROPOSAL_ID --sign --send --wait`
+`pacli donation release PROPOSAL --sign --send --wait`
 
 This will send the donation release transaction in the next suitable round. Consider a dry run (without --sign, --send and --wait) before so you can spot potential errors.
 
@@ -396,11 +394,11 @@ Donors and Proposers can claim PoD tokens after the end of the Final Distributio
 
 For **donors**, the command is:
 
-`pacli card claim_pod_tokens PROPOSAL_ID [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
+`pacli donation claim_reward PROPOSAL [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
 
 For **proposers**, who want to claim tokens for the missing donations, the command is:
 
-`pacli card claim_pod_tokens PROPOSAL_ID --proposer [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
+`pacli donation claim_reward PROPOSAL --proposer [ --receiver RECEIVER --payment PAYMENTS --verify --sign --send ]`
 
 Mandatory:
 
@@ -419,7 +417,7 @@ Optional:
 
 **Basic command for donors:**
 
-`pacli card claim_pod_tokens PROPOSAL_ID --sign --send`
+`pacli donation claim_reward PROPOSAL_ID --sign --send`
 
 This will send the cards to your donor address. If the distribution hasn't finished yet, then the command will terminate with an error. After one confirmation, you can see them on your address with the **card balances** command (see below).
 
@@ -433,35 +431,37 @@ Retrieves the balances of all addresses for a token. It works with regular PeerA
 
 ## Proposals
 
-`pacli proposal info PROPOSAL_ID`
+`pacli proposal info PROPOSAL`
 
 Gives some information about the proposal transaction. Still rudimentary and technical, mainly for debugging.
 
-`pacli proposal state PROPOSAL_ID`
+`pacli proposal state PROPOSAL`
 
 Gives information about the state of a proposal, for example the blocks where the slot allocation rounds begin, and the number and values of donations. Also still rudimentary and technical.
 
-`pacli proposal my_donation_states PROPOSAL_ID`
+This command accepts, apart from the ID and an assigned label, also two more options: a substring of the proposal description, and the short ID (first 16 characters of the ID) of the Proposal.
+
+`pacli proposal my_donation_states PROPOSAL`
 
 Shows all donation states (which contain all transaction related to a donation: signalling, locking and release transaction) of the current active address.
 
-`pacli proposal all_donation_states PROPOSAL_ID`
+`pacli proposal all_donation_states PROPOSAL`
 
 Shows all donation states for a proposal, regardless of the address.
 
-`pacli proposal list DECKID`
+`pacli proposal list DECK`
 
 Shows all proposals and the periods where there are in (see codes below).
 
-`pacli proposal get_votes PROPOSAL_ID`
+`pacli proposal get_votes PROPOSAL`
 
 Shows the number of votes in both rounds (if available).
 
-`pacli proposal current_period PROPOSAL_ID`
+`pacli proposal current_period PROPOSAL`
 
 Shows the current period of a proposal.
 
-`pacli proposal all_periods PROPOSAL_ID`
+`pacli proposal all_periods PROPOSAL`
 
 Shows all periods and phases of a proposal.
 
@@ -469,9 +469,9 @@ Shows all periods and phases of a proposal.
 
 `pacli address show_all`
 
-Shows all addresses with keys saved in the keyring and their balance. (Does not show private nor public keys.)
+Shows all addresses with labels saved in the keyring and their balance. (Does not show private nor public keys.)
 
-NOTE: This command needs gnome-keyring as a dependency, so for now it is Linux/Unix-only.
+NOTE: This command needs gnome-keyring as a dependency, so for now it is Linux/Unix-only. The [Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools) provide an alternative.
 
 `pacli address my_votes DECK_ID`
 
@@ -479,7 +479,7 @@ Shows all votes to all proposals made from a certain address.
 
 ## Donation
 
-`pacli donation show_slot PROPOSAL_ID [ --satoshi ]`
+`pacli donation show_slot PROPOSAL [ --satoshi ]`
 
 Shows the slot of your donation, i.e. the optimal amount to donate to maximize the token reward. The amount is shown regularly in coins, unless you use the --satoshi flag, then it's shown in satoshi (minimal units).
 
