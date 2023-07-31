@@ -1,6 +1,6 @@
 **Proof of Burn Tokens** track burn transactions to Slimcoin's burn address and credit the sending addresses with tokens. More information [here in the Proof of Burn Token description](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Proof-of-Burn-tokens).
 
-## Initialize the deck
+## Initialize the deck and create a label for it
 
 All Proof of Burn decks which are used in a pacli installation have to be initialized with the following command:
 
@@ -8,11 +8,17 @@ All Proof of Burn decks which are used in a pacli installation have to be initia
 
 DECKID is the Deck ID of the token (64 characters, Slimcoin TXID format). With `pacli pobtoken deck_list` you can see all current Proof of Burn tokens and their Deck IDs.
 
+It is a good idea to create a label for each deck you use. Use the pacli tools for that purpose:
+
+`pacli tools store_deck LABEL DECKID`
+
+You then can use the label instead of the DECKID for almost all commands which require a DECK parameter.
+
 ## Show your burn transactions
 
 To show your burn transactions and see whether PoB tokens were claimed for them or not, use the command:
 
-`pacli pobtoken my_burns [--unclaimed] [--wallet] [--deckid=DECKID]`
+`pacli pobtoken my_burns [--unclaimed] [--wallet] [--deck=DECK]`
 
 The --unclaimed parameter shows only burn transactions where no token claim was recorded. The --wallet option includes all burn transactions of all addresses belonging to your Slimcoin wallet, regardless of the main address. If there are multiple PoB tokens you made claims for, you can specify with DECKID which ones to take into account when listing the claims.
 
@@ -28,11 +34,11 @@ With CHANGE you can specify a different change address, and with FROMADDR you ca
 
 Make sure first that the address you sent the burn transaction from is your current main address (otherwise use `pacli address set_main LABEL` to change to this address). The address entitled to claim tokens is always the address of the first input used in the burn transaction.
 
-`pacli pobtoken claim DECK TXID [--sign --send]`
+`pacli pobtoken claim_reward DECK TXID [--sign --send]`
 
 DECK can be one of the following:
  * the Deck ID (64 characters, Slimcoin TXID format)
- * a label you saved for the Deck with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools)
+ * a label you saved for the Deck with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools). See above.
 
 With both --sign and --send you send the transaction.
 
@@ -46,7 +52,7 @@ To save transaction fees or increase privacy by using multiple addresses for you
 
 This is a simplified method for a payment to a single address, due to the normal process to make payments of PeerAssets (see below) being a bit technical.
 
-`pacli pobtoken claim DECK TXID --payto=ADDRESS [--payamount=AMOUNT]  [--sign --send]`
+`pacli pobtoken claim_reward DECK TXID --payto=ADDRESS [--payamount=AMOUNT]  [--sign --send]`
 
 ADDRESS is the address to be paid, and AMOUNT is the amount in card units. If you omit --payamount, the whole amount of claimed tokens is paid to ADDRESS. Take into account the number of decimals for the deck.
 
@@ -58,15 +64,21 @@ This is the regular PeerAssets method to send freshly issued tokens to another a
 
 For example, for 3 addresses, the syntax is:
 
-`pacli pobtoken claim DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"]  --sign --send`
+`pacli pobtoken claim DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"\] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"\]  --sign --send`
 
 ADDRESS1, ADDRESS2, ... (up to the number of receivers you want) is the list of payment receivers, and AMOUNT1, AMOUNT2... the list of the amounts sent to each of then. AMOUNT1 will be sent to ADDRESS1, AMOUNT2 to ADDRESS2 and so on. The number of addresses and amounts must be equal or the transfer will fail.
 
 ## Show card balances
 
-Show all balances of the token with the standard PeerAsset command:
+Show only the card balance of your current address:
+
+`pacli pobtoken my_balance DECK`
+
+Show balances of all owners of the token with the standard PeerAssets command:
 
 `pacli card balances DECKID`
+
+Note that this command doesn't support labels for decks, so you need to enter the full Deck ID.
 
 ## Show all claim transactions
 
@@ -92,6 +104,6 @@ START and END are for tokens which only take into account burn transactions in a
 
 `pacli pobtoken show_all_burns [--start=STARTBLOCK] [--end=ENDBLOCK] [--deckid=DECKID]`
 
-This searches for burn transactions of all users, block by block, and thus is **very** slow. The STARTBLOCK and ENDBLOCK parameters are provided to allow to search only for specific block heights. With DECKID you can specify a PoB deck to be able to see if the burn transactions were claimed or not.
+This searches for burn transactions of all users, block by block, and thus is **very** slow. The STARTBLOCK and ENDBLOCK parameters are provided to allow to search only for a specific range of block heights. Above all on mainnet it should only be used with these parameters. With DECKID you can specify a PoB deck to be able to see if the burn transactions were claimed or not.
 
 (Once watch addresses are implemented, this will be replaced with a faster command.)
