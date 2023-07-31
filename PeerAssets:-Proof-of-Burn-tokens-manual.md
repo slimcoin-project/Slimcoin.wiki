@@ -32,7 +32,7 @@ With CHANGE you can specify a different change address, and with FROMADDR you ca
 
 ## Claim tokens for a burn transaction
 
-Make sure first that the address you sent the burn transaction from is your current main address (otherwise use `pacli address set_main LABEL` to change to this address). The address entitled to claim tokens is always the address of the first input used in the burn transaction.
+Make sure first that the address you sent the burn transaction from is your current main address (otherwise use `pacli address set_main LABEL` to change to this address). The address entitled to claim the tokens you get as a "reward" for your burn transaction is always the address of the first input used in the burn transaction.
 
 `pacli pobtoken claim_reward DECK TXID [--sign --send]`
 
@@ -44,7 +44,7 @@ With both --sign and --send you send the transaction.
 
 A claim transaction costs the same as a regular CardTransfer on PeerAssets, i.e. in Slimcoin 0.5/0.6 0.01 SLM for the P2TH fee, 0.01 for the minimum OP_RETURN fee and 0.01 for the regular transaction fee.
 
-### Use the claim transaction for payments
+### Use the claim_reward transaction for payments
 
 To save transaction fees or increase privacy by using multiple addresses for your tokens, you can use the claim transaction to send tokens to other addresses adding more parameters. The possibilities are listed here:
 
@@ -58,13 +58,13 @@ ADDRESS is the address to be paid, and AMOUNT is the amount in card units. If yo
 
 #### Multiple payments
 
-This is the regular PeerAssets method to send freshly issued tokens to another addresses. You have to follow strictly the punctuation symbols (in this case, the brackets are mandatory, not to mark optional command line arguments).
+This is the regular PeerAssets method to send freshly issued tokens to another addresses. You have to follow strictly the punctuation symbols (in this case, the brackets are mandatory).
 
 `pacli pobtoken claim DECK TXID --receiver=\[ADDRESS1,\ ADDRESS2,\ ...\] --amount=\[AMOUNT1,\ AMOUNT2\]  --sign --send`
 
 For example, for 3 addresses, the syntax is:
 
-`pacli pobtoken claim DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"\] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"\]  --sign --send`
+`pacli pobtoken claim_reward DECK TXID --receiver=\[\"ADDRESS1\",\"ADDRESS2\",\"ADDRESS3\"\] --amount=\[\"AMOUNT1\",\"AMOUNT2\",\"AMOUNT3\"\]  --sign --send`
 
 ADDRESS1, ADDRESS2, ... (up to the number of receivers you want) is the list of payment receivers, and AMOUNT1, AMOUNT2... the list of the amounts sent to each of then. AMOUNT1 will be sent to ADDRESS1, AMOUNT2 to ADDRESS2 and so on. The number of addresses and amounts must be equal or the transfer will fail.
 
