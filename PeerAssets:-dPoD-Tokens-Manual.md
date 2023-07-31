@@ -57,16 +57,16 @@ If you already have these two packages on your computer because you used them wi
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
 
-	 To enter the correct values, open your Slimcoin Testnet configuration file (e.g. **slimcoin-testnet.conf**, it's better to have a separate file). Replace "USER" with the "rpcuser" value from the Slimcoin Testnet configuration file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
+	 To enter the correct values, open your Slimcoin Testnet configuration file (e.g. **slimcoin-testnet.conf**). Replace "USER" with the "rpcuser" value from the Slimcoin Testnet configuration file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
 
-	 If you don't have a Slimcoin configuration file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMcoin (or Slimcoin) on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only some special characters will not work so better use alphanumeric characters). It is always advisable to create a separate file for testnet.
+	 If you don't have a Slimcoin configuration file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMcoin (or Slimcoin) on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only some special characters will not work so better use alphanumeric characters). It is always advisable to create a separate Slimcoin configuration file for testnet if you use the same machine as a node for both mainnet and testnet.
 
 5) Now you can install pacli with pip:
 
        cd /path/to/pacli
        pip install .
 
-	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install "vanilla" pypeerassets from a public repository, which doesn't support the token type we're testing, and will lead to all sorts of errors.
+	 Note: The "period" symbol (.) is mandatory. Also, you **must** install pypeerassets before pacli. Otherwise pacli will install the original pypeerassets from a public repository, which doesn't support dPoD tokens.
 
 6) You can use pacli now in the following way, while Slimcoin Testnet is running:
 
@@ -81,11 +81,11 @@ To uninstall both packages, simply type:
     pip uninstall pacli
     pip uninstall pypeerassets
 
-To install them again, follow the procedure above. You don't need step 4, i.e. to edit the pacli configuration file again (as long as you don't have deleted it), so the process is a bit shorter.
+To install them again, follow the procedure above. You don't need step 4, i.e. you don't need to edit the pacli configuration file again (as long as you don't have deleted it), so the process is a bit shorter.
 
 ## Update pypeerassets or pacli
 
-**IMPORTANT**: If you installed pypeerassets/pacli from the d5000 repo or from the original PeerAssets repo, uninstall it and install it again. The update procedure described here works only if you installed it from the slimcoin-project repo.
+**IMPORTANT**: If you installed pypeerassets/pacli from the d5000 repo or from the original PeerAssets repo, uninstall it and install it again, or alternatively change your Git configuration to point to the new repository. The simple update procedure described here works only if you installed it from the slimcoin-project repo.
 
 If there is a new version of pypeerassets or pacli available during tests you should use it as it very likely fixes important bugs. Proceed in the following way to update:
 
