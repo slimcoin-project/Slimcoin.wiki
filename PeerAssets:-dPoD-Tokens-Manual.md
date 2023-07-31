@@ -33,7 +33,7 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
 
 ## Pypeerassets and Pacli
 
-If you already have these two packages on your computer because you used them with Peercoin, please go to the section **[Configure PeerAssets for Slimcoin](https://github.com/slimcoin-project/Slimcoin/wiki/dPoD-Tokens-Manual/#configure-peerassets-for-slimcoin)**.
+If you already have these two packages on your computer because you used them with Peercoin, please go to the section **[Configure PeerAssets for Slimcoin](https://github.com/slimcoin-project/Slimcoin/wiki/dPoD-Tokens-Manual/#configure-peerassets-for-slimcoin)**. Otherwise, continue here.
 
 1) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
@@ -52,12 +52,12 @@ If you already have these two packages on your computer because you used them wi
        cd pacli
        git checkout master
 
-4) Pacli unfortunately needs an additional step **before** you can install it with pip3. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
+4) If you never ran Pacli on your machine and don't have a configuration file (on Linux: `~/.config/pacli.conf`) for it, there's an additional step **before** you can install it with pip. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
 
-	 To enter the correct values, open your Slimcoin Testnet configuration file (e.g. **slimcoin-testnet.conf**). Replace "USER" with the "rpcuser" value from the Slimcoin Testnet configuration file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
+	 To enter the correct values, open your Slimcoin Testnet configuration file (e.g. **slimcoin-testnet.conf**, it's better to have a separate file). Replace "USER" with the "rpcuser" value from the Slimcoin Testnet configuration file, and "PASSWORD" with the "rpcpassword" value. You should also confirm that the "rpcport" value is correct (default: 41685).
 
 	 If you don't have a Slimcoin configuration file (this can happen if you never used Slimcoin as a daemon, but slimcoind will always complain about it!), create one in the Slimcoin configuration directory (~/.slimcoin on Unix systems, %APPDATA%\SLIMcoin (or Slimcoin) on Windows) and enter an arbitrary rpcuser and rpcpassword value there (can be almost anything, only some special characters will not work so better use alphanumeric characters). It is always advisable to create a separate file for testnet.
 
