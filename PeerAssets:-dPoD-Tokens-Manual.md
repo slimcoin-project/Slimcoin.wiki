@@ -52,7 +52,7 @@ If you already have these two packages on your computer because you used them wi
        cd pacli
        git checkout master
 
-4) If you never ran Pacli on your machine and don't have a configuration file (on Linux: `~/.config/pacli.conf`) for it, there's an additional step **before** you can install it with pip. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
+4) If you never ran Pacli on your machine and don't have a configuration file (on Linux: `~/.config/pacli/pacli.conf`) for it, there's an additional step **before** you can install it with pip. Go to the path you installed it, change to the **pacli** folder. Search for the file **default_conf.py** and open it with a text editor. Search for the following two lines:
 
         "rpcuser" : "USER",
         "rpcpassword" : "PASSWORD",
