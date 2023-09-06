@@ -34,7 +34,7 @@ With CHANGE you can specify a different change address, and with FROMADDR you ca
 
 Make sure first that the address you sent the burn transaction from is your current main address (otherwise use `pacli address set_main LABEL` to change to this address). The address entitled to claim the tokens you get as a "reward" for your burn transaction is always the address of the first input used in the burn transaction.
 
-`pacli pobtoken claim_reward DECK TXID [--sign --send]`
+`pacli pobtoken claim DECK TXID`
 
 DECK can be one of the following:
  * the Deck ID (64 characters, Slimcoin TXID format)
@@ -60,11 +60,11 @@ ADDRESS is the address to be paid, and AMOUNT is the amount in card units. If yo
 
 This is the regular PeerAssets method to send freshly issued tokens to another addresses. In this case, the brackets are mandatory and there can be no space between the different addresses and amounts. If you follow that scheme further escaping is not necessary.
 
-`pacli pobtoken claim DECK TXID --receiver=[ADDRESS1,ADDRESS2] --amount=[AMOUNT1,AMOUNT2]  --sign --send`
+`pacli pobtoken claim DECK TXID --receivers=[ADDRESS1,ADDRESS2] --amounts=[AMOUNT1,AMOUNT2]  --sign --send`
 
 For example, for 3 addresses, the syntax is:
 
-`pacli pobtoken claim_reward DECK TXID --receiver=[ADDRESS1,ADDRESS2,ADDRESS3] --amount=[AMOUNT1,AMOUNT2,AMOUNT3]  --sign --send`
+`pacli pobtoken claim DECK TXID --receivers=[ADDRESS1,ADDRESS2,ADDRESS3] --amounts=[AMOUNT1,AMOUNT2,AMOUNT3]  --sign --send`
 
 ADDRESS1, ADDRESS2, ... (up to the number of receivers you want) is the list of payment receivers, and AMOUNT1, AMOUNT2... the list of the amounts sent to each of then. AMOUNT1 will be sent to ADDRESS1, AMOUNT2 to ADDRESS2 and so on. The number of addresses and amounts must be equal or the transfer will fail.
 
