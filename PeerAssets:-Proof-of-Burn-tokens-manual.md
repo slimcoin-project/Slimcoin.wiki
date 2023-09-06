@@ -40,7 +40,7 @@ DECK can be one of the following:
  * the Deck ID (64 characters, Slimcoin TXID format)
  * a label you saved for the Deck with the [Pacli Extended Tools](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-Pacli-Extended-Tools). See above.
 
-With both --sign and --send you send the transaction.
+The tokens by default get credited to the sender's address. If you don't want to send the transaction, you can add the flag `--send=False`.
 
 A claim transaction costs the same as a regular CardTransfer on PeerAssets, i.e. in Slimcoin 0.5/0.6 0.01 SLM for the P2TH fee, 0.01 for the minimum OP_RETURN fee and 0.01 for the regular transaction fee.
 
