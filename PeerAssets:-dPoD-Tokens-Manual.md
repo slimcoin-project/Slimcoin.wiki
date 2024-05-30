@@ -33,7 +33,7 @@ Optional, for a comfort function also **gnome_keyring** is needed on Linux syste
 
 ## Pypeerassets and Pacli
 
-If you already have these two packages on your computer because you used them with Peercoin, please go to the section **[Configure PeerAssets for Slimcoin](https://github.com/slimcoin-project/Slimcoin/wiki/dPoD-Tokens-Manual/#configure-peerassets-for-slimcoin)**. Otherwise, continue here.
+If you already have these two packages on your computer because you used them with Peercoin, please go to the section **[Configure PeerAssets for Slimcoin](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#configure-peerassets-for-slimcoin)**. Otherwise, continue here.
 
 1) Select a path where you want to install the pypeerassets/pacli software and change to it.
 
