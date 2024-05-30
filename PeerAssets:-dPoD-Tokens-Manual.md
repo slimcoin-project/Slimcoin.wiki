@@ -3,11 +3,11 @@
 # Table of Contents
 
 * [Installation](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#installation) (requirements and procedure)
-* [Updating pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets%253A-dPoD-Tokens-Manual/#update-pypeerassets-or-pacli)
-* [Configuration and initialization](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets%253A-dPoD-Tokens-Manual/#configuration-and-initialization) (basic configs, initializing deck, and creating/importing addresses)
-* [Decks and Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets%253A-dPoD-Tokens-Manual/#decks-and-proposals) (creating and list tokens and proposals)
-* [Transactions](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets%253A-dPoD-Tokens-Manual/#transactions): (voting and donations)
-* [Other useful commands](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets%253A-dPoD-Tokens-Manual/#other-useful-commands)
+* [Updating pypeerassets or pacli](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#update-pypeerassets-or-pacli)
+* [Configuration and initialization](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#configuration-and-initialization) (basic configs, initializing deck, and creating/importing addresses)
+* [Decks and Proposals](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#decks-and-proposals) (creating and list tokens and proposals)
+* [Transactions](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#transactions): (voting and donations)
+* [Other useful commands](https://github.com/slimcoin-project/Slimcoin/wiki/PeerAssets:-dPoD-Tokens-Manual#other-useful-commands)
 
 # Installation
 
