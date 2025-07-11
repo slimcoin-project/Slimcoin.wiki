@@ -75,6 +75,8 @@ The **select_coins** command in Pacli helps you with that task.
 
 $AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address which cointain that amount or more. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
 
+**Note:** Due to a bug in the btcpy library (which provides core features for pypeerassets) currently coinbase transaction outputs can't be supported. Thus, select_coins does ignore them.
+
 ## 2. Transmitting data to your exchange partner
 
 You now need to communicate with your exchange partner and send them the following items:
