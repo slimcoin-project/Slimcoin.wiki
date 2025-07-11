@@ -18,17 +18,27 @@ Note to step 1: The current version only accepts **p2pkh** outputs, which is the
 
 ## 2. Creating the CardLock
 
-    pacli address set_main $TOKENSELLER_ADDRESS_LABEL
+First select the address containing the tokens:
 
-    pacli dex create_offer $DECKID $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
+    pacli address set $TOKENSELLER_ADDRESS_LABEL
+
+or, if the address isn't named:
+
+    pacli address set -a $TOKENSELLER_ADDRESS
+
+The lock command proper:
+
+    pacli swap lock $TOKEN $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS [$RECEIVER] --sign --send
 
 This will create a special PeerAssets transaction locking the tokens. Wait for the transaction to confirm.
+
+TOKEN can be the Deck ID or a label assigned to the token (globally or locally). Optionally, with $RECEIVER an additional address to send the rest of the tokens to can be defined. If not, the remaining tokens will be credited to the original address of the seller again.
 
 ## 3. Creating the raw transaction
 
 INPUT has to be in the format *TXID:OUTPUTNUMBER*.
 
-    pacli dex new_exchange $DECKID $TOKENBUYER_ADDRESS $INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
+    pacli swap create $DECKID $TOKENBUYER_ADDRESS $PARTNER_INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
 
 This will output a long hexadecimal number we will call TXHEX.
 
@@ -44,19 +54,15 @@ Take into account that if you take too long for this step and wait until the loc
 
 Now your counterparty has to sign their outputs and send the transaction. They have an incentive to do this as fast as possible due to the double spending problem mentioned above.
 
-You now should look if the transaction took place with Slimcoin or pacli tools. You'll see it directly as an incoming transaction if you use the Slimcoin-QT app, or you can use command line tools, for example with:
+You now should look if the transaction took place with Slimcoin or pacli tools. You'll see it directly as an incoming transaction if you use the Slimcoin-QT app, or you can use the Pacli tool:
 
-    pacli address balance
-
-or
-
-    slimcoind getbalance
+    pacli address balance [ADDRESS_OR_LABEL]
 
 and to see the new token balances:
 
-    pacli card balances $DECKID
+    pacli token balances $TOKEN -o
 
-(the pacli commands will show the balance only after being confirmed, while slimcoind may show you unconfirmed balances).
+If the transaction is still in the mempool you can check it with `pacli transaction show TXID -s`, which will work also with unconfirmed transactions.
 
 Once it confirms - congratulations, the exchange was successful.
 
@@ -68,7 +74,7 @@ You need first to select an **UTXO** or **unspent output** containing the coins 
 
 The **select_coins** command in Pacli helps you with that task.
 
-    pacli dex select_coins $AMOUNT
+    pacli swap select_coins $AMOUNT
 
 $AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address which cointain that amount or more. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
 
@@ -79,13 +85,13 @@ You now need to communicate with your exchange partner and send them the followi
    2. The **address** you want the exchange partner to send the tokens.
    3. Negotiate the **token amount** ($TOKEN_AMOUNT below) you'll buy, the **coin amount** ($COIN_AMOUNT) you'll sell in exchange, and the **locktime** you want to use. The locktime is a block height until which the coins will be locked. For small amounts, 10-20 blocks from the current block are enough, for big amounts about 100 from the current block will get you almost 100% safety.
 
-## 3. Confirm CardLock and wait for the TXHEX data
+## 3. Check CardLock and wait for the TXHEX data
 
 The token seller will now have to create a CardLock transaction to confirm the offer. This transaction ensures the token seller can't double spend funds, so **make sure it was confirmed correctly**.
 
 You can see the valid locks and locktimes with the following command:
 
-    pacli dex show_locks $DECKID
+    pacli swap list_locks $TOKEN
 
 If everything is correct, then you should see an entry with the **token seller's address**, followed by the **locktime** (block height) you negotiated and **your address**.
 
@@ -97,9 +103,15 @@ The token seller should in short send you now the TXHEX, a hexadecimal version o
 
 With the following command you finalize the exchange transaction, the TXHEX being the data you got from the seller:
 
-    pacli address set_main $TOKENBUYER_LABEL
+    pacli address set $TOKENBUYER_LABEL
 
-    pacli dex finalize_exchange $TXHEX --send
+or, if you don't have named the address:
+
+    pacli address set -a $TOKENBUYER_ADDRESS
+
+Then finalize the exchange:
+
+    pacli swap finalize $TXHEX --send
 
 It is advisable to first do a dry run without --send to see everything works fine.
 
@@ -107,7 +119,7 @@ Once the transaction has confirmed the exchange has taken place and the token sh
 
 Check the balance of your token account with:
 
-    pacli card balances $DECKID
+    pacli token balances $TOKEN -o
 
 
 # Testing
@@ -116,28 +128,28 @@ If you want to sell tokens to yourself to test the DEX feature, here a short che
 
 First we do the steps of the token seller:
 
-    pacli address set_main $TOKENSELLER_LABEL
+    pacli address set $TOKENSELLER_LABEL
 
-    pacli dex create_offer $DECKID $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
+    pacli swap lock $DECKID $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
 
 Wait for confirmation before the next step.
 
-    pacli dex new_exchange $DECKID $TOKENBUYER_ADDRESS $INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
+    pacli swap create $DECKID $TOKENBUYER_ADDRESS $INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
 
 INPUT has to be in the format TXID:OUTPUT_NUMBER, you can get them with slimcoind listunspent; remember you have to use an input going to the address of the token buyer.
 
 Now we change to the steps of the token buyer / coin seller:
 
-    pacli address set_main $TOKENBUYER_LABEL
+    pacli address set $TOKENBUYER_LABEL
 
-    pacli dex finalize_exchange $TXHEX --send
+    pacli swap finalize $TXHEX --send
 
 Wait again for a confirmation, then check if everything's ok:
 
-    pacli card balances $DECKID
+    pacli token balances $DECKID -o
 
     pacli address balance
 
-    pacli address set_main $TOKENSELLER_LABEL
+    pacli address set $TOKENSELLER_LABEL
 
     pacli address balance
