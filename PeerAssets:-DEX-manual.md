@@ -129,11 +129,11 @@ First we do the steps of the token seller:
 
     pacli address set $TOKENSELLER_LABEL
 
-    pacli swap lock $DECKID $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
+    pacli swap lock $TOKEN $TOKEN_AMOUNT $LOCKTIME $TOKENBUYER_ADDRESS --sign --send
 
 Wait for confirmation before the next step.
 
-    pacli swap create $DECKID $TOKENBUYER_ADDRESS $INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
+    pacli swap create $TOKEN $TOKENBUYER_ADDRESS $INPUT $TOKEN_AMOUNT $COIN_AMOUNT --sign
 
 INPUT has to be in the format TXID:OUTPUT_NUMBER, you can get them with slimcoind listunspent; remember you have to use an input going to the address of the token buyer.
 
@@ -145,7 +145,7 @@ Now we change to the steps of the token buyer / coin seller:
 
 Wait again for a confirmation, then check if everything's ok:
 
-    pacli token balances $DECKID -o
+    pacli token balances $TOKEN -o
 
     pacli address balance
 
