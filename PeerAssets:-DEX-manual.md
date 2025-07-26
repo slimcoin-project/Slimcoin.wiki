@@ -39,7 +39,9 @@ INPUT has to be in the format *TXID:OUTPUTNUMBER*.
 
 This will output a long hexadecimal number we will call TXHEX.
 
-Note: --send is not needed in this step.
+The exchange partner can specify a custom change address if he wants the change of the coins he provides to be sent to an address different to the address the tokens are sent to. This address can be added with `--coinseller_change_address ADDRESS`.
+
+Note: If the token seller tries to use `--coinseller_change_address` to steal coins from the exchange partner and use an own address, the counterparty will easily detect that (see below: step 4 for the token buyer).
 
 ## 4. Submitting the raw transaction to the token buyer
 
@@ -75,7 +77,7 @@ The **select_coins** command in Pacli helps you with that task.
 
 $AMOUNT is the amount you want to use to buy the tokens. The command will list all unspent outputs (UTXOs) attached to your current Pacli address which cointain that amount or more. If you want to check other addresses in your wallet without changing to them with the set_main command, you can add --address=$ADDRESS.
 
-**Note:** Due to a bug in the btcpy library (which provides core features for pypeerassets) currently coinbase transaction outputs can't be supported. Thus, select_coins does ignore them.
+**Note:** Due to a bug in the btcpy library (which provides core features for pypeerassets) currently coinbase transaction outputs can't be supported. Thus, select_coins does ignore them. If you have only coinbase inputs on the address you want to use, you should send more coins to that address (you can even send all coins from that address to the same address, as then the input type changes).
 
 ## 2. Transmitting data to your exchange partner
 
@@ -83,6 +85,7 @@ You now need to communicate with your exchange partner and send them the followi
    1. The **unspent output** you selected in step 1 (in the format $TXID:$OUTPUTNUMBER, for example: *ca75d9deb71f4d7ec8f5791a33fdcc87f14fcf8a061947a634efb092696cabc3:3*)
    2. The **address** you want the exchange partner to send the tokens.
    3. Negotiate the **token amount** ($TOKEN_AMOUNT below) you'll buy, the **coin amount** ($COIN_AMOUNT) you'll sell in exchange, and the **locktime** you want to use. The locktime is a block height until which the coins will be locked. For small amounts, 10-20 blocks from the current block are enough, for big amounts about 100 from the current block will get you almost 100% safety.
+   4. (optional) If you want the **change** of the coins you provided to be sent to a different address than the tokens, provide your intended change address too.
 
 ## 3. Check CardLock and wait for the TXHEX data
 
@@ -98,7 +101,15 @@ The token seller should in short send you now the TXHEX, a hexadecimal version o
 
 **Important:** If the token seller waits sending the TXHEX until close to the locktime, then it's possible they want to trick you into creating the transaction after the locktime, when they can simply double-spend funds. So **if you think your transaction won't get included in the blocks before the locktime ends, don't proceed!**
 
-## 4. Submit exchange transaction
+## 4. Check TXHEX data
+
+Once the token seller sends you the transaction hex string, you should check it with the following command:
+
+`slimcoind decoderawtransaction TXHEX`
+
+So you can verify the change of the coins you provided do really go to your address and the exchange partner isn't trying to steal them.
+
+## 5. Sign and broadcast exchange transaction
 
 With the following command you finalize the exchange transaction, the TXHEX being the data you got from the seller:
 
