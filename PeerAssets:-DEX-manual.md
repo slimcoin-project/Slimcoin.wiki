@@ -39,9 +39,9 @@ INPUT has to be in the format *TXID:OUTPUTNUMBER*.
 
 This will output a long hexadecimal number we will call TXHEX.
 
-The exchange partner can specify a custom change address if he wants the change of the coins he provides to be sent to an address different to the address the tokens are sent to. This address can be added with `--coinseller_change_address ADDRESS`.
+The exchange partner can specify a custom change address if he wants the change of the coins he provides to be sent to an address different to the address the tokens are sent to. This address can be added with `--buyer_change_address ADDRESS`.
 
-Note: If the token seller tries to use `--coinseller_change_address` to steal coins from the exchange partner and use an own address, the counterparty will easily detect that (see below: step 4 for the token buyer).
+Note: If the token seller tries to use `--buyer_change_address` to steal coins from the exchange partner and use an own address, the counterparty will easily detect that (see below: step 4 for the token buyer).
 
 ## 4. Submitting the raw transaction to the token buyer
 
