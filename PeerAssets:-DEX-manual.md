@@ -29,9 +29,15 @@ The lock command proper:
 
 This will create a special PeerAssets transaction locking the tokens. Wait for the transaction to confirm.
 
-TOKEN can be the Deck ID or a label assigned to the token (globally or locally). Optionally, with $RECEIVER an additional address to send the rest of the tokens to can be defined. If not, the remaining tokens will be credited to the original address of the seller again.
+TOKEN can be the Deck ID or a label assigned to the token (globally or locally).
 
-## 3. Creating the raw transaction
+Optionally, with $RECEIVER an address can be defined which gets credited the tokens when they are locked. This will be then the address from where the swap must be initiated, i.e. the TOKENSELLER_ADDRESS in the following commands has to be changed to that address. The purpose of this is that with such a strategy you can prevent address re-use (which is problematic for privacy and can make tokens and coins vulnerable to quantum computer attacks in the future).
+
+If not, the tokens will be credited to the original address of the seller, and the TOKENSELLER_ADDRESS will not be.
+
+## 3. Creating the raw swap transaction
+
+Note: If you used the `-r` flag in the previous step, you will now to have to switch to the address specified with that flag, with `address set $RECEIVER_ADDRESS`.
 
 INPUT has to be in the format *TXID:OUTPUTNUMBER*.
 
