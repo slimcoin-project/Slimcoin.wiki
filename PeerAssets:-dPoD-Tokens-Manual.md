@@ -39,12 +39,12 @@ If you already have these two packages on your computer because you used them wi
 
        cd /path/to/installation
 
-2) Download the **master** branch of pypeerassets here and install it with pip3:
+2) Download the **master** branch of pypeerassets here and install it with pip (may be called pip3 in some older OS versions):
 
        git clone https://github.com/slimcoin-project/pypeerassets.git
        cd pypeerassets
        git checkout master
-       pip3 install .
+       pip install .
 
 3) Download the **master** branch of pacli here:
 
